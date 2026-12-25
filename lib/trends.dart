@@ -6,6 +6,11 @@ import 'diary.dart';
 import 'style.dart';
 
 class Observations {
+  final sleep = <int>[];
+  final tags = <String, List<DateTime>>{};
+  int? get meanSleep => sleep.isEmpty
+      ? null
+      : (sleep.reduce((a, b) => a + b) / sleep.length).round();
   final painDays = <DateTime>[], moodDays = <DateTime>[];
   final List<(DateTime, double)> temps = [];
   int pain = 0, mood = 0, days = 0;
@@ -16,6 +21,10 @@ class Observations {
       final diff = civil(end).difference(d).inDays;
       if (diff < 0 || diff >= span) continue;
       final e = j.entries[key]!;
+      if (e['sleepMinutes'] != null) sleep.add(e['sleepMinutes']);
+      for (final tag in List<String>.from(e['tags'] ?? [])) {
+        tags.putIfAbsent(tag.toLowerCase(), () => []).add(d);
+      }
       days++;
       if (e['pain'] != null) painRecords++;
       if (e['mood'] != null) moodRecords++;
@@ -213,6 +222,51 @@ class _TrendsState extends State<Trends> {
         const Text(
           'Для каждого показателя учитываются только дни с его оценкой. Пропуски не считаются нулями.',
         ),
+        if (o.meanSleep != null || prev.meanSleep != null) ...[
+          const Divider(height: 28),
+          title('Средняя длительность сна'),
+          for (final pair in [('Сейчас', o), ('Ранее', prev)])
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 8,
+                children: [
+                  Text(pair.$1),
+                  Text(
+                    pair.$2.meanSleep == null
+                        ? 'Нет отметок'
+                        : '${durationLabel(pair.$2.meanSleep!)} · ${pair.$2.sleep.length} дн.',
+                  ),
+                ],
+              ),
+            ),
+        ],
+        if (o.tags.isNotEmpty) ...[
+          const Divider(height: 28),
+          title('Мои метки'),
+          for (final tag
+              in o.tags.keys.toList()..sort(
+                (a, b) => o.tags[b]!.length.compareTo(o.tags[a]!.length),
+              ))
+            ExpansionTile(
+              key: ValueKey('tag-$span-$tag'),
+              tilePadding: EdgeInsets.zero,
+              title: Text(tag),
+              subtitle: Text(
+                'Сейчас: ${o.tags[tag]!.length} дн. · Ранее: ${prev.tags[tag]?.length ?? 0} дн.',
+              ),
+              children: [
+                for (final d in o.tags[tag]!.reversed)
+                  ListTile(
+                    title: Text(iso(d).split('-').reversed.join('.')),
+                    onTap: widget.change == null
+                        ? null
+                        : () => editDay(context, widget.j, d, widget.change!),
+                  ),
+              ],
+            ),
+        ],
         if (series.isNotEmpty) ...[
           const Divider(height: 32),
           title('Базальная температура'),

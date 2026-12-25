@@ -44,6 +44,25 @@ class Journal {
 
   void record(String day, Map<String, dynamic> values) {
     date(day);
+    final minutes = values['sleepMinutes'];
+    if (minutes != null && (minutes is! int || minutes < 0 || minutes > 1440)) {
+      throw const FormatException('sleepMinutes');
+    }
+    final tags = values['tags'];
+    if (tags != null &&
+        (tags is! List ||
+            tags.length > 8 ||
+            tags.any(
+              (e) =>
+                  e is! String ||
+                  e.trim().isEmpty ||
+                  e.length > 32 ||
+                  e.trim() != e,
+            ) ||
+            tags.map((e) => e.toString().toLowerCase()).toSet().length !=
+                tags.length)) {
+      throw const FormatException('tags');
+    }
     if (values.isEmpty) {
       entries.remove(day);
     } else {

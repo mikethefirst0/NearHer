@@ -13,6 +13,8 @@ const labels = {
   'cervix': 'Положение шейки матки',
   'sex': 'Близость',
   'note': 'Заметка',
+  'sleepMinutes': 'Сон',
+  'tags': 'Мои метки',
 };
 const choices = {
   'cervical_mucus': ['Сухо', 'Липкие', 'Кремовые', 'Прозрачные'],
@@ -21,10 +23,31 @@ const choices = {
 };
 const sexKeys = ['protected', 'unprotected', 'intimate'];
 String decimal(num n) => n.toStringAsFixed(2).replaceAll('.', ',');
+String durationLabel(int m) =>
+    '${m ~/ 60} ч ${(m % 60).toString().padLeft(2, '0')} мин';
+int? parseSleep(String input) {
+  final m = RegExp(r'^(\d{1,2})(?::([0-5]\d))?$').firstMatch(input.trim());
+  if (m == null) return null;
+  final n = int.parse(m[1]!) * 60 + int.parse(m[2] ?? '0');
+  return n <= 1440 ? n : null;
+}
+
+List<String> recentTags(Journal j) {
+  final result = <String, String>{};
+  for (final k in j.entries.keys.toList()..sort((a, b) => b.compareTo(a))) {
+    for (final tag in List<String>.from(j.entries[k]!['tags'] ?? [])) {
+      result.putIfAbsent(tag.toLowerCase(), () => tag);
+      if (result.length == 8) return result.values.toList();
+    }
+  }
+  return result.values.toList();
+}
+
 String summary(Map<String, dynamic> row) => [
   for (final k in ['pain', 'mood', 'desire'])
     if (row[k] != null) '${labels[k]} ${row[k]}/5',
   if (row['temperature'] != null) '${decimal(row['temperature'])} °C',
+  if (row['sleepMinutes'] != null) 'Сон: ${durationLabel(row['sleepMinutes'])}',
 ].join('   ·   ');
 
 Future<void> editDay(
@@ -42,6 +65,7 @@ Future<void> editDay(
         day,
         j.entries[key] ?? {},
         hidden: j.disabledFields,
+        suggestions: recentTags(j),
         onFields: (value) => fields = value,
       ),
     ),
@@ -65,7 +89,9 @@ class EntryPage extends StatefulWidget {
     super.key,
     this.hidden = const {},
     this.onFields,
+    this.suggestions = const [],
   });
+  final List<String> suggestions;
   final ValueChanged<Set<String>>? onFields;
   final Set<String> hidden;
   final DateTime day;
@@ -75,6 +101,94 @@ class EntryPage extends StatefulWidget {
 }
 
 class _EntryState extends State<EntryPage> {
+  List<String> get tags => List<String>.from(row['tags'] ?? []);
+  void toggleTag(String tag) {
+    final items = tags;
+    if (!items.remove(tag)) {
+      if (items.length >= 8) return;
+      items.add(tag);
+    }
+    setState(() {
+      dirty = true;
+      if (items.isEmpty) {
+        row.remove('tags');
+      } else {
+        row['tags'] = items;
+      }
+    });
+  }
+
+  Future<void> inputValue(bool sleep) async {
+    final form = GlobalKey<FormState>();
+    final minutes = row['sleepMinutes'] as int?;
+    final initial = sleep && minutes != null
+        ? '${minutes ~/ 60}:${(minutes % 60).toString().padLeft(2, "0")}'
+        : '';
+    var raw = initial;
+    final result = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(sleep ? 'Длительность сна' : 'Новая метка'),
+        content: Form(
+          key: form,
+          child: TextFormField(
+            key: const ValueKey('privateValue'),
+            autofocus: true,
+            initialValue: initial,
+            autocorrect: false,
+            enableSuggestions: false,
+            maxLength: sleep ? 5 : 32,
+            decoration: InputDecoration(
+              hintText: sleep ? '7:30' : 'Например, прогулка',
+              helperText: sleep
+                  ? 'Часы или часы:минуты'
+                  : 'Только в вашем дневнике',
+            ),
+            onChanged: (v) => raw = v,
+            validator: (v) {
+              if (sleep) {
+                return parseSleep(raw) == null ? 'От 0:00 до 24:00' : null;
+              }
+              if (raw.trim().isEmpty) return 'Укажите название';
+              if (tags.any(
+                (e) => e.toLowerCase() == raw.trim().toLowerCase(),
+              )) {
+                return 'Уже выбрана';
+              }
+              return null;
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Отмена'),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (form.currentState!.validate()) Navigator.pop(ctx, raw.trim());
+            },
+            child: const Text('Готово'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || result == null) return;
+    if (sleep) {
+      setState(() {
+        row['sleepMinutes'] = parseSleep(result);
+        dirty = true;
+      });
+    } else {
+      toggleTag(
+        widget.suggestions.firstWhere(
+          (e) => e.toLowerCase() == result.toLowerCase(),
+          orElse: () => result,
+        ),
+      );
+    }
+  }
+
   late final hidden = Set<String>.of(widget.hidden);
   double? get reading {
     final value = double.tryParse(temp.text.trim().replaceAll(',', '.'));
@@ -383,6 +497,52 @@ class _EntryState extends State<EntryPage> {
                     ),
                 ],
                 gap,
+                if (!hidden.contains('sleepMinutes'))
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.bedtime_outlined),
+                    title: const Text('Сон'),
+                    subtitle: Text(
+                      row['sleepMinutes'] == null
+                          ? 'Указать длительность'
+                          : durationLabel(row['sleepMinutes']),
+                    ),
+                    onTap: () => inputValue(true),
+                    trailing: row['sleepMinutes'] == null
+                        ? const Icon(Icons.add)
+                        : IconButton(
+                            tooltip: 'Убрать сон',
+                            icon: const Icon(Icons.clear),
+                            onPressed: () => setState(() {
+                              row.remove('sleepMinutes');
+                              dirty = true;
+                            }),
+                          ),
+                  ),
+                if (!hidden.contains('tags')) ...[
+                  gap,
+                  title('Мои метки'),
+                  Wrap(
+                    spacing: 6,
+                    children: [
+                      for (final tag in {...tags, ...widget.suggestions})
+                        FilterChip(
+                          label: Text(tag),
+                          selected: tags.contains(tag),
+                          onSelected: tags.length >= 8 && !tags.contains(tag)
+                              ? null
+                              : (_) => toggleTag(tag),
+                        ),
+                      if (tags.length < 8)
+                        ActionChip(
+                          avatar: const Icon(Icons.add),
+                          label: const Text('Своя метка'),
+                          onPressed: () => inputValue(false),
+                        ),
+                    ],
+                  ),
+                  gap,
+                ],
                 if (choices.keys.any((k) => !hidden.contains(k)))
                   ExpansionTile(
                     tilePadding: EdgeInsets.zero,
