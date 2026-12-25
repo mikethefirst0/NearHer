@@ -1,0 +1,10 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/day"
+ android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical"
+ android:padding="12dp" android:background="@drawable/day_bg" android:orientation="vertical">
+ <TextClock android:layout_width="match_parent" android:layout_height="wrap_content" android:format12Hour="EEE, d MMM" android:format24Hour="EEE, d MMM" android:textColor="#FFF6F5" android:textSize="19sp" android:textStyle="bold"/>
+ <TextView android:id="@+id/caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#F8DDE3" android:textSize="13sp" android:text="Мой день"/>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+  <TextView android:id="@+id/entry" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp" android:gravity="center" android:text="Запись" android:textSize="14sp" android:textColor="#FFF6F5" android:textStyle="bold"/>
+  <TextView android:id="@+id/calendar" android:layout_width="0dp" android:layout_weight="1.2" android:layout_height="48dp" android:gravity="center" android:text="Календарь" android:textSize="14sp" android:textColor="#FFF6F5" android:textStyle="bold"/>
+ </LinearLayout>
+</LinearLayout>
