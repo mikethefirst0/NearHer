@@ -123,7 +123,14 @@ class _WeeklyPageState extends State<WeeklyPage> {
     );
   }
 
-  Widget _fact(BuildContext context, String label, String value, {Key? key}) {
+  Widget _fact(
+    BuildContext context,
+    String label,
+    String value, {
+    Key? key,
+    (num, String Function(double))? count,
+  }) {
+    const bold = TextStyle(fontWeight: FontWeight.w600);
     return Padding(
       padding: const EdgeInsets.only(bottom: 6),
       child: Wrap(
@@ -132,11 +139,10 @@ class _WeeklyPageState extends State<WeeklyPage> {
         runSpacing: 2,
         children: [
           Text(label),
-          Text(
-            value,
-            key: key,
-            style: const TextStyle(fontWeight: FontWeight.w600),
-          ),
+          if (count == null)
+            Text(value, key: key, style: bold)
+          else
+            CountUp(count.$1, count.$2, textKey: key, style: bold),
         ],
       ),
     );
@@ -206,15 +212,20 @@ class _WeeklyPageState extends State<WeeklyPage> {
       _fact(
         context,
         'Дневник',
-        '${s.records} из ${s.elapsed} дн.',
+        '',
         key: const ValueKey('weekly-records'),
+        count: (s.records, (v) => '${v.round()} из ${s.elapsed} дн.'),
       ),
       if (s.sleepMean != null)
         _fact(
           context,
           'Сон',
-          '${durationLabel(s.sleepMean!)} · ${s.sleep.length} дн.',
+          '',
           key: const ValueKey('weekly-sleep'),
+          count: (
+            s.sleepMean!,
+            (v) => '${durationLabel(v.round())} · ${s.sleep.length} дн.',
+          ),
         )
       else
         _fact(context, 'Сон', 'нет данных'),
@@ -237,8 +248,13 @@ class _WeeklyPageState extends State<WeeklyPage> {
         _fact(
           context,
           'Привычки',
-          '${s.habitsDone} ${plural(s.habitsDone, ('отметка', 'отметки', 'отметок'))}',
+          '',
           key: const ValueKey('weekly-habits'),
+          count: (
+            s.habitsDone,
+            (v) =>
+                '${v.round()} ${plural(v.round(), ('отметка', 'отметки', 'отметок'))}',
+          ),
         ),
     ], tint: true);
   }

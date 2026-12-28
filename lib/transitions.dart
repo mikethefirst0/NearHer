@@ -95,9 +95,16 @@ class Flight extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Hero(
     tag: tag,
-    flightShuttleBuilder: (_, _, _, _, to) => Material(
-      type: MaterialType.transparency,
-      child: FittedBox(fit: BoxFit.scaleDown, child: (to.widget as Hero).child),
+    // The shuttle is built afresh: show final values, not another count-up.
+    flightShuttleBuilder: (context, _, _, _, to) => MediaQuery(
+      data: MediaQuery.of(to).copyWith(disableAnimations: true),
+      child: Material(
+        type: MaterialType.transparency,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: (to.widget as Hero).child,
+        ),
+      ),
     ),
     child: Material(type: MaterialType.transparency, child: child),
   );

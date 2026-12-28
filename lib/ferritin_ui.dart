@@ -46,9 +46,11 @@ class FerritinValue extends StatelessWidget {
     alignment: Alignment.centerLeft,
     child: Flight(
       tag: 'ferritin-value',
-      child: Text(
-        '${ferritinNumber(value)} нг/мл',
-        style: style?.copyWith(fontFeatures: tabular),
+      child: CountUp(
+        value,
+        (v) => '${ferritinNumber((v * 10).round() / 10)} нг/мл',
+        intro: false,
+        style: style,
       ),
     ),
   );

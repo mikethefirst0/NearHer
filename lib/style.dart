@@ -279,10 +279,10 @@ class Panel extends StatelessWidget {
     final c = Theme.of(context).colorScheme;
     return Container(
       width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 14),
-      padding: const EdgeInsets.all(18),
+      margin: const EdgeInsets.only(bottom: Space.m),
+      padding: const EdgeInsets.all(Space.l),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(Radii.lg),
         color: tint ? c.primaryContainer : c.surfaceContainerLow,
         border: Border.all(color: c.outlineVariant.withValues(alpha: .44)),
       ),
@@ -299,24 +299,67 @@ class Panel extends StatelessWidget {
 }
 
 Widget title(String text) => Padding(
-  padding: const EdgeInsets.only(bottom: 8),
-  child: Text(
-    text,
-    style: const TextStyle(
-      fontSize: 20,
-      height: 1.25,
-      fontWeight: FontWeight.w700,
+  padding: const EdgeInsets.only(bottom: Space.s),
+  child: Builder(
+    builder: (context) => Text(
+      text,
+      style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 20),
     ),
   ),
 );
 const gap = SizedBox(height: 12);
 
+/// A number that counts to its value; instant with reduce-motion.
+class CountUp extends StatelessWidget {
+  const CountUp(
+    this.value,
+    this.format, {
+    super.key,
+    this.style,
+    this.textKey,
+    this.intro = true,
+  });
+  final num value;
+  final String Function(double) format;
+  final TextStyle? style;
+  final Key? textKey;
+
+  /// Count from zero on first show, not only when the value changes.
+  final bool intro;
+
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+    tween: Tween(begin: intro ? 0 : null, end: value.toDouble()),
+    duration: Motion.of(context, Motion.slow),
+    curve: Motion.enter,
+    builder: (_, v, _) => Text(
+      format(v),
+      key: textKey,
+      style: (style ?? const TextStyle()).copyWith(fontFeatures: tabular),
+    ),
+  );
+}
+
+/// Accent of a cycle phase; the theme primary when the phase is unknown.
+Color phaseColor(String phase, ColorScheme c) {
+  final dark = c.brightness == Brightness.dark;
+  return switch (phase) {
+    'menstrual' => PhaseColors.menstrual(dark),
+    'follicular' => PhaseColors.follicular(dark),
+    'ovulation' => PhaseColors.ovulation(dark),
+    'luteal' => PhaseColors.luteal(dark),
+    _ => c.primary,
+  };
+}
+
 class Ring extends StatelessWidget {
-  const Ring(this.r, {super.key});
+  const Ring(this.r, {super.key, this.intro = true});
   final Rhythm r;
+  final bool intro;
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
+    final ink = phaseColor(r.phase, c);
     final value = ((r.day ?? 0) / (r.average ?? 28)).clamp(0.0, 1.0);
     final forecast =
         r.next != null &&
@@ -328,25 +371,25 @@ class Ring extends StatelessWidget {
       child: SizedBox.square(
         dimension: 192,
         child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: value),
-          curve: Curves.easeOutCubic,
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 460),
+          tween: Tween(begin: intro ? 0 : value, end: value),
+          curve: Motion.enter,
+          duration: Motion.of(context, Motion.slow),
           builder: (_, v, child) => CustomPaint(
-            painter: _Arc(v, c.primary, c.onPrimaryContainer, forecast),
+            painter: _Arc(v, ink, c.onPrimaryContainer, forecast),
             child: child,
           ),
           child: Center(
             child: r.day == null
-                ? Icon(Icons.spa_outlined, size: 52, color: c.primary)
+                ? Icon(Icons.spa_outlined, size: 52, color: ink)
                 : FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          '${r.day}',
+                        CountUp(
+                          r.day!,
+                          (v) => '${v.round()}',
+                          intro: intro,
                           style: TextStyle(
                             fontSize: 52,
                             height: 1.05,

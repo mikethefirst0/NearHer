@@ -63,7 +63,7 @@ Widget _phaseGuide(
           children: [
             if (ring) ...[
               Center(
-                child: Flight(tag: ringTag, child: Ring(rhythm)),
+                child: Flight(tag: ringTag, child: Ring(rhythm, intro: false)),
               ),
               gap,
             ],
