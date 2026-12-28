@@ -11,6 +11,7 @@ import 'sync.dart';
 import 'sync_page.dart';
 
 import 'style.dart';
+import 'feel.dart';
 import 'cycle.dart';
 import 'cycle_profile.dart';
 import 'planning.dart';
@@ -430,7 +431,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   : 'Необязательный код из 4–8 цифр',
             ),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.push(
+            onTap: () => Feel.push(
               ctx,
               MaterialPageRoute(
                 builder: (_) =>
@@ -450,7 +451,7 @@ class _SettingsPageState extends State<SettingsPage> {
                     : 'Последняя копия: ${pretty(date(j.lastBackup!))} ${date(j.lastBackup!).year} · ${relativeDay(date(j.lastBackup!), DateTime.now())}',
               ),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.push(
+              onTap: () => Feel.push(
                 ctx,
                 MaterialPageRoute(
                   builder: (_) => BackupPage(
@@ -467,7 +468,7 @@ class _SettingsPageState extends State<SettingsPage> {
               title: const Text('Импорт и экспорт циклов'),
               subtitle: const Text('Flo, Clue, Drip · JSON и CSV'),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.push(
+              onTap: () => Feel.push(
                 ctx,
                 MaterialPageRoute(builder: (_) => TransferPage(j, change)),
               ),
@@ -480,7 +481,7 @@ class _SettingsPageState extends State<SettingsPage> {
             title: const Text('Центр управления данными'),
             subtitle: const Text('Состав, предпросмотр и удаление записей'),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.push(
+            onTap: () => Feel.push(
               ctx,
               MaterialPageRoute(
                 builder: (_) =>
@@ -499,7 +500,7 @@ class _SettingsPageState extends State<SettingsPage> {
             title: const Text('Как работает шифрование'),
             subtitle: const Text('Сводки, коды и резервные копии'),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () => Navigator.push(
+            onTap: () => Feel.push(
               ctx,
               MaterialPageRoute(
                 builder: (_) => const Handbook(HelpSection.privacy),
@@ -523,7 +524,7 @@ class _SettingsPageState extends State<SettingsPage> {
               leading: const Icon(Icons.favorite_border),
               title: const Text('Секс и близость'),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.push(
+              onTap: () => Feel.push(
                 ctx,
                 MaterialPageRoute(
                   builder: (_) => IntimacyPage(partner: partner),
@@ -653,7 +654,7 @@ class _SettingsPageState extends State<SettingsPage> {
                             : 'Знакомство с NearHer',
                       ),
                       trailing: const Icon(Icons.chevron_right),
-                      onTap: () => Navigator.push(
+                      onTap: () => Feel.push(
                         ctx,
                         MaterialPageRoute<FirstAction>(
                           builder: (_) =>

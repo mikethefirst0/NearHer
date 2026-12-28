@@ -28,6 +28,7 @@ import 'journal.dart';
 import 'pair.dart';
 import 'snapshot.dart';
 import 'style.dart';
+import 'feel.dart';
 import 'preferences.dart';
 import 'recovery.dart';
 import 'welcome.dart';
@@ -644,6 +645,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
           );
           final pending = discoveries(j, r).any((d) => !d.open);
           void go(int i) => setState(() {
+            if (i != tab) Feel.select();
             monthFocus = null;
             tab = i;
           });
@@ -860,7 +862,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                                     'Фаза и список вещей на дату',
                                   ),
                                   trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Navigator.push(
+                                  onTap: () => Feel.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) => TripPage(
@@ -910,7 +912,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                                     'Запасы железа, приём и напоминания',
                                   ),
                                   trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Navigator.push(
+                                  onTap: () => Feel.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) =>
@@ -929,7 +931,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                                     'Курсы, приём и история',
                                   ),
                                   trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Navigator.push(
+                                  onTap: () => Feel.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) =>
@@ -948,7 +950,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                                     'Спокойные итоги семи дней',
                                   ),
                                   trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Navigator.push(
+                                  onTap: () => Feel.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) =>
@@ -965,7 +967,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                                     'Частота и даты ваших отметок',
                                   ),
                                   trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Navigator.push(
+                                  onTap: () => Feel.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) =>
@@ -982,7 +984,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                                     'Как отметки связаны с фазами цикла',
                                   ),
                                   trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Navigator.push(
+                                  onTap: () => Feel.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) =>
@@ -1001,7 +1003,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                                     'Заметки о цикле и вопросы для приёма',
                                   ),
                                   trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Navigator.push(
+                                  onTap: () => Feel.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) =>
@@ -1018,7 +1020,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                                     'Итоги приёмов и следующие шаги',
                                   ),
                                   trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Navigator.push(
+                                  onTap: () => Feel.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) =>
@@ -1033,7 +1035,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                                   ),
                                   title: const Text('Отчёт для врача'),
                                   trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Navigator.push(
+                                  onTap: () => Feel.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) => ReportPage(

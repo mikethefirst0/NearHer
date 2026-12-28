@@ -14,6 +14,7 @@ import 'envelope.dart';
 import 'guard.dart';
 import 'qr_photo_stub.dart' if (dart.library.io) 'qr_photo.dart';
 import 'style.dart';
+import 'feel.dart';
 import 'partner_summary.dart';
 import 'sync.dart';
 import 'sync_wire.dart';
@@ -51,7 +52,7 @@ class SyncTile extends StatelessWidget {
                       : 'Последний обмен: ${_time(sync.last!)}'),
       ),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => Navigator.push(
+      onTap: () => Feel.push(
         context,
         MaterialPageRoute(builder: (_) => ConnectionPage(sync, partner)),
       ),

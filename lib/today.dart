@@ -5,6 +5,7 @@ import 'lang.dart';
 import 'cycle.dart';
 import 'journal.dart';
 import 'style.dart';
+import 'feel.dart';
 import 'handbook.dart';
 import 'discoveries.dart';
 import 'planning.dart';
@@ -209,7 +210,10 @@ class StatusPrivacy extends StatelessWidget {
           title: Text(label, style: Theme.of(context).textTheme.bodyMedium),
           subtitle: const Text('Разовая сводка настраивается отдельно.'),
           trailing: const Icon(Icons.chevron_right),
-          onTap: openPair,
+          onTap: () {
+            Feel.select();
+            openPair();
+          },
         ),
       );
     },
@@ -320,29 +324,34 @@ class Today extends StatelessWidget {
           Semantics(
             button: true,
             label: tr('Справочник фаз'),
-            child: InkWell(
-              key: const ValueKey('phase-guide'),
-              borderRadius: BorderRadius.circular(16),
-              onTap: () => showPhaseGuide(context, r, j.discreet),
-              child: LayoutBuilder(
-                builder: (ctx, box) {
-                  final stacked =
-                      box.maxWidth < 270 ||
-                      MediaQuery.textScalerOf(ctx).scale(16) > 21;
-                  final ring = SizedBox.square(
-                    dimension: stacked ? 104 : box.maxWidth * .39,
-                    child: FittedBox(child: Ring(r)),
-                  );
-                  return stacked
-                      ? Column(children: [ring, gap, info])
-                      : Row(
-                          children: [
-                            ring,
-                            const SizedBox(width: 16),
-                            Expanded(child: info),
-                          ],
-                        );
+            child: PressScale(
+              child: InkWell(
+                key: const ValueKey('phase-guide'),
+                borderRadius: BorderRadius.circular(16),
+                onTap: () {
+                  Feel.select();
+                  showPhaseGuide(context, r, j.discreet);
                 },
+                child: LayoutBuilder(
+                  builder: (ctx, box) {
+                    final stacked =
+                        box.maxWidth < 270 ||
+                        MediaQuery.textScalerOf(ctx).scale(16) > 21;
+                    final ring = SizedBox.square(
+                      dimension: stacked ? 104 : box.maxWidth * .39,
+                      child: FittedBox(child: Ring(r)),
+                    );
+                    return stacked
+                        ? Column(children: [ring, gap, info])
+                        : Row(
+                            children: [
+                              ring,
+                              const SizedBox(width: 16),
+                              Expanded(child: info),
+                            ],
+                          );
+                  },
+                ),
               ),
             ),
           ),

@@ -5,6 +5,7 @@ import 'lang.dart';
 import 'handbook.dart';
 
 import 'style.dart';
+import 'feel.dart';
 import 'forher_art.dart';
 import 'calendar.dart';
 import 'cycle.dart';
@@ -36,48 +37,56 @@ class WelcomePage extends StatelessWidget {
       ).colorScheme;
       return Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: Material(
-          color: c.primaryContainer,
-          borderRadius: BorderRadius.circular(24),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            key: ValueKey(partner ? 'welcome-partner' : 'welcome-owner'),
-            onTap: () => choose(partner),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-              child: Row(
-                children: [
-                  Icon(
-                    partner
-                        ? Icons.volunteer_activism_outlined
-                        : Icons.spa_outlined,
-                    size: 30,
-                    color: c.onPrimaryContainer,
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          label,
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            color: c.onPrimaryContainer,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          hint,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: c.onPrimaryContainer,
-                          ),
-                        ),
-                      ],
+        child: PressScale(
+          child: Material(
+            color: c.primaryContainer,
+            borderRadius: BorderRadius.circular(24),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              key: ValueKey(partner ? 'welcome-partner' : 'welcome-owner'),
+              onTap: () {
+                Feel.select();
+                choose(partner);
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 18,
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      partner
+                          ? Icons.volunteer_activism_outlined
+                          : Icons.spa_outlined,
+                      size: 30,
+                      color: c.onPrimaryContainer,
                     ),
-                  ),
-                  Icon(Icons.chevron_right, color: c.onPrimaryContainer),
-                ],
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            label,
+                            style: theme.textTheme.titleLarge?.copyWith(
+                              color: c.onPrimaryContainer,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            hint,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: c.onPrimaryContainer,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.chevron_right, color: c.onPrimaryContainer),
+                  ],
+                ),
               ),
             ),
           ),
