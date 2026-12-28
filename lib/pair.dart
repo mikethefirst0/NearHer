@@ -4,13 +4,20 @@ import 'dart:convert';
 import 'envelope.dart';
 import 'files.dart';
 import 'guard.dart';
+import 'qr_photo_stub.dart' if (dart.library.io) 'qr_photo.dart';
 
-import 'package:material_ui/material_ui.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'lang.dart';
+
+import 'handbook.dart';
+
+import 'qr_camera.dart';
+
 import 'package:qr_flutter/qr_flutter.dart';
 
 import 'cycle.dart';
-import 'planning.dart';
+import 'partner_summary.dart';
 import 'snapshot.dart';
 import 'style.dart';
 
@@ -23,26 +30,81 @@ class SharePage extends StatefulWidget {
   State<SharePage> createState() => _SharePageState();
 }
 
-class _SharePageState extends State<SharePage> {
+class _SharePageState extends State<SharePage> with WidgetsBindingObserver {
   final selected = <String>{};
   List<String> codes = [];
   int index = 0;
   Timer? timer;
   String? code;
   bool busy = false, reveal = false;
+  int generation = 0;
+  bool reduced = false;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final next = MediaQuery.disableAnimationsOf(context);
+    if (next && !reduced) timer?.cancel();
+    reduced = next;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      generation++;
+      hide();
+    }
+  }
+
+  void hide() {
+    timer?.cancel();
+    if (mounted) {
+      setState(() {
+        codes = [];
+        reveal = false;
+        index = 0;
+      });
+    }
+  }
+
+  void play() {
+    timer?.cancel();
+    if (codes.length < 2) return;
+    timer = Timer.periodic(const Duration(milliseconds: 800), (_) {
+      if (mounted && codes.isNotEmpty) {
+        setState(() => index = (index + 1) % codes.length);
+      }
+    });
+  }
+
+  void step(int delta) {
+    timer?.cancel();
+    setState(() => index = (index + delta) % codes.length);
+  }
+
+  String payload() => Snapshot.make(
+    widget.r,
+    widget.mood,
+    selected,
+    DateTime.now(),
+    requests: widget.requests,
+  );
+
   Future<void> show({bool file = false}) async {
     if (busy) return;
+    final id = generation;
     setState(() => busy = true);
     try {
-      final raw = Snapshot.make(
-        widget.r,
-        widget.mood,
-        selected,
-        DateTime.now(),
-        requests: widget.requests,
-      );
+      final raw = payload();
       final data = code == null ? raw : await protect(raw, code!);
-      if (!mounted) return;
+      if (!mounted || id != generation) return;
       if (file) {
         await shareTextFile(
           data,
@@ -55,12 +117,7 @@ class _SharePageState extends State<SharePage> {
         codes = frames(data);
         index = 0;
       });
-      if (codes.length > 1) {
-        timer = Timer.periodic(
-          const Duration(milliseconds: 800),
-          (_) => setState(() => index = (index + 1) % codes.length),
-        );
-      }
+      if (!reduced) play();
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -76,6 +133,7 @@ class _SharePageState extends State<SharePage> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     timer?.cancel();
     super.dispose();
   }
@@ -93,7 +151,10 @@ class _SharePageState extends State<SharePage> {
             'Прогноз: ${pretty(date(r.window!['startDate']!))} – ${pretty(date(r.window!['endDate']!))}',
     };
     return Scaffold(
-      appBar: AppBar(title: const Text('Поделиться')),
+      appBar: AppBar(
+        actions: const [HelpButton(HelpSection.qr)],
+        title: const Text('Поделиться'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -115,13 +176,20 @@ class _SharePageState extends State<SharePage> {
                       : 'Следующая менструация',
                 ),
                 value: selected.contains(opt.key),
-                onChanged: (v) => setState(() {
-                  if (v == true) {
-                    selected.add(opt.key);
-                  } else {
-                    selected.remove(opt.key);
-                  }
-                }),
+                onChanged: busy
+                    ? null
+                    : (v) => setState(() {
+                        if (v == true) {
+                          selected.add(opt.key);
+                        } else {
+                          selected.remove(opt.key);
+                        }
+                      }),
+              ),
+            if (options.isNotEmpty)
+              PreviewSummaryButton(
+                buildPayload: payload,
+                count: busy ? 0 : selected.length,
               ),
             gap,
             Text(
@@ -180,6 +248,7 @@ class _SharePageState extends State<SharePage> {
                         },
                 ),
                 if (code != null) ...[
+                  Text('Идентификатор: ${codeLabel(code!)}'),
                   TextButton(
                     onPressed: () => setState(() => reveal = !reveal),
                     child: Text(reveal ? 'Скрыть код' : 'Показать код пары'),
@@ -214,14 +283,49 @@ class _SharePageState extends State<SharePage> {
               'Кадр ${index + 1} из ${codes.length}',
               textAlign: TextAlign.center,
             ),
+            if (codes.length > 1) ...[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton(
+                    tooltip: tr('Предыдущий кадр'),
+                    onPressed: () => step(-1),
+                    icon: const Icon(Icons.skip_previous),
+                  ),
+                  IconButton(
+                    tooltip: tr(
+                      timer?.isActive == true ? 'Пауза' : 'Воспроизвести',
+                    ),
+                    onPressed: () {
+                      if (timer?.isActive == true) {
+                        timer?.cancel();
+                      } else {
+                        play();
+                      }
+                      setState(() {});
+                    },
+                    icon: Icon(
+                      timer?.isActive == true
+                          ? Icons.pause_circle_outline
+                          : Icons.play_circle_outline,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: tr('Следующий кадр'),
+                    onPressed: () => step(1),
+                    icon: const Icon(Icons.skip_next),
+                  ),
+                ],
+              ),
+              Text(
+                reduced && timer?.isActive != true
+                    ? 'Кадры меняются вручную. Используйте стрелки или нажмите «Воспроизвести».'
+                    : 'Если один кадр не считывается, остановите показ и выберите его вручную.',
+                textAlign: TextAlign.center,
+              ),
+            ],
             gap,
-            OutlinedButton(
-              onPressed: () {
-                timer?.cancel();
-                setState(() => codes = []);
-              },
-              child: const Text('Скрыть код'),
-            ),
+            OutlinedButton(onPressed: hide, child: const Text('Скрыть код')),
             ExpansionTile(
               title: const Text('Передать текстом'),
               children: [SelectableText(codes.join('\n'))],
@@ -234,34 +338,96 @@ class _SharePageState extends State<SharePage> {
 }
 
 class Receive extends StatefulWidget {
-  const Receive({super.key});
+  const Receive({super.key, this.photo = pickQrPhoto});
+  final Future<String?> Function() photo;
   @override
   State<Receive> createState() => _ReceiveState();
 }
 
-class _ReceiveState extends State<Receive> {
+class _ReceiveState extends State<Receive> with WidgetsBindingObserver {
   final input = TextEditingController();
   Assembly receiving = Assembly();
   bool camera = false, done = false;
-  bool reading = false;
+  bool reading = false, picking = false;
+  int revision = 0;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused && camera) {
+      setState(() => camera = false);
+    }
+  }
+
+  void reset({bool forget = false}) {
+    revision++;
+    input.clear();
+    setState(() {
+      camera = false;
+      error = null;
+      receiving = Assembly();
+      if (forget) session = null;
+    });
+  }
+
+  Future<void> pick(bool image) async {
+    if (picking || reading || done) return;
+    final id = revision;
+    setState(() {
+      camera = false;
+      picking = true;
+      error = null;
+    });
+    try {
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted || revision != id) return;
+      final value = image ? await widget.photo() : await pickSummary();
+      if (mounted && value != null && revision == id) await take(value);
+    } catch (_) {
+      if (mounted && revision == id) {
+        setState(
+          () => error = image
+              ? 'Нужен снимок с одним QR-кодом до 10 МБ.'
+              : 'Нужен файл сводки JSON до 16 КБ.',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => picking = false);
+    }
+  }
+
   String? session;
   String? error;
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     input.dispose();
     super.dispose();
   }
 
   Future<void> take(String raw) async {
     if (done || reading || !mounted) return;
+    final id = revision;
     reading = true;
     try {
       if (raw.length > 32768) throw const FormatException();
       final text = raw.trim();
+      if (text.isEmpty) throw const FormatException();
       if (text.startsWith('cpair1:')) {
-        await readCode(text);
-        if (!mounted) return;
         input.clear();
+        if (receiving.parts.isNotEmpty) {
+          setState(() {
+            camera = false;
+            error = 'Это код пары. Чтобы сменить код, сначала нажмите «Начать заново».';
+          });
+          return;
+        }
+        await readCode(text);
+        if (!mounted || id != revision) return;
         setState(() {
           session = text;
           camera = false;
@@ -270,38 +436,49 @@ class _ReceiveState extends State<Receive> {
         });
         return;
       }
-      for (final line in text.startsWith('{') ? [text] : text.split('\n')) {
-        var data = line.startsWith('{') ? line : receiving.add(line);
-        if (data != null) {
-          final protected =
-              jsonDecode(data) is Map &&
-              (jsonDecode(data) as Map).containsKey('ciphertext');
-          if (protected && session == null) {
-            setState(() {
-              camera = false;
-              receiving = Assembly();
-              error =
-                  'Сначала отсканируйте код пары, затем повторите передачу.';
-            });
-            return;
-          }
-          if (session != null) {
-            data = await openEnvelope(data, session!);
-            if (!mounted) return;
-          }
-          Snapshot.parse(data);
-          done = true;
-          Navigator.pop(context, data);
+      final trial = receiving.copy();
+      final plain = text.startsWith('{');
+      final lines = plain
+          ? [text]
+          : const LineSplitter()
+                .convert(text)
+                .where((s) => s.trim().isNotEmpty);
+      String? data;
+      for (final line in lines) {
+        data = plain ? line : trial.add(line);
+      }
+      if (data != null) {
+        final decoded = jsonDecode(data);
+        final protected = decoded is Map && decoded.containsKey('ciphertext');
+        if (protected && session == null) {
+          setState(() {
+            camera = false;
+            receiving = Assembly();
+            error = 'Сначала отсканируйте код пары, затем повторите передачу.';
+          });
           return;
         }
+        if (session != null) {
+          data = await openEnvelope(data, session!);
+          if (!mounted || id != revision) return;
+        }
+        Snapshot.parse(data);
+        if (ModalRoute.of(context)?.isCurrent != true) return;
+        done = true;
+        Navigator.pop(context, data);
+        return;
       }
-      setState(() => error = null);
-    } catch (_) {
-      if (!mounted) return;
+      input.clear();
       setState(() {
-        camera = false;
-        receiving = Assembly();
-        error = 'Не удалось прочитать сводку. Проверьте формат и код пары.';
+        receiving = trial;
+        error = null;
+      });
+    } catch (_) {
+      if (!mounted || id != revision) return;
+      setState(() {
+        error = receiving.parts.isEmpty
+            ? 'Не удалось прочитать сводку. Проверьте формат и код пары.'
+            : 'Кадр не подошёл. Собранные кадры сохранены. Для другой сводки начните заново.';
       });
     } finally {
       reading = false;
@@ -310,7 +487,10 @@ class _ReceiveState extends State<Receive> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Получить сводку')),
+    appBar: AppBar(
+      actions: const [HelpButton(HelpSection.qr)],
+      title: const Text('Получить сводку'),
+    ),
     body: ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -320,59 +500,66 @@ class _ReceiveState extends State<Receive> {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.lock_outline),
             title: const Text('Код принят. Теперь откройте защищённую сводку.'),
+            subtitle: Text('Идентификатор: ${codeLabel(session!)}'),
             trailing: IconButton(
-              tooltip: 'Забыть код',
+              tooltip: tr('Забыть код'),
               icon: const Icon(Icons.close),
-              onPressed: reading
-                  ? null
-                  : () => setState(() {
-                      session = null;
-                      receiving = Assembly();
-                      input.clear();
-                    }),
+              onPressed: () => reset(forget: true),
             ),
           ),
         if (camera && cameraScanAvailable)
-          SizedBox(
-            height: 300,
-            child: MobileScanner(
-              onDetect: (capture) {
-                for (final b in capture.barcodes) {
-                  if (b.rawValue != null) take(b.rawValue!);
-                }
-              },
-              errorBuilder: (_, _) => const Center(
-                child: Text(
-                  'Камера недоступна. Проверьте разрешения или вставьте код.',
-                ),
-              ),
-            ),
+          QrCamera(
+            onRead: (value) {
+              if (mounted && camera && !picking) take(value);
+            },
           ),
         gap,
         if (cameraScanAvailable)
           FilledButton.icon(
             icon: const Icon(Icons.qr_code_scanner),
-            onPressed: () => setState(() => camera = !camera),
+            onPressed: picking
+                ? null
+                : () {
+                    FocusScope.of(context).unfocus();
+                    setState(() => camera = !camera);
+                  },
             label: Text(camera ? 'Остановить камеру' : 'Сканировать QR'),
           ),
-        if (receiving.total != null)
-          Text('Получено: ${receiving.parts.length} из ${receiving.total}'),
-        if (receiving.total != null)
+        if (receiving.total != null) ...[
+          gap,
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              'Получено: ${receiving.parts.length} из ${receiving.total}',
+            ),
+          ),
+          const SizedBox(height: 6),
           LinearProgressIndicator(
             value: receiving.parts.length / receiving.total!,
+            minHeight: 6,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Остались кадры: ${receiving.missing.take(8).join(", ")}${receiving.missing.length > 8 ? "…" : ""}',
+          ),
+          const Text(
+            'На втором телефоне приостановите показ и выберите пропущенный кадр. Повторы не мешают.',
+          ),
+          TextButton.icon(
+            onPressed: () => reset(),
+            icon: const Icon(Icons.refresh),
+            label: const Text('Начать заново'),
+          ),
+        ],
+        if (cameraScanAvailable)
+          TextButton.icon(
+            onPressed: picking ? null : () => pick(true),
+            icon: const Icon(Icons.image_outlined),
+            label: const Text('QR из изображения'),
           ),
         TextButton.icon(
-          onPressed: () async {
-            setState(() => camera = false);
-            try {
-              final s = await pickSummary();
-              if (s != null && mounted) await take(s);
-            } catch (_) {
-              if (mounted) {
-                setState(() => error = 'Нужен файл сводки JSON до 16 КБ.');
-              }
-            }
-          },
+          onPressed: picking ? null : () => pick(false),
           icon: const Icon(Icons.folder_open),
           label: const Text('Открыть файл'),
         ),
@@ -388,14 +575,14 @@ class _ReceiveState extends State<Receive> {
           maxLines: 4,
           enableSuggestions: false,
           autocorrect: false,
-          decoration: const InputDecoration(
-            labelText: 'Или вставьте текст сводки',
+          decoration: InputDecoration(
+            labelText: tr('Или вставьте текст сводки'),
             border: OutlineInputBorder(),
           ),
         ),
         gap,
         OutlinedButton(
-          onPressed: () => take(input.text),
+          onPressed: picking ? null : () => take(input.text),
           child: const Text('Прочитать'),
         ),
       ],
@@ -410,38 +597,24 @@ class PartnerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = snapshot;
-    final stamp = s == null ? null : DateTime.parse(s.published).toLocal();
+    final now = DateTime.now();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Panel([
-          const Align(
-            alignment: Alignment.centerLeft,
-            child: Icon(Icons.favorite_border_rounded, size: 36),
-          ),
-          gap,
-          title(
-            s == null
-                ? 'Пока нет сводки'
-                : 'Сводка от ${pretty(stamp!)} · ${stamp.year}',
-          ),
-          if (s == null)
+        if (s != null)
+          SharedSummary(s)
+        else
+          Panel([
+            const Align(
+              alignment: Alignment.centerLeft,
+              child: Icon(Icons.favorite_border_rounded, size: 36),
+            ),
+            gap,
+            helpTitle('Пока нет сводки', HelpSection.qr, 'Получить сводку'),
             const Text(
               'Попросите показать QR-код. Вы увидите только то, чем с вами решили поделиться.',
-            )
-          else ...[
-            if (s.status != null) title(moods[s.status]!),
-            if (s.phase != null) Text('Оценка фазы: ${phases[s.phase]}'),
-            if (s.start != null)
-              Text(
-                'Прогноз: ${pretty(date(s.start!))} – ${pretty(date(s.end!))}',
-              ),
-            for (final key in s.requests) Text(care[key]!),
-            gap,
-            Text(freshness(stamp!, DateTime.now())),
-            const Text('Разовая сводка. Самочувствие могло измениться.'),
-          ],
-        ], tint: true),
+            ),
+          ], tint: true),
         FilledButton.icon(
           onPressed: receive,
           icon: const Icon(Icons.qr_code_scanner),
@@ -449,12 +622,21 @@ class PartnerView extends StatelessWidget {
         ),
         gap,
         Panel([
-          title('Как поддержать'),
+          helpTitle('Как поддержать', HelpSection.sync, 'Сводка партнёра'),
           Text(
-            stamp != null && DateTime.now().difference(stamp).inHours >= 24
-                ? 'Сводка не за сегодня. Сначала спросите, как сейчас дела.'
+            s != null &&
+                    (!s.isForDay(now) ||
+                        DateTime.parse(s.published).isAfter(now))
+                ? 'Спросите, как сейчас дела, прежде чем опираться на прошлые пожелания.'
                 : s != null && s.requests.isNotEmpty
-                ? 'Пожелание: ${care[s.requests.first]}. Уточните, актуально ли оно сейчас.'
+                ? switch (s.requests.first) {
+                    'warm_tea' => '«Хочешь, я заварю чай? Какой тебе сейчас больше нравится?»',
+                    'walk' => '«Можем недолго пройтись рядом с домом. Если устанешь, сразу вернёмся».',
+                    'silence' =>
+                      '«Я рядом. Можешь не отвечать, если хочется тишины».',
+                    'movie' => '«Давай выберем что-нибудь лёгкое. Если захочешь спать, досмотрим в другой раз».',
+                    _ => '«Могу приготовить ужин или заняться уборкой. Что было бы полезнее?»',
+                  }
                 : s?.status == 'want_silence'
                 ? 'Предложите время в тишине. Не требуйте ответа.'
                 : s?.status == 'low_energy'

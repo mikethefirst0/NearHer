@@ -127,6 +127,8 @@ void main() {
     );
     await tester.tap(find.text('Для себя'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Начать с нуля'));
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Отметить день месячных'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Отметить день месячных'));
@@ -158,7 +160,9 @@ void main() {
       tester.view.resetDevicePixelRatio();
       tester.platformDispatcher.clearTextScaleFactorTestValue();
     });
-    await tester.pumpWidget(NearHerApp(Journal()..partner = false, (_) async {}));
+    await tester.pumpWidget(
+      NearHerApp(Journal()..partner = false, (_) async {}),
+    );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });

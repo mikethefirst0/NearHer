@@ -1,0 +1,250 @@
+1220	Nothing to send yet. Your partner may still have the previous summary.
+1221	No changes
+1222	Summary sent
+1223	The transfer went through, but the time was not saved.
+1224	{} at {}:{}
+1225	Connection paused
+1226	Auto-update is on
+1227	Updating…
+1228	Connection paused: another role
+1229	Encrypted summary over the network
+1230	Last exchange: {}
+1231	A valid pair code is needed, not a summary.
+1232	Check the pair code. A connection code is needed, not a summary.
+1233	Disconnect?
+1234	New data will no longer be shared. Copies already sent will not be deleted. For a new pair, create a new code and use a different WebDAV folder.
+1235	Disconnect
+1236	Clear the sharing log?
+1237	Only the list of operations on this phone will be deleted. The time of the last exchange, the connection and the summary are kept. Data already sent cannot be recalled.
+1238	Clear
+1239	The log was cleared on this device.
+1240	Could not clear the log. Try again later.
+1241	Partner access
+1242	Changes apply to new summaries. To share nothing, turn on the pause.
+1243	Phone connection
+1244	Connection is on
+1245	Sharing is paused
+1246	Public ntfy.sh service
+1247	Your own WebDAV
+1248	Sharing stopped. The pair code is kept.
+1249	Waiting for an update
+1250	Return to the original role or disconnect.
+1251	Last successful operation: {}
+1252	Auto-update
+1253	On opening and every minute while the app is active.
+1254	Show connection code
+1255	Check now
+1256	Send now
+1257	No received summaries in the log yet.
+1258	No sends in the log yet. One-time QR codes and files are not counted here.
+1259	Received summaries
+1260	Send history
+1261	Up to 20 operations, without values
+1262	Clear the log
+1263	Disconnect
+1264	Receive summaries
+1265	Share automatically
+1266	Both phones must use the same connection method. This is separate from a one-time QR.
+1267	Without your own server
+1268	Via ntfy.sh. The service sees network addresses, time, size and the channel name. The content is encrypted. Storage is temporary.
+1269	Specify a separate folder for the pair. The snapshot.enc.json file will be overwritten. Read access is enough for your partner.
+1270	HTTPS address of the folder
+1271	WebDAV login
+1272	App password
+1273	Code from the first phone
+1274	Close camera
+1275	Scan code
+1276	Or paste the pair code
+1277	Clear the pair code
+1278	Compare on both phones: {}
+1279	History, symptoms, notes and habits stay here. Changes to allowed fields are sent without separate confirmation.
+1280	I allow automatic receiving
+1281	I allow automatic sending
+1282	On opening and while the app is active. The key is stored on the device.
+1283	Connect
+1284	Create a connection and show the QR
+1285	Connection code
+1286	On the second phone: “For a partner” → “Connect phones”. Show the code only to your partner: it is the key to all future summaries.
+1287	Code as text
+1288	Copied
+1289	Copy code
+1290	The code stays in the clipboard. Paste it only for your partner, then copy any other text.
+1291	Hide
+1292	Cycle phase
+1293	Next period window
+1294	How I feel today
+1295	Requests for help
+1296	A direct HTTPS folder address is needed, without a login, parameters or redirects.
+1297	The server denied access. Check the login and the file permissions.
+1298	No summary yet. Ask to send it again.
+1299	The message size exceeds the limit.
+1300	The server did not accept the request. Check the address and permissions.
+1301	The server did not respond in time.
+1302	Could not connect. Check the internet connection.
+1303	The summary failed verification. Check the pair code and the date on the phone.
+1304	Could not save the connection. Sharing stopped.
+1305	Cycle phases
+1306	The forecast is paused. You can read the guide without a calculation.
+1307	For a personal calculation, add dates to the calendar.
+1308	Cycle day: {} · {}
+1309	In the diary you can log pain intensity and note what helped. If it is easier, mark several dates at once in the calendar.
+1310	Compare sleep and mood with previous weeks. For plans, how you feel today matters more than the day number.
+1311	This is an estimated window, not a confirmation of ovulation. You can save temperature and other observations in the diary.
+1312	If you notice recurring sensations before your period, add your own tag and compare it by date in Analysis.
+1313	There is no estimated phase yet. Choose any phase to read about it.
+1314	Support
+1315	Closeness and comfort
+1316	A calendar estimate is not suitable for contraception.
+1317	Today, {}
+1318	My rhythm
+1319	Checking sharing settings…
+1320	Sharing is paused. After resuming, the status may go into the summary.
+1321	The status is part of auto-sharing. Changes may be sent without confirmation.
+1322	Sharing stopped: another role is selected.
+1323	The status is not part of the automatic summary.
+1324	The status is not sent automatically.
+1325	A one-time summary is set up separately.
+1326	Forecast paused
+1327	Cycle excluded from calculation
+1328	Add dates in the calendar
+1329	The estimate has passed
+1330	Start with the first mark
+1331	Your cycle
+1332	Period forecast · {}
+1333	Usually {} d
+1334	Manual · {} d
+1335	Phase guide
+1336	Remove today’s mark
+1337	How are you feeling?
+1338	The phrase is hidden until tomorrow
+1339	{} · Habits {}/{}
+1340	The forecast is approximate and not suitable for contraception.
+1341	{} · from {} cycles
+1342	Estimated start · ±{} d. This is not a guaranteed interval.
+1343	Check against history
+1344	Average deviation: {} d · dates: {}
+1345	Recalculated with the current settings. Only earlier cycles were used for each date.
+1346	Matched
+1347	{} d {} than calculated
+1348	Average length for the calendar: {} d. With more weight on recent records: {} d. Difference between the shortest and longest of the recent cycles: {} d. This is an estimate from past data, not a measured forecast accuracy.
+1349	{} d is set manually for the calendar. Variation in past records: {} d. It does not change the chosen length.
+1350	Entry saved
+1351	No entry
+1352	later
+1353	earlier
+1354	No suitable dates found. Choose an unpacked JSON or CSV of up to 8 MB with no more than 2,000 periods. Check the format and dates. Nothing was changed.
+1355	Cycle history
+1356	Import from another app
+1357	Flo, Clue, Drip, NearHer and Peri v1. In Preview use test files. By default only period dates are imported.
+1358	How to prepare the file
+1359	Avatar → Help → Contact us. Request JSON, not TXT. Choose the file with the cycle history.
+1360	Menu → Settings → Download my data. Unpack the archive with the Clue password on your device. Choose measurements.json, not the settings.
+1361	CSV or another JSON
+1362	CSV files with start and end dates or a length, daily marks, Drip CSV and JSON, and NearHer / Peri v1 history all work. ZIP and PDF are not read. Up to 8 MB.
+1363	Choose file
+1364	Choose another file
+1365	{} · check
+1366	Periods recognised: {}
+1367	Selected: {} of {} new · days: {}
+1368	Start only: {}. No length is given, only the first day is marked.
+1369	Errors: {}. Skipped rows or records no. {}{}.
+1370	Other or excluded records: {}
+1371	Repeated marks: {}
+1372	Matches: {} · Conflicts: {}\nExcluded from calculation: {}
+1373	From {} to {}
+1374	Deselect all
+1375	Select all
+1376	One day
+1377	Until {} · marks: {}
+1378	Show more
+1379	Import intensity
+1380	New days: {}. Only for the selected periods.
+1381	Fill in earlier dates
+1382	Add intensity to empty fields: {}. Dates will not change.
+1383	Import temperature
+1384	Days with a measurement: {}. Only into empty diary fields.
+1385	Already filled in: {}. Your values are kept.
+1386	Different values for one day: {}. They will be skipped.
+1387	Check marks · {}
+1388	More marks
+1389	New periods that overlap are skipped. Notes and other diary fields are not changed.
+1390	The calendar has changed. Choose the file again.
+1391	New days: {}. Intensity marks: {}.{}
+1392	Add to calendar
+1393	Fill in the diary
+1394	Add dates and marks
+1395	Cancel import
+1396	Export dates
+1397	CSV without encryption. Only the start, length and exclusion from calculations. It contains no diary, settings or keys. It is not a full backup.
+1398	Share CSV
+1399	 and others
+1400	 Temperature measurements: {}.
+1401	PMS · {}
+1402	Flow · {}
+1403	{} days
+1404	Entries: {} of {}
+1405	No entries for either period. Add them in the diary.
+1406	Pain 4–5
+1407	Mood 1–2
+1408	Now
+1409	Before
+1410	{} of {} d{}
+1411	A percentage comparison needs at least {} marks in each period.
+1412	Days with such ratings · {}
+1413	For each indicator only days with its rating are counted. Gaps are not treated as zeros.
+1414	PMS and flow
+1415	Days with marks, with no estimate for missed days.
+1416	Now: {} d · Before: {} d
+1417	Average sleep duration
+1418	Last measurement · {}
+1419	Six measurements are needed for a comparison.
+1420	Average of the last three measurements relative to the previous three: {}{} °C.
+1421	All three values are at least 0.2 °C above the earlier average. This does not confirm ovulation.
+1422	Your rhythm
+1423	More completed cycles needed for an estimate: {}.
+1424	Typical cycle
+1425	{} d
+1426	Completed cycles in the calculation: {}
+1427	{}–{} d
+1428	Variation
+1429	An estimate from your history, not a diagnosis.
+1430	How would you like to start?
+1431	The role can be changed in settings. The connection between phones is turned on separately.
+1432	Calendar, wellbeing diary and cycle analysis
+1433	A summary by invitation and support ideas
+1434	See an example
+1435	From a backup
+1436	Preview · For fictional data only. Changes in demo mode are not saved.
+1437	Press and hold a date and drag to the last day of the period. Repeating the gesture over marked days clears the marks.
+1438	Press and hold a date without moving to open the diary. The button at the top of the Today screen opens a quick entry.
+1439	Compare how you felt over two periods. After three completed cycles a regularity estimate will appear.
+1440	Receiving a summary
+1441	Tap “Receive a summary” on the Today screen. The other person chooses what to share. The private diary is not shared.
+1442	Freshness
+1443	Look at the summary date. If it is not from today, first ask how things are now.
+1444	Open Care to choose a phrase or work through a situation. Marks about help stay with you.
+1445	Introduction
+1446	Only the example changes, not your role.
+1447	Support as a couple
+1448	Your personal calendar
+1449	A QR is enough for a one-time summary. Auto-sharing is optional.
+1450	You can start with a single date. Forecasts are approximate and can be paused.
+1451	See a sample summary
+1452	Try the calendar gesture
+1453	A personal calendar without sharing. On Android the name and icon on the home screen will change.
+1454	Setting up a connection does not start sharing without your consent.
+1455	Period dates can be imported from other trackers. Before adding you will see the result of the file check.
+1456	Open without connecting
+1457	Start from scratch
+1458	Set up connection
+1459	Import dates from a file
+1460	What a summary looks like
+1461	Practice week
+1462	Fictional data. Nothing will be saved or sent.
+1463	In a real summary the fields are chosen by the person who sends it. Try adding wellbeing to a wish.
+1464	Add wellbeing
+1465	Press and hold Tuesday and drag to Friday. Repeat to clear the marks. You can also tap days one by one.
+1466	Days marked: {}
+1467	Press and hold a single date without moving to try the diary.
+1468	Clear the example
+1469	Back to the introduction

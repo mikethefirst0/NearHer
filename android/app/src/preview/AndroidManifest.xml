@@ -1,0 +1,28 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <activity android:name="dev.nearher.app.MainActivity">
+            <intent-filter tools:node="removeAll" />
+        </activity>
+        <activity-alias android:name="${applicationId}.NearHerLauncher"
+            android:targetActivity="dev.nearher.app.MainActivity"
+            android:enabled="true" android:exported="true"
+            android:label="NearHer Preview" android:icon="@mipmap/nearher_pair"
+            android:roundIcon="@mipmap/nearher_pair_round">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name="${applicationId}.ForHerLauncher"
+            android:targetActivity="dev.nearher.app.MainActivity"
+            android:enabled="false" android:exported="true"
+            android:label="ForHer" android:icon="@mipmap/forher"
+            android:roundIcon="@mipmap/forher">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+    </application>
+</manifest>

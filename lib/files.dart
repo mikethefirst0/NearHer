@@ -3,11 +3,16 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:share_plus/share_plus.dart';
 
-Future<String?> pickSummary({bool history = false}) async {
-  final limit = history ? 1048576 : 16384;
+const cycleFileLimit = 8 * 1024 * 1024;
+Future<String?> pickSummary({bool history = false, bool cycles = false}) async {
+  final limit = cycles
+      ? cycleFileLimit
+      : history
+      ? 1048576
+      : 16384;
   final files = await FilePicker.pickFiles(
     type: FileType.custom,
-    allowedExtensions: history ? ['json', 'csv'] : ['json'],
+    allowedExtensions: history || cycles ? ['json', 'csv'] : ['json'],
   );
   if (files.isEmpty) return null;
   final f = files.single;

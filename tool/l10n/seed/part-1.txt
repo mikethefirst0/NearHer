@@ -1,0 +1,230 @@
+210	Wishes go into the code only with your permission.
+211	What is needed most right now?
+212	Before offering a solution, let her choose between talking, doing and quiet. Accept a fourth option too: “I don’t know yet”.
+213	Shall I listen, help with something or simply be near?
+214	One task, start to finish
+215	Take on not only the doing but the planning too. For example, think up dinner, check the groceries and clear the dishes.
+216	I can take care of dinner. Is there anything you don’t feel like today?
+217	Close from a distance
+218	Send a short voice message without a question at the end. Do not check how fast the reply comes.
+219	I saw something funny and wanted to tell you right away. No need to reply.
+220	Rest without explanations
+221	Leave free time in the shared plan. Nobody has to prove they are tired enough.
+222	We can move the meeting or just stay in. Either works for me.
+223	Notice the unnoticed
+224	Name one small thing that made your day easier. Do not turn gratitude into a new duty.
+225	Thank you for leaving breakfast for me. It really helped this morning.
+226	Two simple options
+227	Instead of a long list, offer two manageable options and leave room to decline both.
+228	Tea, water or nothing for now?
+229	Shopping without guessing
+230	Before going to the shop, check exactly which product is needed. If it is not there, ask whether a substitute is fine.
+231	Will you show me the pack? If they don’t have it, I’ll text you first.
+232	Coming back to the conversation
+233	After a hard topic, do not demand a decision at once. Agree on when it would be convenient to return to it.
+234	Let’s take a pause. Would you rather continue tonight or tomorrow?
+235	Quiet presence
+236	Offer to spend time side by side doing different things. Mute the phone and do not fill every pause with questions.
+237	I can read next to you. Or would you rather be alone?
+238	Fixing a misstep
+239	If the advice turned out to be unwanted, admit it without excuses and hand the conversation back.
+240	I think I rushed to a solution. Shall we try again? I’m listening.
+241	A route with a margin
+242	For a walk, pick a short route with places to rest. Decide in advance how to head back early if you feel like it.
+243	Let’s start with a small loop. We don’t have to go on.
+244	On duty for small things
+245	Take on one recurring chore until the end of the week. First check whether that would be convenient.
+246	I can do the dishes myself for a few days. Would that free up your evening?
+247	A date across two cities
+248	Pick one song or a short story. Each of you shares one moment that stood out.
+249	Shall we listen to the same thing on the way and swap impressions in the evening?
+250	Don’t lean on yesterday
+251	Yesterday’s wish does not become a rule. One short question is more useful than automatic repetition.
+252	Last time a walk helped. Do you want the same today or something else?
+253	A plan for a low-energy day
+254	In a calm moment, agree on which task can be dropped without consequences on a hard day.
+255	Let’s choose what can be calmly skipped when one of us has no energy.
+256	Your own word for a pause
+257	Come up with a short signal for an overloaded evening. Discuss in advance what follows it and when you get back in touch.
+258	If I say “break”, can we put the conversation aside for a while and return later?
+259	Support both ways
+260	Take turns naming one request each. It is fine to answer that there is not enough energy right now and offer a smaller step.
+261	What would make your day easier right now? Then I’ll say what I’d like too.
+262	What to keep for the future
+263	Recall one moment of care that went well. Ask what would be worth repeating and what is better done differently.
+264	When did you feel especially calm next to me? I want to understand better what helps.
+265	CDC · in English
+266	When HIV post-exposure prophylaxis is needed
+267	Oral sex and STI prevention
+268	How to use a dental dam
+269	Better Health Channel · in English
+270	Oral sex and contact with blood
+271	NHS · in English
+272	Condoms and lubricant
+273	The cycle and the chance of pregnancy
+274	Sex Therapy London, NHS · in English
+275	Pain during sex
+276	WHO · in Russian
+277	Menstrual health
+278	Periods and period products
+279	PMS and a symptom diary
+280	UNFPA · in English
+281	Questions and myths about periods
+282	UNESCO · in English
+283	Puberty and hygiene
+284	WASH United · in English
+285	Menstrual Hygiene Day
+286	WHO · in English
+287	Health and the right to privacy
+288	How to start the conversation
+289	Choose a calm time. First ask whether now is a good moment to talk. Leave room to return to the topic later.
+290	I’d like to tell you what helps me during my period. Is now a good time?
+291	Would you like to tell me how best to support you? Another time is fine too.
+292	Shopping and comfort
+293	If help with shopping is needed, specify the type of product and the pack size. Agree on what to do if the item is out of stock.
+294	I’ll show you the pack. If they don’t have it, text me before buying.
+295	What should I get at the shop? Show me the pack if you like, so I don’t get it wrong.
+296	Wellbeing and boundaries
+297	Phrase one specific request. If the answer has changed, you can agree again. Do not insist on explanations.
+298	I need a quiet evening. Could you take care of dinner today?
+299	Would you like to be alone or to sit together?
+300	How not to argue about PMS
+301	Do not explain another person’s feelings by the cycle phase. Ask about the situation itself and retell what you heard in your own words.
+302	Let’s talk about what upset me without assumptions about the cycle.
+303	I don’t want to guess for you. What matters most to you right now?
+304	How to talk about periods
+305	{} conversation topics · health resources
+306	Resource address
+307	Close
+308	Talking as a couple
+309	Choose a topic that fits. The phrases can be adapted. The app does not send them to anyone.
+310	Verified resources
+311	WHO, NHS and others · {} links
+312	The site opens in the browser only after a tap. No diary information is added to the links.
+313	Fatigue
+314	Trouble sleeping
+315	Headache
+316	Bloating
+317	Cramps
+318	Breast tenderness
+319	Mood swings
+320	Irritability
+321	Light
+322	Medium
+323	Heavy
+324	Spotting
+325	Follicular phase
+326	Possible ovulation
+327	Luteal phase
+328	Low energy
+329	I want quiet
+330	I want a hug
+331	An ordinary day
+332	Stomach ache
+333	Warm tea
+334	Quiet
+335	A walk
+336	A film
+337	Help around the house
+338	Not specified
+339	Regular cycle
+340	Irregular cycle
+341	Perimenopause
+342	After childbirth
+343	Hormonal contraception
+344	Cycle lengths are close
+345	Lengths differ a little
+346	Lengths differ noticeably
+347	Dates are hidden while “Neutral title” is on.
+348	Decrease: {}
+349	Increase: {}
+350	More completed cycles needed for an estimate: {}. Excluded cycles are not counted.
+351	{}–{} d  ·  Cycles: {}
+352	Typical cycle: {} d. Period: {} d.
+353	The estimate uses up to 12 completed cycles. Excluded records are not counted. This is not a diagnosis.
+354	Calculate from history
+355	The forecast uses the average. After three completed cycles the length of a quick mark is set by the median.
+356	The calendar uses the chosen lengths. The history stays unchanged.
+357	For the calendar: cycle {} d, period {} d.
+358	Cycles used for the forecast, including the current one
+359	Until there are completed cycles, the starting values are used.
+360	Cycle, days
+361	Period, days
+362	Fertile window
+363	Show in the calendar and on the Today screen. Only for you.
+364	The five days before the estimated ovulation and the estimated day itself. The calendar does not confirm ovulation and is not suitable for contraception.
+365	Cycle specifics
+366	After childbirth you can keep the diary and log bleeding separately from periods.
+367	If the intervals change, rely on the actual marks, not only on the forecast.
+368	Do not use the calendar estimate of ovulation to choose protection. The forecast can be paused.
+369	With varying cycle lengths, check the date range in Analysis, not only the nearest date.
+370	The choice is used only for personal hints.
+371	It is not shared with your partner and does not change the forecast automatically.
+372	My day
+373	Check the reminder again
+374	A minute for yourself
+375	Daily at about {} · no personal details
+376	One neutral reminder a day
+377	Notifications are blocked · Android settings
+378	Change time
+379	Remind before the period
+380	At about {} · the text has no words about the cycle
+381	One neutral notification 1–3 days before the forecast
+382	1 day before
+383	2 days before
+384	3 days before
+385	Forecasts are paused, so the reminder will not arrive.
+386	Period
+387	Period forecast
+388	Follicular
+389	Luteal
+390	Before the period
+391	PMS: what is worth knowing
+392	Premenstrual syndrome (PMS) is a set of symptoms that may appear a few days or weeks before a period. For example, fatigue, headache, bloating or mood changes. They can differ between people and between cycles.
+393	The amber background shows the last five days of the estimated luteal phase. It is a calendar reference, not a PMS forecast. The orange diamond appears only after you log symptoms.
+394	Press and hold a date without moving, open “PMS” and mark what you feel. Keep the diary for at least two cycles. If symptoms interfere with everyday life, discuss the records with a doctor.
+395	Pain
+396	Mood
+397	Desire
+398	Temperature
+399	Cervix position
+400	Intimacy
+401	Note
+402	Sleep
+403	My tags
+404	PMS
+405	Bleeding
+406	Dry
+407	Sticky
+408	Creamy
+409	Clear
+410	Low
+411	Medium
+412	High
+413	Protected
+414	Unprotected
+415	Other intimacy
+416	{} h {} min
+417	PMS: {}
+418	Sleep: {}
+419	Sleep duration
+420	New tag
+421	For example, a walk
+422	Hours or hours:minutes
+423	Only in your diary
+424	From 0:00 to 24:00
+425	Enter a name
+426	Already selected
+427	Done
+428	Diary fields
+429	Basics
+430	Wellbeing
+431	All fields
+432	Hidden data stays in the history. The settings apply when the entry is saved.
+433	Apply
+434	Enter a value from 35 to 40 °C
+435	Leave without saving?
+436	Continue
+437	Leave
+438	Filled in: {} of {}
+439	Save entry

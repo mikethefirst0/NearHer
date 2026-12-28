@@ -31,7 +31,7 @@ class Projection {
   // Reconstruct at most six forecasts without using the target interval.
   List<({DateTime actual, int error})> get checks {
     final out = <({DateTime actual, int error})>[];
-    if (r.paused) return out;
+    if (r.manualPaused || !r.automatic) return out;
     for (int i = 1; i < r.periods.length && out.length < 6; i++) {
       final cycle = r.periods[i];
       if (!r.included(cycle)) continue;
@@ -89,16 +89,12 @@ class Projection {
       : spread! <= 7
       ? 'Умеренный разброс'
       : 'Большой разброс';
-  int get duration {
-    final list = r.periods.take(r.limit).skip(1).where(r.included).toList();
-    return list.isEmpty
-        ? r.periodHint
-        : (list.fold<int>(0, (a, b) => a + b.length) / list.length).round();
-  }
+  int get duration => r.forecastDays;
 
   ({int day, String phase})? at(DateTime target) {
     final n = r.average;
-    if (r.paused ||
+    if (r.manualPaused ||
+        r.pausedOn(target) ||
         r.periods.isEmpty ||
         n == null ||
         n <= 14 ||
@@ -106,8 +102,25 @@ class Projection {
         target.isBefore(r.today)) {
       return null;
     }
-    if (r.next!.isBefore(r.today)) return null;
-    final d = target.difference(r.periods.first.start).inDays % n + 1;
+    final next = r.next;
+    if (next == null || next.isBefore(r.today)) return null;
+    // Latest forecast start not after the target that is not covered by a
+    // dated pause. A pause may skip any candidate, not only the first one.
+    final base = r.periods.first.start.add(Duration(days: n));
+    DateTime? last;
+    for (var c = base; !c.isAfter(target); c = c.add(Duration(days: n))) {
+      if (!r.pausedOn(c)) last = c;
+    }
+    final int d;
+    if (last == null) {
+      final elapsed = target.difference(r.periods.first.start).inDays;
+      if (elapsed >= n) return null;
+      d = elapsed + 1;
+    } else {
+      final gap = target.difference(last).inDays;
+      if (gap >= n) return null;
+      d = gap + 1;
+    }
     return (
       day: d,
       phase: d <= duration

@@ -1,23 +1,34 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'lang.dart';
 
 import 'cycle.dart';
+import 'journal.dart';
+
+/// Accent of the wallpaper palette on Android 12 and newer; null elsewhere.
+Color? systemAccent;
 
 ThemeData palette(bool partner, String theme, bool dark) {
-  final blue = theme == 'Океан' || (partner && theme != 'Роза');
-  final bg = theme == 'AMOLED'
-      ? Colors.black
-      : dark
-      ? const Color(0xff19171e)
-      : blue
-      ? const Color(0xfff1f6fc)
-      : const Color(0xfffff7f6);
-  final seed = blue ? const Color(0xff275f87) : const Color(0xff9e3d61);
+  final wallpaper = theme == Journal.materialYou ? systemAccent : null;
+  final blue =
+      wallpaper == null && (theme == 'Океан' || (partner && theme != 'Роза'));
+  final seed =
+      wallpaper ?? (blue ? const Color(0xff275f87) : const Color(0xff9e3d61));
   final scheme = ColorScheme.fromSeed(
     seedColor: seed,
     brightness: dark ? Brightness.dark : Brightness.light,
   );
+  final bg = theme == 'AMOLED'
+      ? Colors.black
+      : dark
+      ? const Color(0xff19171e)
+      : wallpaper != null
+      ? scheme.surface
+      : blue
+      ? const Color(0xfff1f6fc)
+      : const Color(0xfffff7f6);
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
@@ -58,8 +69,29 @@ ThemeData palette(bool partner, String theme, bool dark) {
   );
 }
 
-String pretty(DateTime d) =>
-    '${d.day} ${const ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'][d.month - 1]}';
+const _months = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+String displayDay(String isoDay) {
+  if (!english) return isoDay.split('-').reversed.join('.');
+  final p = isoDay.split('-');
+  return '${int.parse(p[2])} ${_months[int.parse(p[1]) - 1].substring(0, 3)} ${p[0]}';
+}
+
+String pretty(DateTime d) => english
+    ? '${d.day} ${_months[d.month - 1]}'
+    : '${d.day} ${const ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'][d.month - 1]}';
 
 class Panel extends StatelessWidget {
   const Panel(this.children, {super.key, this.tint = false});
@@ -109,6 +141,12 @@ class Ring extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
     final value = ((r.day ?? 0) / (r.average ?? 28)).clamp(0.0, 1.0);
+    final forecast =
+        r.next != null &&
+            !r.next!.isBefore(r.today) &&
+            r.included(r.periods.first)
+        ? math.min(.22, r.markingDays / (r.average ?? 28))
+        : 0.0;
     return Center(
       child: SizedBox.square(
         dimension: 192,
@@ -119,7 +157,7 @@ class Ring extends StatelessWidget {
               ? Duration.zero
               : const Duration(milliseconds: 460),
           builder: (_, v, child) => CustomPaint(
-            painter: _Arc(v, c.primary, c.onPrimaryContainer),
+            painter: _Arc(v, c.primary, c.onPrimaryContainer, forecast),
             child: child,
           ),
           child: Center(
@@ -153,7 +191,8 @@ class Ring extends StatelessWidget {
 class _Arc extends CustomPainter {
   final double v;
   final Color ink, dot;
-  _Arc(this.v, this.ink, this.dot);
+  final double forecast;
+  _Arc(this.v, this.ink, this.dot, this.forecast);
   @override
   void paint(Canvas canvas, Size size) {
     final o = size.center(Offset.zero);
@@ -163,6 +202,20 @@ class _Arc extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..color = ink.withValues(alpha: .14);
     canvas.drawCircle(o, 83, pen);
+    if (forecast > 0) {
+      final sweep = 2 * math.pi * forecast;
+      canvas.drawArc(
+        Rect.fromCircle(center: o, radius: 94),
+        -math.pi / 2 - sweep,
+        sweep,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4
+          ..strokeCap = StrokeCap.round
+          ..color = dot.withValues(alpha: .7),
+      );
+    }
     final a = math.pi * 2 * v;
     canvas.drawArc(
       Rect.fromCircle(center: o, radius: 83),
@@ -187,5 +240,8 @@ class _Arc extends CustomPainter {
 
   @override
   bool shouldRepaint(_Arc old) =>
-      v != old.v || ink != old.ink || dot != old.dot;
+      v != old.v ||
+      ink != old.ink ||
+      dot != old.dot ||
+      forecast != old.forecast;
 }

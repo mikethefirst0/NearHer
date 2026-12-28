@@ -1,7 +1,11 @@
 import 'dart:convert';
 
 import 'package:cryptography/cryptography.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'lang.dart';
+
+import 'handbook.dart';
 
 import 'cycle.dart';
 import 'journal.dart';
@@ -26,7 +30,10 @@ SecretKey _key(String code) {
 
 Future<String> sealJournal(Journal j, String code) async {
   if (j.partner != false) throw const FormatException();
-  final data = j.json()..remove('deviceLock');
+  final data = j.json()
+    ..remove('deviceLock')
+    ..remove('appPin')
+    ..remove('lastBackup');
   final bytes = utf8.encode(jsonEncode(data));
   if (bytes.length > 740000) throw const FormatException();
   final box = await _aes.encrypt(bytes, secretKey: _key(code), aad: _header);
@@ -54,6 +61,7 @@ Future<Journal> unsealJournal(String input, String code) async {
   final j = Journal.read(utf8.decode(bytes));
   if (j.partner != false ||
       j.deviceLock ||
+      j.appPin ||
       j.limit < 2 ||
       j.limit > 13 ||
       j.periodHint < 2 ||
@@ -92,7 +100,10 @@ Future<Journal> unsealJournal(String input, String code) async {
 }
 
 class BackupPage extends StatefulWidget {
-  const BackupPage({super.key, this.source, this.restore});
+  const BackupPage({super.key, this.source, this.restore, this.onSaved});
+
+  /// Called after the backup file was handed to the share sheet.
+  final VoidCallback? onSaved;
   final Journal? source;
   final Future<void> Function(Journal)? restore;
   @override
@@ -133,6 +144,7 @@ class _BackupState extends State<BackupPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(j == null ? 'Восстановление' : 'Резервная копия'),
+        actions: const [HelpButton(HelpSection.backup)],
       ),
       body: Center(
         child: ConstrainedBox(
@@ -184,6 +196,7 @@ class _BackupState extends State<BackupPage> {
                                 sealed,
                                 'nearher-backup-${iso(DateTime.now())}.json',
                               );
+                              widget.onSaved?.call();
                             }
                           }),
                     child: const Text('Сохранить зашифрованный файл'),
@@ -204,8 +217,8 @@ class _BackupState extends State<BackupPage> {
                   obscureText: true,
                   enableSuggestions: false,
                   autocorrect: false,
-                  decoration: const InputDecoration(
-                    labelText: 'Код восстановления',
+                  decoration: InputDecoration(
+                    labelText: tr('Код восстановления'),
                   ),
                 ),
                 gap,

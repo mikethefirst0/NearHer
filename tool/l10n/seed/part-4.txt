@@ -1,0 +1,270 @@
+950	{} {} ago
+951	In {} {}
+952	Check the time on both phones
+953	Just now
+954	{} min ago
+955	{} h ago
+956	{} d ago · better to update
+957	Not enough data
+958	Small variation
+959	Moderate variation
+960	Large variation
+961	You can do less and leave time for rest.
+962	Not everything has to be decided today.
+963	Choose one task; the rest can wait.
+964	Keep one important thing in the plan. The rest can be moved.
+965	Log the pain intensity in the diary and choose a comfortable pace.
+966	Plan a pause without notifications. In Pair you can ask for quiet.
+967	Say what kind of support feels good. For example: “Could you hug me?”
+968	Go by your current energy, not by the calendar forecast.
+969	Check your supply of period products and leave room for a break.
+970	If you have the energy, plan a walk or try a new activity.
+971	Do not judge your mood by the date. Note how you are right now.
+972	Leave free time between tasks if you want to slow down.
+973	Note how you feel to shape a plan for today.
+974	Period products
+975	Spare underwear
+976	Water and a snack
+977	Comfortable clothes
+978	Breaks along the route
+979	my diary fields symptoms indicators {}
+980	period menstruation cycle calculation forecast pause suspend length regularity fertile window ovulation contraception childbirth postpartum perimenopause irregular
+981	Cycle
+982	My diary
+983	Fields: {} of {}
+984	Hidden fields stay in the history. Only the entry form changes.
+985	From history
+986	Manual: {} and {} d
+987	Pause forecasts
+988	Appearance
+989	appearance theme light dark rose ocean system amoled language english russian русский notifications reminders time advanced mode extra options reduce motion animation accessibility qr
+990	Theme
+991	Rose
+992	Ocean
+993	Language
+994	Reduce motion
+995	No chart animation or QR auto-rotation. The system restriction always applies.
+996	Shows connection options and technical details. Does not change sharing or data protection.
+997	phones sync sharing auto-update partner summary qr code scan transfer webdav ntfy connection tab pair hide only for myself personal mode forher icon
+998	Pause sharing in the connection settings first.
+999	Sharing is off. Turn this mode off to bring back the NearHer icon and the pair settings.
+1000	On Android an icon with a female silhouette will appear. The Pair tab and sharing will be unavailable. Your entries are kept.
+1001	Hiding the tab does not stop sharing. Important dates stay in the calendar.
+1002	Scan a QR or open a file
+1003	Choose data for a QR or a file
+1004	Auto-sharing: ntfy.sh or WebDAV. A one-time QR works separately. Its encryption is chosen when the summary is created.
+1005	Privacy
+1006	lock security neutral title biometrics password protection exit fingerprint hide data backup import export csv transfer encryption flo clue drip json peri
+1007	Neutral title
+1008	Replaces the title with “My day” and hides the intimacy guide and the fertile window. Does not lock the app.
+1009	Lock on exit
+1010	Entry by biometrics or the phone passcode. Does not encrypt local records.
+1011	Confirm entry with the phone lock.
+1012	Flo, Clue, Drip · JSON and CSV
+1013	Local records are not encrypted. Changing the role does not restrict access to them.
+1014	How encryption works
+1015	Summaries, codes and backups
+1016	The CSV export contains dates but not the diary. Use a backup to move personal records.
+1017	support cards ideas words hints phrases hidden sex intimacy oral protection
+1018	change role switch partner mode for myself
+1019	introduction first launch features help hints how to use
+1020	Leave settings
+1021	Advanced mode is on
+1022	Open privacy
+1023	Search settings
+1024	Clear search
+1025	Switch to “For myself” mode
+1026	Switch to partner mode
+1027	Introduction to ForHer
+1028	Introduction to NearHer
+1029	Try another word or open all sections.
+1030	All settings
+1031	Torch unavailable
+1032	Camera unavailable. Choose an image or paste the code manually.
+1033	Turn off torch
+1034	Turn on torch
+1035	Several codes are in the frame. Leave only one.
+1036	No completed cycles to calculate from
+1037	Completed cycles counted
+1038	Average cycle, days
+1039	Average period, days
+1040	Minimum and maximum, days
+1041	Variation, days
+1042	Deviation, days
+1043	Start
+1044	Period, days
+1045	In forecast
+1046	Cycle end
+1047	Last day of period
+1048	Date
+1049	Pain (1–5)
+1050	Mood (1–5)
+1051	Temperature °C
+1052	Current
+1053	Yes
+1054	Report period
+1055	<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NearHer</title><style>body{font:16px system-ui;margin:6%;color:#282231}h1{color:#803353}table{font-size:13px;overflow-wrap:anywhere;width:100%;border-collapse:collapse;margin:24px 0}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}th{background:#fff1f5}tr{break-inside:avoid}</style><h1>Cycle history</h1><p>{}</p><p>Self-observation data, not a diagnosis.</p>{}{}{}</html>
+1056	For which period?
+1057	{} mo
+1058	Add observations
+1059	Only pain, mood and temperature
+1060	Summary for the period
+1061	The current and excluded cycles are shown in the table but are not used in calculations.
+1062	File contents
+1063	Cycles: {}   ·   Days with entries: {}
+1064	Check rows
+1065	Cycle: {} · Period: {} d, until {} · In forecast: {}
+1066	Format
+1067	HTML for printing
+1068	CSV for spreadsheets
+1069	The file is not encrypted. Private notes and intimate records are not included. Check the recipient.
+1070	Could not prepare the file.
+1071	Share report
+1072	Indicator
+1073	Value
+1074	now
+1075	cycle day
+1076	January
+1077	February
+1078	March
+1079	April
+1080	June
+1081	July
+1082	August
+1083	September
+1084	October
+1085	November
+1086	December
+1087	Start without rushing
+1088	Choose one task that can move from morning to evening. Keep the freed-up time for yourself.
+1089	A small reserve
+1090	Before leaving, check that your bag has spare underwear and your usual period products.
+1091	One boundary
+1092	If staying in touch is hard today, say when you will be able to reply. You do not have to explain why.
+1093	Together or alone
+1094	Think about what you want right now: to be alone, to sit side by side or to talk. You can say it to your partner directly.
+1095	A simple dinner
+1096	Choose a familiar dish from what is already at home. If you want to share the effort, ask for help with shopping.
+1097	A change of scene
+1098	If you feel like going out, pick a short route with a place to sit down.
+1099	At a distance
+1100	Suggest choosing one song for today and listening to it whenever suits each of you.
+1101	From tasks to rest
+1102	Before household chores, give yourself a few minutes to change, wash your face or simply sit in silence.
+1103	Observing without judging
+1104	Note in the diary something that helped today. Next time you can find it by your own tag.
+1105	Comfort in small things
+1106	If your clothes bother you today, try something looser. Choose what is comfortable for you.
+1107	Plans with a margin
+1108	Before a busy day, leave a gap between meetings. Use it for rest or for the journey.
+1109	Closeness at your own pace
+1110	Name one gesture that feels good right now: holding hands, a hug or simply sitting side by side. The choice can change.
+1111	The morning after a short night
+1112	If you want to understand your routine, log how long you slept. One day does not make a pattern.
+1113	Time for your own thing
+1114	Choose a small part of something you have long wanted to try. You do not have to finish it today.
+1115	A conversation without a schedule
+1116	If you are far apart, suggest a short call and an option without a call. Unexpected silence needs no explanation.
+1117	Help from a distance
+1118	First ask whether a delivery is needed. If so, check a convenient time and what exactly to order.
+1119	Remember a preference
+1120	Check what really helped last time. Today the answer may be different.
+1121	Before a trip
+1122	Offer to check the packing list or take care of the tickets. Leave personal items up to her.
+1123	Two options for meeting
+1124	Suggest meeting near home and the option of rescheduling without explanations.
+1125	Let her finish
+1126	When you want to offer a solution right away, first retell what you heard and ask whether you understood correctly.
+1127	An hour without chores
+1128	You can take on the dishes, calls or other small tasks. Start with one specific offer.
+1129	A familiar small thing
+1130	If you are heading to the kitchen, ask whether to bring water or anything else.
+1131	Ask about a hug
+1132	“Would you like a hug, or shall I just sit next to you?” No need to guess the answer from the calendar.
+1133	A small shared task
+1134	Suggest choosing photos for an album or planning a walking route. You can stop at any moment.
+1135	Voice instead of texting
+1136	If it suits you both, leave a short voice message with a kind wish. Do not ask for an immediate reply.
+1137	The right time
+1138	Ask when it would be convenient to return to a difficult topic. Do not explain disagreements by the cycle phase.
+1139	An easy evening
+1140	Suggest picking a familiar film or one short story each. If quiet is wanted, leave the film for another time.
+1141	Say thank you
+1142	Recall one small thing you are grateful for today. Name it without asking for a compliment in return.
+1143	Everything at hand
+1144	Put into your bag what usually helps on these days. Then you will not have to look for it on the way.
+1145	A fallback option
+1146	If a meeting falls within the forecast window, choose a calmer option in advance too. You do not have to change plans.
+1147	Finish the phrase “Right now I feel like…”. If you need help, choose one request in the Pair tab.
+1148	Fewer decisions
+1149	You can cook a familiar dish again or wear favourite clothes. Not every day calls for new decisions.
+1150	A quiet pause
+1151	Choose one track or a few minutes of silence. Other things can wait until the pause is over.
+1152	A cosy spot
+1153	If you want some cosiness, find a comfortable spot and take a blanket and a favourite mug.
+1154	The first step
+1155	If you feel drawn to a postponed task, try just the first step. You do not have to continue today.
+1156	A walk with no goal
+1157	If you feel like moving, walk around the block. You can decide the length as you go.
+1158	Time for company
+1159	If you want company, suggest a short talk or a walk with no complicated preparation.
+1160	A gentle end to the day
+1161	Choose a time after which you will not start anything new today.
+1162	A small joy
+1163	Leave room in today’s plans for something pleasant, even if it is just a few pages of a book.
+1164	You can answer later
+1165	If you are not ready to agree yet, try: “I’ll think about it and answer when I know how much energy I have.”
+1166	Ask instead of guessing
+1167	Ask: “Shall I help with something, listen, or give you time?” Any answer is fine.
+1168	Offer to take on dinner or cleaning together with the preparation, so that tasks do not have to be handed out.
+1169	Leave the choice
+1170	For upcoming plans, suggest two options: going out somewhere or staying in. The forecast does not decide for you.
+1171	A simple gesture
+1172	Offer tea or a blanket. Sometimes it is enough to put a mug nearby and not expect a conversation.
+1173	Free up the evening
+1174	Ask which calls or shopping you could take on today.
+1175	Listen without advice
+1176	Ask: “Do you just want to tell me, or shall we look for a solution together?”
+1177	A walk for two
+1178	Suggest a short walk that can be ended at any moment.
+1179	Name a specific small thing
+1180	Say which moment of today together you especially liked.
+1181	A conversation without rushing
+1182	Before an important conversation, ask whether now is a good time or another would be better.
+1183	If you are far apart
+1184	You could ask: “Would you rather have a call, exchange messages or rest without the phone?”
+1185	Without expecting a reply
+1186	Send a short warm message. Add that there is no need to reply right away.
+1187	An idea for support
+1188	An idea for today
+1189	Hide this idea
+1190	The idea is hidden on this device
+1191	Restore
+1192	Another idea
+1193	Another phrase
+1194	Hide until tomorrow
+1195	A phrase for yourself
+1196	For example: “I’m allowed to take my time”
+1197	Enter a phrase
+1198	This phrase already exists
+1199	Add
+1200	Delete the phrase?
+1201	Delete
+1202	{} · Hidden: {}
+1203	Personal settings
+1204	The choice of cards and your phrases are not part of the partner summary.
+1205	Show ideas for today
+1206	Hidden ideas · {}
+1207	Restore the idea
+1208	Restore all ideas
+1209	Wellbeing hints
+1210	Words for yourself
+1211	Shown with the “Low energy” or “Stomach ache” marks. Without personal phrases the standard ones are used.
+1212	Bring back today’s phrase
+1213	Remove the phrase
+1214	Add words of support
+1215	For a partner
+1216	For myself
+1217	Could not confirm disconnection. Check the settings after a restart.
+1218	New summary received
+1219	No new data

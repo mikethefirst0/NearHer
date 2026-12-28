@@ -5,6 +5,11 @@ import 'package:cryptography/cryptography.dart';
 import 'snapshot.dart';
 
 final _cipher = AesGcm.with256bits();
+String codeLabel(String validated) {
+  final id = validated.split(':')[1];
+  return '${id.substring(0, 4)} · ${id.substring(4, 8)} · ${id.substring(8)}';
+}
+
 final _aad = utf8.encode('cycle-pair-envelope|v1|AES-256-GCM');
 String _pack(List<int> bytes) => base64Url.encode(bytes).replaceAll('=', '');
 Future<String> _id(List<int> key) async => _pack(

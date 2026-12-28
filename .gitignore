@@ -60,3 +60,6 @@ key.properties
 local.properties
 .vscode/
 android/.kotlin/
+
+.autopilot-last.ndjson
+autopilot.log

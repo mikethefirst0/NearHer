@@ -64,7 +64,7 @@ void main() {
     expect(j.received, raw);
     expect(find.text('Мало сил'), findsOneWidget);
   });
-  for (final theme in ['Роза', 'Океан', 'Система', 'Тёмная', 'AMOLED']) {
+  for (final theme in Journal.themes) {
     testWidgets('Demo navigation / $theme', (tester) async {
       final j = Journal()..theme = theme;
       await tester.pumpWidget(NearHerApp(j, (_) async {}));

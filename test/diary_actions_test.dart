@@ -33,6 +33,55 @@ void main() {
   }
 
   Finder k(String id) => find.byKey(ValueKey(id));
+  testWidgets(
+    'Quick entry respects enabled fields, retains other values and counts zero sleep',
+    (t) async {
+      final j = Journal()
+        ..disabledFields.add('pain')
+        ..record(key, {'pain': 2, 'sleepMinutes': 0, 'note': 'sample'});
+      await t.pumpWidget(
+        MaterialApp(home: Scaffold(body: DiaryLink(j, day, (f) => f()))),
+      );
+      expect(find.textContaining('Боль 2'), findsNothing);
+      await tap(t, find.byTooltip('Быстрый ввод'));
+      expect(find.text('Заполнено: 2 из 11'), findsOneWidget);
+      expect(find.text('В полной форме также заполнено: 2'), findsOneWidget);
+      expect(k('pain1'), findsNothing);
+      expect(k('temperature'), findsOneWidget);
+      expect(find.text('ПМС'), findsNothing);
+      await tap(t, k('mood4'));
+      await t.enterText(k('temperature'), '41');
+      await t.pumpAndSettle();
+      expect(find.text('Заполнено: 3 из 11'), findsOneWidget);
+      await t.enterText(k('temperature'), '36,5');
+      await t.pumpAndSettle();
+      await tap(t, k('diary-mode'));
+      expect(find.text('Заполнено: 4 из 11'), findsOneWidget);
+      await tap(t, k('diary-mode'));
+      await tap(t, find.text('Сохранить запись'));
+      expect(j.entries[key], {
+        'pain': 2,
+        'sleepMinutes': 0,
+        'note': 'sample',
+        'mood': 4,
+        'temperature': 36.5,
+      });
+    },
+  );
+  testWidgets('Preset changes count without losing hidden values', (t) async {
+    final j = Journal()..record(key, {'temperature': 36.4, 'pain': 1});
+    await open(t, j);
+    await tap(t, find.byTooltip('Поля дневника'));
+    await tap(t, find.text('Основное'));
+    await tap(t, find.text('Применить'));
+    expect(find.text('Заполнено: 1 из 3'), findsOneWidget);
+    expect(k('diary-mode'), findsNothing);
+    await tap(t, k('pain1'));
+    expect(find.text('Заполнено: 0 из 3'), findsOneWidget);
+    await tap(t, find.text('Сохранить запись'));
+    expect(j.entries[key], {'temperature': 36.4});
+    expect(j.disabledFields.length, 9);
+  });
   testWidgets('Temperature steps use centesimal units and respect bounds', (
     t,
   ) async {

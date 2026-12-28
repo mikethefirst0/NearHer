@@ -1,0 +1,210 @@
+0	Could not prepare the backup. Please try again.
+1	Could not restore the backup. Check the code and the backup file.
+2	Restore
+3	Backup
+4	Personal backup
+5	Days with entries: {} · Habits: {}
+6	The backup includes your private diary, calendar, settings and the data of both roles on this device. It is not a partner summary. The phone lock is not transferred.
+7	Create a recovery code
+8	Keep the code separately
+9	The file cannot be opened without it. Do not send the code together with the backup.
+10	I have saved the code separately
+11	Save the encrypted file
+12	To restore, choose “From a backup” on first launch on the new device.
+13	Open a backup
+14	You need the backup file and its matching code. The pair code will not work here.
+15	Recovery code
+16	Choose and check the file
+17	Backup verified
+18	Period days: {}\nEntries: {}\nHabits: {}
+19	After restoring, set up the lock again.
+20	Restore on this device
+21	Not enough data yet
+22	Within the reference range
+23	At the edge · sources differ
+24	Outside the reference range
+25	Cycles are regularly shorter than 21 days or longer than 35 days.
+26	The period lasts longer than 7 days.
+27	A pad or tampon has to be changed every 1–2 hours.
+28	Bleeding between periods, after sex or after menopause.
+29	No period for three months in a row.
+30	Pain or heavy bleeding gets in the way of everyday life.
+31	Cycle reference ranges
+32	The comparison will appear after the first completed cycle.
+33	Based on completed cycles: {}. The current and excluded ones are not counted.
+34	Average cycle
+35	Usually 21–35 d · FIGO 24–38
+36	Period
+37	Usually 2–7 d · FIGO up to 8
+38	Variation between cycles
+39	Two completed cycles are needed
+40	Usually up to 7–9 d
+41	{} · {} d
+42	If this repeats over several cycles, it is worth calmly discussing with a gynaecologist.
+43	With the “{}” profile the cycle may differ from general reference ranges.
+44	When to see a doctor
+45	Urgent: if a pad or tampon soaks through every hour for more than two hours in a row and there is chest pain, shortness of breath or dizziness.
+46	Why the ranges differ
+47	The NHS describes a cycle of 21–35 days and a period of 2–7 days as usual.
+48	FIGO: a cycle of 24–38 days, a period of up to 8 days.
+49	Variation by FIGO depends on age: up to 7 days at 26–41, up to 9 days at 18–25 and 42–45.
+50	For teenagers in the first years, cycles of 21–45 days are also considered usual.
+51	Reference ranges from the NHS, FIGO and ACOG. This is not a diagnosis and not a method of contraception.
+52	Cycle marks
+53	Cancel
+54	By day
+55	Range
+56	A tap adds or removes a mark.
+57	Choose the first and the last date. Up to 14 days at a time.
+58	From {}. Choose the second date.
+59	Mark {} d from {}
+60	Only available days were added: no more than 14 and not later than today.
+61	Reset changes
+62	To add: {}   ·   To remove: {}
+63	Save dates
+64	This week
+65	Back
+66	Forward
+67	Open the full calendar
+68	Select several dates
+69	Mon
+70	Tue
+71	Wed
+72	Thu
+73	Fri
+74	Sat
+75	Sun
+76	Open the diary
+77	Plan a trip
+78	Choose the end of the range
+79	Remove the period mark
+80	Mark a period day
+81	Swipe across the dates
+82	New
+83	Diary
+84	PMS symptoms
+85	Important date
+86	Flow
+87	Go to today
+88	History
+89	Exclude from calculation
+90	Clear the mark to leave this cycle out of forecasts.
+91	Earlier cycles · {}
+92	Period: {} d · {}
+93	Jan
+94	Feb
+95	Mar
+96	Apr
+97	May
+98	Jun
+99	Jul
+100	Aug
+101	Sep
+102	Oct
+103	Nov
+104	Dec
+105	January
+106	February
+107	March
+108	April
+109	May
+110	June
+111	July
+112	August
+113	September
+114	October
+115	November
+116	December
+117	estimate: 
+118	, estimated fertile window
+119	, PMS symptoms
+120	, important date
+121	, has an entry
+122	Remove
+123	Mark
+124	current cycle
+125	cycle {} d
+126	When you want a lighter load
+127	Offer to postpone one task or take it on yourself. Do not explain the other person’s feelings by PMS.
+128	You can agree on a quiet evening in advance. If touch feels unpleasant, closeness can simply be time spent side by side.
+129	Comfort and rest
+130	If there are cramps, talk about whether warmth, quiet or company would help. Offer to take over a household task.
+131	If you both want sex, put a towel down beforehand. You can lie on your side and agree on a comfortable depth. Stop if it hurts.
+132	Try something new
+133	Plan a walk or a date and leave room to change plans. Go by energy, not by the calendar.
+134	Talk in advance about one idea each of you would like to try. Choose only what both of you like. You can start with a massage and end there.
+135	Ask first
+136	Do not guess the mood from the estimated phase. Ask whether she would like to spend time together or keep the evening for herself.
+137	Flirting does not mean consent to sex. Ask about desire and boundaries now. Do not choose protection by the ovulation forecast.
+138	More flexibility
+139	Choose a short plan with no obligations. Ask what help fits right now instead of explaining the mood by hormones.
+140	If the breasts or belly are tender, avoid pressure. Lying on the side or being on top makes it easier to control the pace.
+141	Mind the words
+142	Ask: “Would you like me to listen or to help with chores?” The answer matters more than assumptions.
+143	Talk about what feels good today: conversation, touch or resting apart. Consent can be changed at any moment.
+144	I feel like resting right now. Could you take care of dinner?
+145	Shall I bring you something or let you rest?
+146	I feel like going out somewhere. What would you enjoy?
+147	Would you like a walk, or shall we stay in?
+148	Let’s talk about what feels good for each of us right now.
+149	May I hug you?
+150	Let’s keep today’s plans open.
+151	How can I make this evening easier for you?
+152	Right now I need to be heard without advice.
+153	What would help more now: talking or a bit of quiet?
+154	I don’t know yet what I want. Let’s come back to it later.
+155	How would you like to spend time today?
+156	Closeness and support
+157	Talking as a couple and closeness
+158	The phase does not define desire. What both of you feel now matters more.
+159	Not tied to a phase
+160	If there are PMS symptoms
+161	How to offer support
+162	How to say what you want
+163	Any practice can be stopped. A forecast does not replace contraception.
+164	Asked what help was needed
+165	Took on a household task
+166	Left time for rest
+167	Adjusted shared plans
+168	Listening without advice
+169	Try retelling what you heard in your own words. Ask whether you understood correctly and give time for an answer.
+170	How to talk about preferences
+171	Take turns finishing the phrases “I like it when…” and “Right now I don’t want…”. Do not demand the same in return and do not argue with the answer.
+172	After a hard day
+173	Offer two options: help with one specific task or leave some space. There is no need to ask for a report on how she feels.
+174	Tenderness without expectations
+175	Agree on a time for hugs with nothing to follow. At the end ask what felt good and what is better changed.
+176	Your partner says she is tired. Where to start?
+177	Ask whether help is needed
+178	Decide for her what she needs
+179	Ask about a specific task and accept any answer.
+180	Can the calendar tell whether she wants closeness?
+181	Yes, if the cycle is regular
+182	No, it is better to ask
+183	An estimated phase says nothing about consent.
+184	Plans have changed. What will help?
+185	Suggest rescheduling without reproach
+186	Remind her how long you waited to meet
+187	Rescheduling creates no debt. Choose a time that suits both.
+188	Is it necessary to continue after hugging?
+189	No
+190	Yes, if you agreed earlier
+191	Everyone has the right to change their mind at any moment.
+192	Start the path again?
+193	Path marks and answers will be reset. Chapters will open again from the start. Opened cards, favourites, the diary and the connection will be kept.
+194	Leave as is
+195	Reset the path
+196	Care path
+197	Collapse the care path
+198	Expand the care path
+199	Chapters available: {} of {}
+200	You can mark what felt appropriate. A new day of practice opens care ideas. The days do not have to be consecutive.
+201	Marked only on your device. Nothing was sent to your partner.
+202	Mark removed.
+203	A situation to reflect on
+204	Next situation
+205	Situation {} of {}
+206	For two
+207	Other chapters will open gradually after practice on different days and reflection. There is no need to hurry.
+208	Start the path again
+209	What would help now?

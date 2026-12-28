@@ -1,10 +1,20 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'lang.dart';
+
+import 'handbook.dart';
+
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+
 import 'package:qr_flutter/qr_flutter.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
+
+import 'qr_camera.dart';
 
 import 'envelope.dart';
 import 'guard.dart';
+import 'qr_photo_stub.dart' if (dart.library.io) 'qr_photo.dart';
 import 'style.dart';
+import 'partner_summary.dart';
 import 'sync.dart';
 import 'sync_wire.dart';
 
@@ -50,7 +60,13 @@ class SyncTile extends StatelessWidget {
 }
 
 class ConnectionPage extends StatefulWidget {
-  const ConnectionPage(this.sync, this.partner, {super.key});
+  const ConnectionPage(
+    this.sync,
+    this.partner, {
+    super.key,
+    this.photo = pickQrPhoto,
+  });
+  final Future<String?> Function() photo;
   final PairSync sync;
   final bool partner;
   @override
@@ -59,6 +75,7 @@ class ConnectionPage extends StatefulWidget {
 
 class _ConnectionState extends State<ConnectionPage>
     with WidgetsBindingObserver {
+  late bool showMethods = widget.sync.journal().advanced;
   Channel channel = Channel.relay;
   final fields = <String>{};
   final address = TextEditingController(),
@@ -66,6 +83,56 @@ class _ConnectionState extends State<ConnectionPage>
       pass = TextEditingController(),
       pair = TextEditingController();
   bool working = false, scan = false, consent = false;
+  String? identifier;
+  int codeRevision = 0;
+  Future<void> validatePair(String raw, {bool fill = false}) async {
+    final rev = ++codeRevision;
+    final value = raw.trim();
+    setState(() {
+      scan = false;
+      consent = false;
+      identifier = null;
+      error = null;
+      if (fill) pair.clear();
+    });
+    if (value.isEmpty) return;
+    try {
+      if (value.length > 100) throw const FormatException();
+      await readCode(value);
+      if (!mounted || codeRevision != rev) return;
+      setState(() {
+        if (fill) pair.text = value;
+        identifier = codeLabel(value);
+      });
+    } catch (_) {
+      if (mounted && codeRevision == rev && (fill || value.length >= 60)) {
+        setState(() => error = 'Нужен действующий код пары, не сводка.');
+      }
+    }
+  }
+
+  Future<void> fromPhoto() async {
+    if (working) return;
+    setState(() {
+      scan = false;
+      working = true;
+      consent = false;
+      error = null;
+    });
+    try {
+      await WidgetsBinding.instance.endOfFrame;
+      if (!mounted) return;
+      final value = await widget.photo();
+      if (value != null && mounted) await validatePair(value, fill: true);
+    } catch (_) {
+      if (mounted) {
+        setState(() => error = 'Нужен снимок с одним QR-кодом до 10 МБ.');
+      }
+    } finally {
+      if (mounted) setState(() => working = false);
+    }
+  }
+
   String? error;
   @override
   void initState() {
@@ -159,6 +226,49 @@ class _ConnectionState extends State<ConnectionPage>
     }
   }
 
+  Widget preview(Set<String> choice, {bool paused = false}) =>
+      PreviewSummaryButton(
+        count: choice.length,
+        automatic: true,
+        paused: paused,
+        buildPayload: () =>
+            outbound(widget.sync.journal(), choice, widget.sync.clock()),
+      );
+
+  Future<void> clearHistory() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: const Text('Очистить журнал обмена?'),
+        content: const Text(
+          'Удалится только список операций на этом телефоне. Время последнего обмена, связь и сводка сохранятся. Уже отправленные данные не отзываются.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: const Text('Отмена'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: const Text('Очистить'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    final ok = await widget.sync.clearHistory();
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          ok
+              ? 'Журнал очищен на этом устройстве.'
+              : 'Не удалось очистить журнал. Повторите позже.',
+        ),
+      ),
+    );
+  }
+
   Future<void> selectFields() async {
     final s = widget.sync;
     final selected = {...s.fields};
@@ -184,6 +294,7 @@ class _ConnectionState extends State<ConnectionPage>
                       }
                     }),
                   ),
+                preview(selected, paused: s.paused),
                 const Text(
                   'Изменения действуют для новых сводок. Чтобы не передавать ничего, включите паузу.',
                 ),
@@ -212,7 +323,10 @@ class _ConnectionState extends State<ConnectionPage>
   Widget build(BuildContext context) {
     final s = widget.sync;
     return Scaffold(
-      appBar: AppBar(title: const Text('Связь телефонов')),
+      appBar: AppBar(
+        actions: const [HelpButton(HelpSection.sync)],
+        title: const Text('Связь телефонов'),
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 550),
@@ -267,6 +381,7 @@ class _ConnectionState extends State<ConnectionPage>
                         trailing: const Icon(Icons.edit_outlined),
                         onTap: s.editing ? null : selectFields,
                       ),
+                      preview(s.fields, paused: s.paused),
                       OutlinedButton.icon(
                         icon: const Icon(Icons.qr_code),
                         onPressed: _showKey,
@@ -285,6 +400,12 @@ class _ConnectionState extends State<ConnectionPage>
                       ),
                     ),
                     gap,
+                    if (s.history.isEmpty)
+                      Text(
+                        widget.partner
+                            ? 'В журнале пока нет полученных сводок.'
+                            : 'В журнале пока нет отправок. Разовые QR и файлы здесь не учитываются.',
+                      ),
                     if (s.history.isNotEmpty)
                       ExpansionTile(
                         tilePadding: EdgeInsets.zero,
@@ -295,6 +416,13 @@ class _ConnectionState extends State<ConnectionPage>
                         ),
                         subtitle: const Text('До 20 операций, без значений'),
                         children: [
+                          TextButton.icon(
+                            onPressed: s.busy || s.editing
+                                ? null
+                                : clearHistory,
+                            icon: const Icon(Icons.delete_outline),
+                            label: const Text('Очистить журнал'),
+                          ),
                           for (final event in s.history)
                             ListTile(
                               contentPadding: EdgeInsets.zero,
@@ -323,27 +451,39 @@ class _ConnectionState extends State<ConnectionPage>
                     'Оба телефона должны использовать один способ подключения. Это отдельно от разового QR.',
                   ),
                   gap,
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (final value in Channel.values)
-                        ChoiceChip(
-                          label: Text(
-                            value == Channel.relay
-                                ? 'Без своего сервера'
-                                : 'WebDAV',
+                  if (!showMethods)
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        icon: const Icon(Icons.tune_rounded),
+                        label: const Text('Другой способ подключения'),
+                        onPressed: working
+                            ? null
+                            : () => setState(() => showMethods = true),
+                      ),
+                    ),
+                  if (showMethods)
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final value in Channel.values)
+                          ChoiceChip(
+                            label: Text(
+                              value == Channel.relay
+                                  ? 'Без своего сервера'
+                                  : 'WebDAV',
+                            ),
+                            selected: value == channel,
+                            onSelected: working
+                                ? null
+                                : (_) => setState(() {
+                                    channel = value;
+                                    consent = false;
+                                    error = null;
+                                  }),
                           ),
-                          selected: value == channel,
-                          onSelected: working
-                              ? null
-                              : (_) => setState(() {
-                                  channel = value;
-                                  consent = false;
-                                  error = null;
-                                }),
-                        ),
-                    ],
-                  ),
+                      ],
+                    ),
                   gap,
                   if (channel == Channel.relay)
                     const Text(
@@ -359,8 +499,8 @@ class _ConnectionState extends State<ConnectionPage>
                       autocorrect: false,
                       enableSuggestions: false,
                       keyboardType: TextInputType.url,
-                      decoration: const InputDecoration(
-                        labelText: 'HTTPS-адрес папки',
+                      decoration: InputDecoration(
+                        labelText: tr('HTTPS-адрес папки'),
                       ),
                     ),
                     gap,
@@ -368,8 +508,8 @@ class _ConnectionState extends State<ConnectionPage>
                       controller: user,
                       enableSuggestions: false,
                       autocorrect: false,
-                      decoration: const InputDecoration(
-                        labelText: 'Логин WebDAV',
+                      decoration: InputDecoration(
+                        labelText: tr('Логин WebDAV'),
                       ),
                     ),
                     gap,
@@ -378,8 +518,8 @@ class _ConnectionState extends State<ConnectionPage>
                       enableSuggestions: false,
                       autocorrect: false,
                       obscureText: true,
-                      decoration: const InputDecoration(
-                        labelText: 'Пароль приложения',
+                      decoration: InputDecoration(
+                        labelText: tr('Пароль приложения'),
                       ),
                     ),
                   ],
@@ -387,50 +527,59 @@ class _ConnectionState extends State<ConnectionPage>
                   if (widget.partner) ...[
                     title('Код с первого телефона'),
                     if (scan && cameraScanAvailable)
-                      SizedBox(
-                        height: 240,
-                        child: MobileScanner(
-                          onDetect: (capture) {
-                            if (!mounted || !scan) return;
-                            final value =
-                                capture.barcodes.firstOrNull?.rawValue;
-                            if (value == null) return;
-                            setState(() {
-                              scan = false;
-                              if (value.startsWith('cpair1:') &&
-                                  value.length < 100) {
-                                pair.text = value;
-                                error = null;
-                              } else {
-                                error =
-                                    'Нужен QR подключения, не разовая сводка.';
-                              }
-                            });
-                          },
-                          errorBuilder: (_, _) => const Center(
-                            child: Text(
-                              'Камера недоступна. Вставьте код вручную.',
-                            ),
-                          ),
-                        ),
+                      QrCamera(
+                        onRead: (value) {
+                          if (mounted && scan && !working) {
+                            validatePair(value, fill: true);
+                          }
+                        },
                       ),
                     if (cameraScanAvailable)
                       OutlinedButton.icon(
-                        onPressed: () => setState(() => scan = !scan),
+                        onPressed: working
+                            ? null
+                            : () {
+                                FocusScope.of(context).unfocus();
+                                setState(() {
+                                  scan = !scan;
+                                  consent = false;
+                                  error = null;
+                                });
+                              },
                         icon: const Icon(Icons.qr_code_scanner),
-                        label: Text(scan ? 'Закрыть камеру' : 'Сканировать код'),
+                        label: Text(
+                          scan ? 'Закрыть камеру' : 'Сканировать код',
+                        ),
+                      ),
+                    if (cameraScanAvailable)
+                      TextButton.icon(
+                        onPressed: working ? null : fromPhoto,
+                        icon: const Icon(Icons.image_outlined),
+                        label: const Text('QR из изображения'),
                       ),
                     gap,
                     TextField(
                       controller: pair,
+                      enabled: !working,
                       obscureText: true,
                       enableSuggestions: false,
                       autocorrect: false,
-                      onChanged: (_) => setState(() {}),
-                      decoration: const InputDecoration(
-                        labelText: 'Или вставьте код пары',
+                      onChanged: (v) => validatePair(v),
+                      decoration: InputDecoration(
+                        labelText: tr('Или вставьте код пары'),
+                        suffixIcon: pair.text.isEmpty
+                            ? null
+                            : IconButton(
+                                tooltip: tr('Очистить код пары'),
+                                onPressed: working
+                                    ? null
+                                    : () => validatePair('', fill: true),
+                                icon: const Icon(Icons.clear),
+                              ),
                       ),
                     ),
+                    if (identifier != null)
+                      Text('Сверьте на обоих телефонах: $identifier'),
                   ] else ...[
                     title('Что увидит партнёр?'),
                     for (final field in sharedLabels.entries)
@@ -449,6 +598,7 @@ class _ConnectionState extends State<ConnectionPage>
                                 consent = false;
                               }),
                       ),
+                    preview(fields),
                     const Text(
                       'История, симптомы, заметки и привычки остаются здесь. Изменения разрешённых полей отправляются без отдельного подтверждения.',
                     ),
@@ -484,7 +634,7 @@ class _ConnectionState extends State<ConnectionPage>
                             s.editing ||
                             !consent ||
                             (widget.partner
-                                ? pair.text.trim().isEmpty
+                                ? identifier == null
                                 : fields.isEmpty)
                         ? null
                         : connect,
@@ -512,6 +662,7 @@ class _KeyDialog extends StatefulWidget {
 }
 
 class _KeyState extends State<_KeyDialog> with WidgetsBindingObserver {
+  bool copied = false;
   @override
   void initState() {
     super.initState();
@@ -526,7 +677,8 @@ class _KeyState extends State<_KeyDialog> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused &&
+    if ((state == AppLifecycleState.inactive ||
+            state == AppLifecycleState.paused) &&
         mounted &&
         ModalRoute.of(context)?.isCurrent == true) {
       Navigator.pop(context);
@@ -552,9 +704,25 @@ class _KeyState extends State<_KeyDialog> with WidgetsBindingObserver {
               padding: const EdgeInsets.all(16),
             ),
           ),
+          Text('Идентификатор: ${codeLabel(widget.code)}'),
           ExpansionTile(
             title: const Text('Код текстом'),
-            children: [SelectableText(widget.code)],
+            children: [
+              SelectableText(widget.code),
+              TextButton.icon(
+                key: const ValueKey('copy-pair-code'),
+                icon: const Icon(Icons.copy_rounded),
+                label: Text(copied ? 'Скопировано' : 'Скопировать код'),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: widget.code));
+                  if (mounted) setState(() => copied = true);
+                },
+              ),
+              if (copied)
+                const Text(
+                  'Код остаётся в буфере обмена. Вставьте его только партнёру, затем скопируйте любой другой текст.',
+                ),
+            ],
           ),
         ],
       ),

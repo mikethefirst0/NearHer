@@ -1,8 +1,11 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'lang.dart';
 
 import 'cycle.dart';
 import 'journal.dart';
 import 'style.dart';
+import 'handbook.dart';
 
 class Habits extends StatelessWidget {
   const Habits(this.j, this.today, this.change, {super.key});
@@ -23,8 +26,8 @@ class Habits extends StatelessWidget {
             maxLength: 48,
             onChanged: (v) => text = v,
             decoration: InputDecoration(
-              hintText: 'Например, прогулка',
-              errorText: error,
+              hintText: tr('Например, прогулка'),
+              errorText: trn(error),
             ),
           ),
           actions: [
@@ -69,6 +72,7 @@ class Habits extends StatelessWidget {
       Row(
         children: [
           Expanded(child: title('Забота о себе')),
+          const HelpLink(HelpSection.home, 'Привычки'),
           if (j.routines.isNotEmpty)
             Text(
               '$done из ${j.routines.length}',
@@ -96,7 +100,7 @@ class Habits extends StatelessWidget {
               child: CheckboxListTile(
                 controlAffinity: ListTileControlAffinity.leading,
                 contentPadding: EdgeInsets.zero,
-                title: Text(e.value),
+                title: Plain(own(e.value, Journal.defaultRoutines)),
                 value: j.habits.contains('$k:${e.key}'),
                 onChanged: (v) => change(() {
                   final id = '$k:${e.key}';
@@ -109,7 +113,7 @@ class Habits extends StatelessWidget {
               ),
             ),
             IconButton(
-              tooltip: 'Изменить: ${e.value}',
+              tooltip: tr('Изменить: ${e.value}'),
               onPressed: () => edit(context, e.key),
               icon: const Icon(Icons.more_horiz),
             ),
