@@ -19,55 +19,232 @@ ThemeData palette(bool partner, String theme, bool dark) {
   final scheme = ColorScheme.fromSeed(
     seedColor: seed,
     brightness: dark ? Brightness.dark : Brightness.light,
+    dynamicSchemeVariant: wallpaper != null
+        ? DynamicSchemeVariant.tonalSpot
+        : DynamicSchemeVariant.fidelity,
   );
   final bg = theme == 'AMOLED'
       ? Colors.black
       : dark
-      ? const Color(0xff19171e)
+      ? const Color(0xff1b1517)
       : wallpaper != null
       ? scheme.surface
       : blue
       ? const Color(0xfff1f6fc)
-      : const Color(0xfffff7f6);
+      : const Color(0xfffbf6f3);
+  final text = _typography(scheme);
+  final shape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.circular(Radii.md),
+  );
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
+    fontFamily: 'Manrope',
+    textTheme: text,
+    splashFactory: InkSparkle.splashFactory,
+    visualDensity: VisualDensity.standard,
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {
+        TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
+        TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
+      },
+    ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: scheme.surfaceContainerLow,
+      contentPadding: const EdgeInsets.symmetric(
+        horizontal: Space.l,
+        vertical: Space.m + 2,
+      ),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(Radii.md),
         borderSide: BorderSide(color: scheme.outlineVariant),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(Radii.md),
+        borderSide: BorderSide(color: scheme.outlineVariant),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(Radii.md),
+        borderSide: BorderSide(color: scheme.primary, width: 2),
       ),
     ),
     chipTheme: ChipThemeData(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Radii.sm),
+      ),
       side: BorderSide(color: scheme.outlineVariant),
       selectedColor: scheme.secondaryContainer,
+      labelStyle: text.labelLarge,
+      padding: const EdgeInsets.symmetric(horizontal: Space.s, vertical: 6),
+    ),
+    cardTheme: CardThemeData(
+      elevation: 0,
+      color: scheme.surfaceContainerLow,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Radii.lg),
+      ),
+    ),
+    listTileTheme: ListTileThemeData(
+      shape: shape,
+      minVerticalPadding: Space.m,
+      contentPadding: const EdgeInsets.symmetric(horizontal: Space.l),
+      titleTextStyle: text.titleMedium,
+      subtitleTextStyle: text.bodyMedium?.copyWith(
+        color: scheme.onSurfaceVariant,
+      ),
+    ),
+    dividerTheme: DividerThemeData(
+      color: scheme.outlineVariant.withValues(alpha: .5),
+      space: Space.xl,
+      thickness: 1,
     ),
     scaffoldBackgroundColor: bg,
     appBarTheme: AppBarTheme(
       backgroundColor: bg,
       scrolledUnderElevation: 0,
       centerTitle: false,
+      titleTextStyle: text.titleLarge,
     ),
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: scheme.surface,
-      height: 72,
+      backgroundColor: scheme.surfaceContainer,
+      height: 76,
+      elevation: 0,
       indicatorColor: scheme.primaryContainer,
+      indicatorShape: const StadiumBorder(),
+      labelTextStyle: WidgetStateProperty.resolveWith(
+        (s) => text.labelMedium?.copyWith(
+          fontWeight: s.contains(WidgetState.selected)
+              ? FontWeight.w700
+              : FontWeight.w500,
+        ),
+      ),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: scheme.surfaceContainerLow,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(Radii.xl)),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: scheme.surfaceContainerHigh,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Radii.xl),
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      behavior: SnackBarBehavior.floating,
+      shape: shape,
+      backgroundColor: scheme.inverseSurface,
+      contentTextStyle: text.bodyMedium?.copyWith(
+        color: scheme.onInverseSurface,
+      ),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: const Size(48, 52),
-        textStyle: const TextStyle(
-          fontFamily: 'Roboto',
-          fontWeight: FontWeight.w600,
-          fontSize: 16,
-        ),
+        shape: const StadiumBorder(),
+        padding: const EdgeInsets.symmetric(horizontal: Space.xl),
+        textStyle: text.labelLarge?.copyWith(fontSize: 16),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(48, 52),
+        shape: const StadiumBorder(),
+        side: BorderSide(color: scheme.outlineVariant),
+        textStyle: text.labelLarge?.copyWith(fontSize: 16),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        shape: const StadiumBorder(),
+        textStyle: text.labelLarge,
+      ),
+    ),
+    segmentedButtonTheme: SegmentedButtonThemeData(
+      style: SegmentedButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        textStyle: text.labelLarge,
       ),
     ),
   );
 }
+
+/// Spacing scale (dp). Use instead of ad-hoc paddings.
+abstract final class Space {
+  static const double xs = 4, s = 8, m = 12, l = 16, xl = 24, xxl = 32;
+}
+
+/// Corner radii (dp).
+abstract final class Radii {
+  static const double sm = 12, md = 16, lg = 24, xl = 28;
+}
+
+/// Motion tokens: durations and curves shared by all animations.
+abstract final class Motion {
+  static const fast = Duration(milliseconds: 150);
+  static const medium = Duration(milliseconds: 260);
+  static const slow = Duration(milliseconds: 420);
+  static const enter = Curves.easeOutCubic;
+  static const exit = Curves.easeInCubic;
+  static const emphasized = Curves.easeInOutCubicEmphasized;
+
+  /// Returns [d], or zero when the system asks to reduce motion.
+  static Duration of(BuildContext context, Duration d) =>
+      MediaQuery.disableAnimationsOf(context) ? Duration.zero : d;
+}
+
+/// Soft accent per cycle phase — the app's visual signature.
+abstract final class PhaseColors {
+  static Color menstrual(bool dark) =>
+      dark ? const Color(0xffe8899f) : const Color(0xffb8476a);
+  static Color follicular(bool dark) =>
+      dark ? const Color(0xff9fd3b8) : const Color(0xff3f7d62);
+  static Color ovulation(bool dark) =>
+      dark ? const Color(0xfff2c38b) : const Color(0xffa8692a);
+  static Color luteal(bool dark) =>
+      dark ? const Color(0xffbcaee8) : const Color(0xff6a58a8);
+}
+
+FontVariation _w(double w) => FontVariation('wght', w);
+
+TextStyle _t(double size, double weight, double height, [double ls = 0]) =>
+    TextStyle(
+      fontFamily: 'Manrope',
+      fontSize: size,
+      height: height,
+      letterSpacing: ls,
+      fontWeight: FontWeight.values[((weight ~/ 100) - 1).clamp(0, 8)],
+      fontVariations: [_w(weight)],
+    );
+
+TextTheme _typography(ColorScheme c) {
+  final base = TextTheme(
+    displayLarge: _t(56, 700, 1.05, -1.2),
+    displayMedium: _t(44, 700, 1.08, -.8),
+    displaySmall: _t(36, 700, 1.1, -.5),
+    headlineLarge: _t(32, 700, 1.15, -.4),
+    headlineMedium: _t(28, 700, 1.18, -.3),
+    headlineSmall: _t(24, 700, 1.2, -.2),
+    titleLarge: _t(20, 700, 1.25, -.1),
+    titleMedium: _t(16, 650, 1.3),
+    titleSmall: _t(14, 650, 1.3),
+    bodyLarge: _t(16, 450, 1.45),
+    bodyMedium: _t(14, 450, 1.45),
+    bodySmall: _t(12, 500, 1.4),
+    labelLarge: _t(14, 650, 1.2),
+    labelMedium: _t(12, 600, 1.2),
+    labelSmall: _t(11, 600, 1.2),
+  );
+  return base.apply(bodyColor: c.onSurface, displayColor: c.onSurface);
+}
+
+/// Tabular figures for dates, counters and lab values.
+const tabular = [FontFeature.tabularFigures()];
 
 const _months = [
   'January',
