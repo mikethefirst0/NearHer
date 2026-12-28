@@ -1,4 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'lang.dart';
+
+import 'handbook.dart';
 
 import 'cycle.dart';
 import 'journal.dart';
@@ -15,6 +19,8 @@ const labels = {
   'note': 'Заметка',
   'sleepMinutes': 'Сон',
   'tags': 'Мои метки',
+  'pms': 'ПМС',
+  'flow': 'Кровотечение',
 };
 const choices = {
   'cervical_mucus': ['Сухо', 'Липкие', 'Кремовые', 'Прозрачные'],
@@ -22,7 +28,7 @@ const choices = {
   'sex': ['С защитой', 'Без защиты', 'Другие ласки'],
 };
 const sexKeys = ['protected', 'unprotected', 'intimate'];
-String decimal(num n) => n.toStringAsFixed(2).replaceAll('.', ',');
+String decimal(num n) => comma(n.toStringAsFixed(2));
 String durationLabel(int m) =>
     '${m ~/ 60} ч ${(m % 60).toString().padLeft(2, '0')} мин';
 int? parseSleep(String input) {
@@ -43,7 +49,22 @@ List<String> recentTags(Journal j) {
   return result.values.toList();
 }
 
+/// Tags shown as chips: current tags first, then suggestions, with spellings
+/// that differ only by case merged (the current spelling wins).
+List<String> tagChoices(Iterable<String> current, Iterable<String> recent) {
+  final seen = <String>{};
+  final result = <String>[];
+  for (final tag in [...current, ...recent]) {
+    final key = tag.trim().toLowerCase();
+    if (key.isEmpty || !seen.add(key)) continue;
+    result.add(tag);
+  }
+  return result;
+}
+
 String summary(Map<String, dynamic> row) => [
+  if (row['pms'] != null) 'ПМС: ${(row['pms'] as List).length}',
+  if (row['flow'] != null) flowNames[row['flow']]!,
   for (final k in ['pain', 'mood', 'desire'])
     if (row[k] != null) '${labels[k]} ${row[k]}/5',
   if (row['temperature'] != null) '${decimal(row['temperature'])} °C',
@@ -54,8 +75,9 @@ Future<void> editDay(
   BuildContext context,
   Journal j,
   DateTime day,
-  ValueChanged<VoidCallback> change,
-) async {
+  ValueChanged<VoidCallback> change, {
+  bool quick = false,
+}) async {
   final key = iso(day);
   Set<String>? fields;
   final values = await Navigator.push<Map<String, dynamic>>(
@@ -65,6 +87,7 @@ Future<void> editDay(
         day,
         j.entries[key] ?? {},
         hidden: j.disabledFields,
+        quick: quick,
         suggestions: recentTags(j),
         onFields: (value) => fields = value,
       ),
@@ -88,12 +111,14 @@ class EntryPage extends StatefulWidget {
     this.original, {
     super.key,
     this.hidden = const {},
+    this.quick = false,
     this.onFields,
     this.suggestions = const [],
   });
   final List<String> suggestions;
   final ValueChanged<Set<String>>? onFields;
   final Set<String> hidden;
+  final bool quick;
   final DateTime day;
   final Map<String, dynamic> original;
   @override
@@ -104,7 +129,11 @@ class _EntryState extends State<EntryPage> {
   List<String> get tags => List<String>.from(row['tags'] ?? []);
   void toggleTag(String tag) {
     final items = tags;
-    if (!items.remove(tag)) {
+    final lower = tag.toLowerCase();
+    final existing = items.indexWhere((e) => e.toLowerCase() == lower);
+    if (existing >= 0) {
+      items.removeAt(existing);
+    } else {
       if (items.length >= 8) return;
       items.add(tag);
     }
@@ -139,10 +168,10 @@ class _EntryState extends State<EntryPage> {
             enableSuggestions: false,
             maxLength: sleep ? 5 : 32,
             decoration: InputDecoration(
-              hintText: sleep ? '7:30' : 'Например, прогулка',
-              helperText: sleep
-                  ? 'Часы или часы:минуты'
-                  : 'Только в вашем дневнике',
+              hintText: tr(sleep ? '7:30' : 'Например, прогулка'),
+              helperText: trn(
+                sleep ? 'Часы или часы:минуты' : 'Только в вашем дневнике',
+              ),
             ),
             onChanged: (v) => raw = v,
             validator: (v) {
@@ -190,6 +219,12 @@ class _EntryState extends State<EntryPage> {
   }
 
   late final hidden = Set<String>.of(widget.hidden);
+  late bool quick = widget.quick;
+  bool filled(String key) => switch (key) {
+    'temperature' => reading != null,
+    'note' => note.text.trim().isNotEmpty,
+    _ => row[key] is List ? (row[key] as List).isNotEmpty : row[key] != null,
+  };
   double? get reading {
     final value = double.tryParse(temp.text.trim().replaceAll(',', '.'));
     return value != null && value.isFinite && value >= 35 && value <= 40
@@ -222,6 +257,34 @@ class _EntryState extends State<EntryPage> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               title('Поля дневника'),
+              Wrap(
+                spacing: 8,
+                children: [
+                  for (final preset in const {
+                    'Основное': ['pain', 'mood', 'desire'],
+                    'Самочувствие': [
+                      'pain',
+                      'mood',
+                      'sleepMinutes',
+                      'pms',
+                      'flow',
+                      'note',
+                    ],
+                    'Все поля': <String>[],
+                  }.entries)
+                    ActionChip(
+                      label: Text(preset.key),
+                      onPressed: () => refresh(() {
+                        draft.clear();
+                        if (preset.value.isNotEmpty) {
+                          draft.addAll(
+                            labels.keys.where((k) => !preset.value.contains(k)),
+                          );
+                        }
+                      }),
+                    ),
+                ],
+              ),
               const Text(
                 'Скрытые данные останутся в истории. Настройки применятся при сохранении записи.',
               ),
@@ -265,6 +328,7 @@ class _EntryState extends State<EntryPage> {
         ..addAll(chosen);
       if (temp.text.trim().isNotEmpty && reading == null) {
         hidden.remove('temperature');
+        quick = false;
         error = 'Укажите от 35 до 40 °C';
       }
       dirty = true;
@@ -274,7 +338,7 @@ class _EntryState extends State<EntryPage> {
   late final row = Map<String, dynamic>.of(widget.original);
   late final note = TextEditingController(text: row['note'] ?? '');
   late final temp = TextEditingController(
-    text: row['temperature']?.toString().replaceAll('.', ',') ?? '',
+    text: comma(row['temperature']?.toString() ?? ''),
   );
   String? error;
   bool dirty = false;
@@ -297,7 +361,10 @@ class _EntryState extends State<EntryPage> {
     final raw = temp.text.trim().replaceAll(',', '.');
     final t = double.tryParse(raw);
     if (raw.isNotEmpty && (t == null || !t.isFinite || t < 35 || t > 40)) {
-      setState(() => error = 'Укажите от 35 до 40 °C');
+      setState(() {
+        quick = false;
+        error = 'Укажите от 35 до 40 °C';
+      });
       return;
     }
     if (t != null) {
@@ -317,6 +384,11 @@ class _EntryState extends State<EntryPage> {
   @override
   Widget build(BuildContext context) {
     final c = Theme.of(context).colorScheme;
+    final enabled = labels.keys.where((k) => !hidden.contains(k)).toList();
+    final compact = quick && enabled.length > 3;
+    final visible = compact ? enabled.take(3) : enabled;
+    final count = enabled.where(filled).length;
+    final extra = count - visible.where(filled).length;
     return PopScope(
       canPop: !dirty,
       onPopInvokedWithResult: (didPop, _) async {
@@ -341,11 +413,26 @@ class _EntryState extends State<EntryPage> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(pretty(widget.day)),
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                pretty(widget.day),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+              Text(
+                'Заполнено: $count из ${enabled.length}',
+                style: Theme.of(context).textTheme.labelMedium
+                    ?.copyWith(color: c.primary),
+              ),
+            ],
+          ),
           actions: [
+            const HelpButton(HelpSection.diary),
             if (widget.onFields != null)
               IconButton(
-                tooltip: 'Поля дневника',
+                tooltip: tr('Поля дневника'),
                 onPressed: customize,
                 icon: const Icon(Icons.tune_rounded),
               ),
@@ -364,17 +451,48 @@ class _EntryState extends State<EntryPage> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 30),
               children: [
-                title('Дневник самочувствия'),
+                title(compact ? 'Быстрый ввод' : 'Дневник самочувствия'),
+                if (enabled.length > 3)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      key: const ValueKey('diary-mode'),
+                      icon: Icon(
+                        compact ? Icons.unfold_more : Icons.bolt_outlined,
+                      ),
+                      label: Text(
+                        compact
+                            ? 'Все показатели (${enabled.length})'
+                            : 'Только первые три',
+                      ),
+                      onPressed: () => setState(() {
+                        if (!compact &&
+                            temp.text.trim().isNotEmpty &&
+                            reading == null) {
+                          error = 'Укажите от 35 до 40 °C';
+                          return;
+                        }
+                        quick = !compact;
+                      }),
+                    ),
+                  ),
+                if (extra > 0)
+                  Text(
+                    'В полной форме также заполнено: $extra',
+                    style: TextStyle(color: c.primary),
+                  ),
                 const Text(
                   'Только для вас. Повторное нажатие снимает отметку.',
                 ),
                 gap,
                 for (final k in ['pain', 'mood', 'desire'])
-                  if (!hidden.contains(k)) ...[
+                  if (visible.contains(k)) ...[
                     gap,
-                    Row(
+                    Wrap(
+                      spacing: 8,
+                      alignment: WrapAlignment.spaceBetween,
                       children: [
-                        Expanded(child: title(labels[k]!)),
+                        title(labels[k]!),
                         Text(
                           row[k] == null ? 'Не указано' : '${row[k]} из 5',
                           style: TextStyle(color: c.primary),
@@ -391,7 +509,7 @@ class _EntryState extends State<EntryPage> {
                               width: ((box.maxWidth - 20) / 5).clamp(44, 108),
                               child: Semantics(
                                 selected: row[k] == i,
-                                label: '${labels[k]}, $i из 5',
+                                label: tr('${labels[k]}, $i из 5'),
                                 child: FilledButton.tonal(
                                   key: ValueKey('$k$i'),
                                   style: FilledButton.styleFrom(
@@ -444,7 +562,7 @@ class _EntryState extends State<EntryPage> {
                     gap,
                   ],
                 gap,
-                if (!hidden.contains('temperature')) ...[
+                if (visible.contains('temperature')) ...[
                   TextField(
                     key: const ValueKey('temperature'),
                     controller: temp,
@@ -456,12 +574,12 @@ class _EntryState extends State<EntryPage> {
                       decimal: true,
                     ),
                     decoration: InputDecoration(
-                      labelText: 'Базальная температура',
-                      suffixText: '°C',
-                      errorText: error,
+                      labelText: tr('Базальная температура'),
+                      suffixText: trn('°C'),
+                      errorText: trn(error),
                       prefixIcon: const Icon(Icons.thermostat_outlined),
                       suffixIcon: IconButton(
-                        tooltip: 'Очистить температуру',
+                        tooltip: tr('Очистить температуру'),
                         onPressed: () => setState(() {
                           temp.clear();
                           dirty = true;
@@ -497,7 +615,77 @@ class _EntryState extends State<EntryPage> {
                     ),
                 ],
                 gap,
-                if (!hidden.contains('sleepMinutes'))
+                if (visible.contains('pms'))
+                  ExpansionTile(
+                    key: const ValueKey('pms-panel'),
+                    tilePadding: EdgeInsets.zero,
+                    title: const Text('ПМС'),
+                    subtitle: Text(
+                      row['pms'] == null
+                          ? 'Отметить симптомы'
+                          : 'Отмечено: ${(row['pms'] as List).length}',
+                    ),
+                    children: [
+                      const Text(
+                        'Это личные наблюдения, а не диагноз. На календаре появится ромб.',
+                      ),
+                      Wrap(
+                        spacing: 6,
+                        children: [
+                          for (final e in pmsSigns.entries)
+                            FilterChip(
+                              label: Text(e.value),
+                              selected:
+                                  (row['pms'] as List?)?.contains(e.key) ??
+                                  false,
+                              onSelected: (v) => setState(() {
+                                final list = List<String>.from(
+                                  row['pms'] ?? [],
+                                );
+                                if (v) {
+                                  list.add(e.key);
+                                } else {
+                                  list.remove(e.key);
+                                }
+                                if (list.isEmpty) {
+                                  row.remove('pms');
+                                } else {
+                                  row['pms'] = list;
+                                }
+                                dirty = true;
+                              }),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                if (visible.contains('flow'))
+                  ExpansionTile(
+                    key: const ValueKey('flow-panel'),
+                    tilePadding: EdgeInsets.zero,
+                    title: const Text('Кровотечение'),
+                    subtitle: Text(
+                      flowNames[row['flow']] ??
+                          'Интенсивность и мажущие выделения',
+                    ),
+                    children: [
+                      Wrap(
+                        spacing: 6,
+                        children: [
+                          for (final e in flowNames.entries)
+                            ChoiceChip(
+                              label: Text(e.value),
+                              selected: row['flow'] == e.key,
+                              onSelected: (_) => choose('flow', e.key),
+                            ),
+                        ],
+                      ),
+                      const Text(
+                        'Эта запись не меняет цикл. Дни месячных отмечайте в календаре отдельно.',
+                      ),
+                    ],
+                  ),
+                if (visible.contains('sleepMinutes'))
                   ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.bedtime_outlined),
@@ -511,7 +699,7 @@ class _EntryState extends State<EntryPage> {
                     trailing: row['sleepMinutes'] == null
                         ? const Icon(Icons.add)
                         : IconButton(
-                            tooltip: 'Убрать сон',
+                            tooltip: tr('Убрать сон'),
                             icon: const Icon(Icons.clear),
                             onPressed: () => setState(() {
                               row.remove('sleepMinutes');
@@ -519,17 +707,23 @@ class _EntryState extends State<EntryPage> {
                             }),
                           ),
                   ),
-                if (!hidden.contains('tags')) ...[
+                if (visible.contains('tags')) ...[
                   gap,
                   title('Мои метки'),
                   Wrap(
                     spacing: 6,
                     children: [
-                      for (final tag in {...tags, ...widget.suggestions})
+                      for (final tag in tagChoices(tags, widget.suggestions))
                         FilterChip(
-                          label: Text(tag),
-                          selected: tags.contains(tag),
-                          onSelected: tags.length >= 8 && !tags.contains(tag)
+                          label: Plain(tag),
+                          selected: tags.any(
+                            (e) => e.toLowerCase() == tag.toLowerCase(),
+                          ),
+                          onSelected:
+                              tags.length >= 8 &&
+                                  !tags.any(
+                                    (e) => e.toLowerCase() == tag.toLowerCase(),
+                                  )
                               ? null
                               : (_) => toggleTag(tag),
                         ),
@@ -543,13 +737,14 @@ class _EntryState extends State<EntryPage> {
                   ),
                   gap,
                 ],
-                if (choices.keys.any((k) => !hidden.contains(k)))
+                if (choices.keys.any(visible.contains))
                   ExpansionTile(
+                    key: const ValueKey('intimate-panel'),
                     tilePadding: EdgeInsets.zero,
                     title: const Text('Интимное здоровье'),
                     children: [
                       for (final k in choices.keys)
-                        if (!hidden.contains(k))
+                        if (visible.contains(k))
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
@@ -576,19 +771,19 @@ class _EntryState extends State<EntryPage> {
                     ],
                   ),
                 gap,
-                if (!hidden.contains('note'))
+                if (visible.contains('note'))
                   TextField(
                     controller: note,
                     onChanged: (_) => setState(() => dirty = true),
                     minLines: 2,
                     maxLines: 5,
                     maxLength: 240,
-                    decoration: const InputDecoration(
-                      labelText: 'Личная заметка',
+                    decoration: InputDecoration(
+                      labelText: tr('Личная заметка'),
                       alignLabelWithHint: true,
                     ),
                   ),
-                if (!hidden.contains('note'))
+                if (visible.contains('note'))
                   Wrap(
                     spacing: 6,
                     children: [
@@ -601,7 +796,7 @@ class _EntryState extends State<EntryPage> {
                         ActionChip(
                           label: Text(tag),
                           onPressed: () {
-                            final next = '${note.text} $tag'.trim();
+                            final next = '${note.text} ${tr(tag)}'.trim();
                             if (next.length <= 240) {
                               note.text = next;
                               setState(() => dirty = true);
@@ -627,7 +822,8 @@ class DiaryLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final row = j.entries[iso(day)];
-    final text = summary(row ?? {});
+    final enabled = labels.keys.where((k) => !j.disabledFields.contains(k));
+    final text = summary({for (final k in enabled) k: row?[k]});
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.edit_note_rounded),
@@ -636,12 +832,18 @@ class DiaryLink extends StatelessWidget {
       ),
       subtitle: Text(
         row == null
-            ? 'Боль, настроение, температура'
+            ? enabled.take(3).map((k) => labels[k]!).join(' · ')
             : text.isEmpty
             ? 'Есть личная запись'
             : text,
       ),
-      trailing: const Icon(Icons.chevron_right),
+      trailing: enabled.length > 3
+          ? IconButton(
+              tooltip: tr('Быстрый ввод'),
+              icon: const Icon(Icons.bolt_outlined),
+              onPressed: () => editDay(context, j, day, change, quick: true),
+            )
+          : const Icon(Icons.chevron_right),
       onTap: () => editDay(context, j, day, change),
     );
   }

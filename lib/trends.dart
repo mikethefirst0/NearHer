@@ -1,11 +1,15 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'lang.dart';
 
 import 'cycle.dart';
 import 'journal.dart';
 import 'diary.dart';
 import 'style.dart';
+import 'handbook.dart';
 
 class Observations {
+  final symptoms = <String, List<DateTime>>{};
   final sleep = <int>[];
   final tags = <String, List<DateTime>>{};
   int? get meanSleep => sleep.isEmpty
@@ -21,6 +25,14 @@ class Observations {
       final diff = civil(end).difference(d).inDays;
       if (diff < 0 || diff >= span) continue;
       final e = j.entries[key]!;
+      for (final sign in List<String>.from(e['pms'] ?? [])) {
+        symptoms.putIfAbsent('ПМС · ${pmsSigns[sign]}', () => []).add(d);
+      }
+      if (e['flow'] != null) {
+        symptoms
+            .putIfAbsent('Выделения · ${flowNames[e['flow']]}', () => [])
+            .add(d);
+      }
       if (e['sleepMinutes'] != null) sleep.add(e['sleepMinutes']);
       for (final tag in List<String>.from(e['tags'] ?? [])) {
         tags.putIfAbsent(tag.toLowerCase(), () => []).add(d);
@@ -93,7 +105,7 @@ class _TrendsState extends State<Trends> {
     final c = Theme.of(context).colorScheme;
     final series = o.temps.reversed.take(7).toList().reversed.toList();
     return Panel([
-      title('Самочувствие'),
+      helpTitle('Самочувствие', HelpSection.stats, 'Сравнения и графики'),
       Wrap(
         spacing: 8,
         children: [
@@ -222,6 +234,31 @@ class _TrendsState extends State<Trends> {
         const Text(
           'Для каждого показателя учитываются только дни с его оценкой. Пропуски не считаются нулями.',
         ),
+        if (o.symptoms.isNotEmpty || prev.symptoms.isNotEmpty) ...[
+          const Divider(height: 28),
+          title('ПМС и выделения'),
+          const Text('Дни с отметками, без оценки пропущенных дней.'),
+          for (final key in {...o.symptoms.keys, ...prev.symptoms.keys})
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(key),
+              subtitle: Text(
+                'Сейчас: ${o.symptoms[key]?.length ?? 0} дн. · Ранее: ${prev.symptoms[key]?.length ?? 0} дн.',
+              ),
+              children: [
+                for (final d in [
+                  ...?o.symptoms[key]?.reversed,
+                  ...?prev.symptoms[key]?.reversed,
+                ])
+                  ListTile(
+                    title: Text(iso(d).split('-').reversed.join('.')),
+                    onTap: widget.change == null
+                        ? null
+                        : () => editDay(context, widget.j, d, widget.change!),
+                  ),
+              ],
+            ),
+        ],
         if (o.meanSleep != null || prev.meanSleep != null) ...[
           const Divider(height: 28),
           title('Средняя длительность сна'),
@@ -252,7 +289,7 @@ class _TrendsState extends State<Trends> {
             ExpansionTile(
               key: ValueKey('tag-$span-$tag'),
               tilePadding: EdgeInsets.zero,
-              title: Text(tag),
+              title: Plain(tag),
               subtitle: Text(
                 'Сейчас: ${o.tags[tag]!.length} дн. · Ранее: ${prev.tags[tag]?.length ?? 0} дн.',
               ),
@@ -327,7 +364,7 @@ class RhythmSummary extends StatelessWidget {
     final lengths = r.lengths;
     if (r.typical == null) {
       return Panel([
-        title('Ваш ритм'),
+        helpTitle('Ваш ритм', HelpSection.stats, 'Расчёт цикла'),
         Text('Для оценки нужно ещё завершённых циклов: ${3 - lengths.length}.'),
         gap,
         LinearProgressIndicator(
@@ -340,7 +377,7 @@ class RhythmSummary extends StatelessWidget {
     final spread = lengths.last - lengths.first;
     final c = Theme.of(context).colorScheme;
     return Panel([
-      title('Типичный цикл'),
+      helpTitle('Типичный цикл', HelpSection.stats, 'Расчёт цикла'),
       Text(
         '${r.typical} дн.',
         style: Theme.of(context).textTheme.displaySmall?.copyWith(
@@ -373,13 +410,7 @@ class RhythmSummary extends StatelessWidget {
         ],
       ),
       gap,
-      Text(
-        spread <= 7
-            ? 'Длины циклов близки'
-            : spread <= 9
-            ? 'Длины немного различаются'
-            : 'Длины заметно различаются',
-      ),
+      Text(r.regularity),
       gap,
       for (final p in r.history.take(6))
         Padding(

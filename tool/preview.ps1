@@ -5,7 +5,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $prevMode=$env:NEARHER_PREVIEW_BUILD
-$previewNumber=8
+$previewNumber=34
 $previewName="0.$previewNumber.0"
 Push-Location (Split-Path -Parent $PSScriptRoot)
 try {
@@ -16,6 +16,10 @@ try {
   Check 'pub get'
   flutter analyze --no-pub
   Check 'analysis'
+  node tool/l10n/extract.js lib build/l10n-keys.json
+  Check 'l10n extract'
+  node tool/l10n/build.js
+  Check 'l10n dictionary'
   dart tool/check_v1.dart
   Check 'v1 compatibility'
   flutter test --no-pub

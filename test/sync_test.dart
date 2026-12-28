@@ -62,6 +62,47 @@ class Loopback {
 
 void main() {
   final now = DateTime.utc(2026, 12, 25, 12);
+  test('Local history clear preserves pairing, pause and last transfer, rolls back on write failure', () async {
+    final j = Journal()
+      ..partner = false
+      ..example(civil(now));
+    final server = Loopback(), vault = FakeVault();
+    final key = await newCode();
+    final sync = PairSync(
+      () => j,
+      (_) async {},
+      wire: server.adapter(),
+      vault: vault,
+      clock: () => now,
+    );
+    addTearDown(sync.dispose);
+    sync.foreground(true);
+    await sync.configure(
+      LinkConfig(
+        partner: false,
+        channel: Channel.relay,
+        code: key,
+        fields: {'phase'},
+      ),
+    );
+    await sync.run();
+    await sync.setOptions(pause: true);
+    expect(sync.history.length, 1);
+    vault.fail = true;
+    expect(await sync.clearHistory(), false);
+    expect(sync.history.length, 1);
+    vault.fail = false;
+    expect(await sync.clearHistory(), true);
+    final restored = PairSync(() => j, (_) async {}, vault: vault);
+    addTearDown(restored.dispose);
+    await restored.load();
+    expect(restored.history, isEmpty);
+    expect(restored.last, now);
+    expect(restored.paused, true);
+    expect(restored.pairingCode, key);
+    expect(restored.fields, {'phase'});
+    expect(server.calls.length, 1);
+  });
   test(
     'Pause persists; edits keep pairing and log only published keys',
     () async {
@@ -475,16 +516,29 @@ void main() {
       tester.view.resetDevicePixelRatio();
     });
     await tester.pumpWidget(MaterialApp(home: ConnectionPage(sync, false)));
-    expect(
-      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
-      isNull,
+    await tester.scrollUntilVisible(
+      find.text('Создать связь и показать QR'),
+      100,
+      scrollable: find.byType(Scrollable).first,
     );
-    await tester.tap(find.text('Фаза цикла'));
     await tester.pumpAndSettle();
     expect(
       tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
       isNull,
     );
+    await tester.ensureVisible(find.text('Фаза цикла'));
+    await tester.tap(find.text('Фаза цикла'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Создать связь и показать QR'),
+      100,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
+      isNull,
+    );
+    await tester.ensureVisible(find.text('Разрешаю автоматическую отправку'));
     await tester.tap(find.text('Разрешаю автоматическую отправку'));
     await tester.pumpAndSettle();
     expect(

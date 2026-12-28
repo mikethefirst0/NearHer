@@ -1,0 +1,250 @@
+440	Quick entry
+441	Wellbeing diary
+442	All fields ({})
+443	First three only
+444	Also filled in the full form: {}
+445	Only for you. Tap again to clear the mark.
+446	Not set
+447	{} of 5
+448	{}, {} of 5
+449	Heavy
+450	Strong
+451	Great
+452	Basal temperature
+453	Clear temperature
+454	Log symptoms
+455	Marked: {}
+456	These are personal observations, not a diagnosis. A diamond will appear in the calendar.
+457	Flow intensity and spotting
+458	This entry does not change the cycle. Mark period days separately in the calendar.
+459	Set duration
+460	Remove sleep
+461	Custom tag
+462	Intimate health
+463	Private note
+464	Stress
+465	Workout
+466	Trip
+467	Log symptoms
+468	Diary for {}
+469	Has a private entry
+470	Entry for another date
+471	Earlier entries
+472	period
+473	periods
+474	periods
+475	completed cycle
+476	completed cycles
+477	completed cycles
+478	day with an entry
+479	days with entries
+480	days with entries
+481	{} {} more
+482	Cycle day and phase
+483	The ring on the Today screen shows the cycle day and the phase.
+484	Forecast from your history
+485	The date of the next period is calculated from your cycles, not from the setting.
+486	How much the dates vary
+487	Analysis shows by how many days the start usually shifts.
+488	Estimated fertile window
+489	Can be turned on in Settings → Cycle. It is an estimate, not a method of contraception.
+490	Rhythm estimate
+491	Analysis shows the typical cycle and regularity.
+492	Wellbeing comparison
+493	With seven entries, the weekly comparison of pain, sleep and mood becomes meaningful.
+494	Next: {}
+495	{} · no deadlines
+496	Discoveries
+497	All discoveries are available. New entries make the estimates more accurate.
+498	Opened {} of {}. No deadlines: gaps take nothing away.
+499	Opened {} of {}
+500	{} · now {} of {}
+501	Forecasts are paused. Discoveries are kept and will return together with forecasts.
+502	All discoveries
+503	{} of {}
+504	@skip
+505	@skip
+506	@skip
+507	@skip
+508	@skip
+509	@skip
+510	@skip
+511	@skip
+512	@skip
+513	@skip
+514	@skip
+515	@skip
+516	@skip
+517	@skip
+518	@skip
+519	@skip
+520	@skip
+521	Forecasts are paused. Dates are hidden.
+522	Increase the number of cycles used for the forecast to at least three.
+523	Three periods are needed. Counted: {} of 3. Excluded records do not count.
+524	The current cycle is excluded from the calculation.
+525	No estimate is shown for the current cycle length.
+526	The estimated period date has passed. Waiting for the next mark.
+527	The estimate overlaps with marked period days. Dates are hidden.
+528	Fertile window · reference
+529	Ovulation may shift. Do not use these dates for contraception.
+530	Confirm access to NearHer
+531	Could not confirm sign-in. Please try again.
+532	Unlock
+533	New habit
+534	Edit habit
+535	Archive
+536	Enter a new unique name
+537	Save
+538	Self-care
+539	Habits
+540	Edit: {}
+541	Add a habit
+542	Last 7 days
+543	No marks
+544	Marks: {}
+545	Today
+546	Calendar
+547	Analysis
+548	Settings
+549	Encryption
+550	One-time summary
+551	Connection
+552	Files
+553	Care
+554	Plans
+555	First launch
+556	What’s new
+557	How to browse weeks
+558	Swipe the dates to the right to see the next week, to the left for the previous one. The arrows do the same. “Go to today” returns to the current week. The other cards still refer to today.
+559	Calendar and checklist buttons
+560	The calendar button opens the month of the selected week. The list button opens the editor for several days. On a future date a tap opens a plan instead of adding a mark.
+561	Tap and hold
+562	Tap a past date or today to mark a period day or clear the mark. Press, hold and release to open the diary. Press, hold and drag across days for a group mark.
+563	Cycle ring and phases
+564	Tap the ring or the card next to it. The guide explains the phases and PMS. The colours are explained in the Calendar section of this help.
+565	Pencil, question mark and sliders
+566	The pencil on the calendar opens a quick entry. The question mark opens instructions for the current screen. The sliders lead to settings. Press and hold an icon to read its hint.
+567	The large button on the cycle card changes the mark for today specifically, even if another week is open above. “Remove today’s mark” undoes it. For another date use the week strip.
+568	How are you feeling
+569	Choose the phrase that fits right now. Whether it is shared depends on the connection settings and allowed fields. Check the caption under the question. A one-time summary has to be prepared separately.
+570	Why these dates?
+571	Expand the forecast explanation. “Check against history” shows how much the calculation from earlier cycles differed from the actual date. It is no guarantee for the next cycle.
+572	“Add a habit” creates an item. The mark refers to today. The edit button lets you rename a habit or archive it. “Last 7 days” shows the history.
+573	Bottom menu and going back
+574	Tap a tab name to switch sections. The system Back button on another tab returns to Today. In the partner role, Today and Care are available.
+575	Colours and phases
+576	The saturated period colour means your own mark. The other colours are estimates. A bright outline marks today, a short dash marks the period forecast. Amber days do not mean you will necessarily have PMS.
+577	What the icons mean
+578	A diamond means logged PMS symptoms, a star an important date, a drop flow, a dot a diary entry. A leaf marks the estimated fertile window. The forecast is not suitable for contraception.
+579	Mark several days
+580	Press and hold the first day and drag to the last one. If all the days are already marked, the gesture clears the marks. For a preview use the list button.
+581	By day or range
+582	“By day” toggles individual dates. In “Range”, tap the start and the end, up to 14 days. Check the add and remove counters. “Reset changes” discards edits in the editor. “Save dates” applies them.
+583	Arrows and gestures
+584	In the month view the right arrow or a swipe to the left opens the next month. On the home screen a swipe to the right opens the next week. “Go to today” brings you back.
+585	Why there is no colour
+586	A forecast needs cycle data. Check whether forecasts are paused and which periods are excluded. If the estimated date has already passed, the app will not present a guess as a new mark.
+587	Tile and widget for a quick entry
+588	Android Quick Settings has a “Day note” tile. Open the shade, tap “Edit” (the pencil icon) and drag the tile into the active area. A tap opens today’s entry; on a locked phone you need to unlock first. You can also add the “NearHer · My day” widget with entry and calendar buttons to the home screen. Neither the tile nor the widget shows cycle data. The entry is not available in the partner role.
+589	Quick entry and all fields
+590	“First three only” shortens the form. “All fields” reveals the rest. The sliders open the choice of diary fields. A hidden field does not need to be filled in again.
+591	Scale, PMS and flow
+592	Choose a value; tap again to clear it. “Bleeding” describes flow in the diary. Mark the period days themselves in the calendar.
+593	Sleep, temperature and tags
+594	For sleep enter hours and minutes, for example 7:30. For temperature enter a value from 35 to 40 °C. The cross clears the field. “Custom tag” adds an option for repeated observations.
+595	Check the date at the top. The save button applies the edits. If you change your mind, go back and choose to leave without saving. For a past day use “Entry for another date”.
+596	Settings → Cycle → Cycle calculation. The switch adds a leaf to the calendar on the estimated dates. Data on at least three periods is needed. The neutral title hides the dates. This does not confirm ovulation.
+597	Cycle calculation
+598	Settings → Cycle → Cycle calculation. Choose automatic calculation or set the lengths manually. Plus and minus change the value next to them. Pausing forecasts does not delete marks.
+599	The switch next to a period lets you leave an unusual cycle out of the estimate without deleting dates. Return it to the calculation with the same switch.
+600	Comparisons and charts
+601	Look at how many observations are behind the numbers. A gap does not mean zero pain or no symptoms. Expand the tag and symptom rows to see the dates.
+602	Doctor report
+603	Choose the number of months. “Add observations” includes pain, mood and temperature. “Check rows” opens a preview. “Share report” opens the share menu. Do not use the report as a backup.
+604	The card in Analysis shows which estimates are already available and how many entries are needed for the next one. The count is cumulative: gaps take nothing away and there are no deadlines. On the Today screen the “Next” line leads to this card. Once everything is opened, the card moves to the end of Analysis.
+605	The card in Analysis compares the average cycle, period length and variation with typical ranges. “Within the reference range” means agreement with the NHS and FIGO. “At the edge” means the sources differ. “Outside the reference range” is not a diagnosis: if it repeats, discuss it with a doctor. The current and excluded cycles are not counted.
+606	Open Analysis → Cycle reference ranges → When to see a doctor. It lists reasons for a routine visit and signs that need urgent help. You can prepare a “Doctor report” for the appointment.
+607	On Android the switch controls the reminder. “Change time” opens the clock, “Check the reminder again” repeats the check. If notifications are blocked, the Android settings button leads to the phone permissions.
+608	Settings → Appearance → “Remind before the period”. Choose how many days before the forecast to send one notification: one, two or three. The text is neutral, with no words about the cycle, and is hidden on the lock screen. The time matches “A minute for yourself”; without it, it is 09:00. If forecasts are paused or Android blocks notifications, the reminder will not arrive.
+609	Search and filters
+610	Type a word to search across all groups. The cross clears the query. “All” removes the filter. The lock opens privacy; the sliders in advanced mode open appearance.
+611	Appearance and reminders
+612	“System” follows the device theme. “Rose” and “Ocean” change the palette, “Dark” and AMOLED give a dark background. “Reduce motion” turns off chart animation and automatic QR switching. On Android the reminder time is set separately. “Language” switches between Russian and English or follows the system.
+613	Advanced mode
+614	Shows extra details about connection methods and files. It does not turn on sharing and does not encrypt data. Choose the protection of a one-time summary under “Advanced”.
+615	Only for myself · ForHer
+616	Settings → Connection. Removes the Pair tab and blocks sharing. If there is an active connection, pause it first. On Android it changes the launcher icon to a female silhouette. Turn the mode off to bring NearHer back. Your entries are kept.
+617	Show the Pair tab
+618	Changes navigation only. Hiding the tab does not turn off a connection set up earlier. To stop it, open “Phone connection” and turn off auto-update.
+619	Neutral title and lock
+620	“My day” hides the name and some hints but does not protect entry. “Lock on exit” asks for confirmation on the phone. Changing the role is not a lock.
+621	What is encrypted
+622	A one-time summary is encrypted by choice and is unencrypted by default. Auto-sharing and the backup file are always encrypted. The app does not encrypt the local diary or CSV. There is no single switch for all data.
+623	How to turn on QR encryption
+624	Settings → Connection → One-time summary → Advanced → Encryption. Show the pair code separately. Without closing the sending screen, show the summary itself or hand over the file. The recipient needs both steps.
+625	Which code is needed
+626	The pair code from a one-time summary is for that session. The connection code from “Phone connection” gives access to future summaries. The recovery code fits its own backup file. They are not interchangeable.
+627	If someone else saw the code
+628	Do not send the summary from this session. For a permanent connection, disconnect the old one and create a new one; for WebDAV use a different folder. Copies already sent cannot be recalled.
+629	What the lock protects
+630	Biometrics or the phone passcode restrict entry but do not encrypt the app database. Use a backup to move data. Do not keep the file and the recovery code together.
+631	How your partner will see it
+632	Opens a sample summary with the selected fields without sending anything. “Back to selection” and the cross close the preview. Check the fields before sending.
+633	Choosing fields and preview
+634	Tick only the fields you need and check the recipient. A plain QR, file or text without encryption can be read by anyone who gets a copy. This screen does not set up auto-sharing.
+635	Show QR code
+636	Show the screen to the recipient. If there are several frames, wait until all are collected. The arrows switch frames manually, pause stops the rotation. “Hide code” removes the QR from the screen.
+637	Send as a file or text
+638	“Send as a file” opens the share menu. “Share as text” reveals the summary text. Do not send the decryption code together with the data.
+639	Receive a summary
+640	Choose scanning, an image with a single QR, a JSON file, or paste the text. The torch helps in low light. “Stop camera” ends scanning. For a protected summary, accept the one-time pair code first.
+641	The frame did not fit
+642	Keep collecting frames of the same summary. “Start over” resets the collection. “Forget code” removes the accepted session code. An older summary does not replace a newer one.
+643	Partner summary
+644	Check the update time. “Update by QR” opens one-time receiving. The time since publication helps to judge whether the information is current. In the owner role “Choose data” opens summary preparation.
+645	Connect phones
+646	Both choose the same method. On the first device check the set of fields and create a connection. On the second choose “For a partner”, open the connection and accept the connection code. Compare the identifiers. This is not a one-time QR.
+647	Another connection method
+648	ntfy.sh temporarily stores the encrypted content and sees network metadata. WebDAV uses the server folder you choose. Use a separate folder for each pair.
+649	Allowed to share
+650	Choose the fields and tap “Apply”. The change affects new summaries. “Show connection code” gives access to future summaries; show it only to your partner.
+651	Auto-update and pause
+652	With auto-update on, a check runs on opening and every minute while the app is active. Turn it off to pause. “Send now” or “Check now” runs a single operation while the connection is active.
+653	Clear the log or disconnect
+654	The log holds up to 20 operations without values. Clearing removes the operation history but does not break the connection. “Disconnect” stops sharing without deleting copies already received.
+655	Copy the connection code
+656	“Show connection code” → “Code as text” → “Copy code”. The code goes to the phone clipboard, where other apps can read it. Paste it only for your partner and copy any other text right after. Scanning the QR from the second phone is safer.
+657	Temperature from Drip
+658	If the Drip CSV file has a temperature.value column, a “Import temperature” switch appears in the preview. It is off by default. Values from 35 to 40 °C go only into empty diary fields; measurements marked “exclude” are skipped. A file with temperature only, without period days, also works. Measurements for the selected period are shown in Analysis, in the “Basal temperature” block.
+659	Flow intensity
+660	When importing from Flo, Clue, Drip and compatible CSV files, diary marks are off by default. “Import intensity” affects only the new selected days. “Fill in earlier dates” separately fills empty fields for matching dates. Check the breakdown before saving. If the scale is unknown, values conflict or the field is already filled in, it is not changed.
+661	Import from Flo and Clue
+662	Open Settings → Privacy → Cycle import and export. In Flo request JSON through help. In Clue download your data from settings and extract measurements.json from the archive. The archive password is entered when unpacking, not in NearHer. For Preview use sample files only.
+663	Choose periods
+664	The file is checked on the device. Expand the list and untick the periods you do not need. If only the start date is known, one day will be marked. Duplicates, conflicts and damaged rows are skipped. Until you tap “Add to calendar” you can cancel the import with no changes.
+665	Create a backup
+666	Settings → Privacy → Backup. Create a recovery code, save it separately and tick the confirmation. “Save the encrypted file” creates a copy with the diary and the data of both roles.
+667	Enter the recovery code and tap “Choose and check the file”. Check the details before tapping “Restore on this device”. After restoring, set up the lock again. The file cannot be opened without the code.
+668	Cycle import and export
+669	“Choose file” shows a preview. Check the matches and conflicts. “Add to calendar” applies the import. “Share CSV” exports start dates, lengths and exclusions without encryption. The CSV contains no diary.
+670	Changes the example to reflect on. Choose a fitting answer and read the explanation. The questions are for practice; the answers do not need to be sent to your partner.
+671	Care ideas
+672	Choose a topic, browse with the arrows or open the list by title. The bookmark adds to favourites and removes from them. “Open everything without tasks” turns off the gradual unlocking of cards.
+673	Open chapters at a comfortable pace. Marks are voluntary. “Reset the path” asks for confirmation. If you tapped by accident, choose “Leave as is”.
+674	Support cards
+675	In personal settings you can hide ideas and bring them back one by one or all at once. “Add words of support” saves your own phrase. Deleting a phrase is confirmed separately.
+676	Choose a situation or topic, expand the question and the sample phrases. The intimacy guide has general topics and a section on oral sex. Reading is not a task.
+677	Plan for a date
+678	Tap a future day in the week or month. The date button changes the plan day. If the calculation is available, the estimated phase appears. The “To pack” marks help you get things together.
+679	Important dates
+680	“Add event” opens the form. The event menu lets you edit or remove a date and share it separately. A star in the calendar shows the day of the event.
+681	Reply without extra words
+682	Tap a phrase and choose the recipient in the system menu. Only the text is shared, not the whole diary. To cancel, close the share menu.
+683	Choosing a role
+684	Tracking your own cycle and viewing a partner summary are different modes. Choosing a role does not connect phones. For personal use without the pair section choose ForHer.
+685	Introduction and demo mode
+686	The sample data is for getting to know the interface. The “Exit demo mode” cross closes the example. The introduction can be replayed from settings.
+687	Start without connecting
+688	You can start without sharing. To move an earlier diary, restore from the encrypted file, not with a partner connection code.
+689	Version 0.32

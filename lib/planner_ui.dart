@@ -1,13 +1,24 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide Text;
+
+import 'lang.dart';
+
+import 'handbook.dart';
+
 import 'package:share_plus/share_plus.dart';
 
 import 'style.dart';
 import 'cycle.dart';
 import 'planning.dart';
 
-Future<void> sendText(BuildContext context, String text) async {
+Future<void> sendText(
+  BuildContext context,
+  String text, {
+  bool translate = true,
+}) async {
   try {
-    await SharePlus.instance.share(ShareParams(text: text));
+    await SharePlus.instance.share(
+      ShareParams(text: translate ? tr(text) : text),
+    );
   } catch (_) {
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -33,7 +44,14 @@ Future<DateTime?> chooseDate(
 }
 
 class DateBook extends StatelessWidget {
-  const DateBook(this.dates, this.today, this.change, {super.key});
+  const DateBook(
+    this.dates,
+    this.today,
+    this.change, {
+    super.key,
+    this.allowShare = true,
+  });
+  final bool allowShare;
   final Map<String, String> dates;
   final DateTime today;
   final ValueChanged<VoidCallback> change;
@@ -54,8 +72,8 @@ class DateBook extends StatelessWidget {
                   initialValue: name,
                   maxLength: 40,
                   decoration: InputDecoration(
-                    labelText: 'Событие',
-                    errorText: error,
+                    labelText: tr('Событие'),
+                    errorText: trn(error),
                   ),
                   onChanged: (v) => name = v.trim(),
                 ),
@@ -110,7 +128,7 @@ class DateBook extends StatelessWidget {
       ...dates.entries.where((e) => date(e.value).isBefore(today)),
     ];
     return Panel([
-      title('Важные даты'),
+      helpTitle('Важные даты', HelpSection.plan, 'Важные даты'),
       if (all.isEmpty)
         const Text(
           'Встреча, годовщина или поездка. До трёх событий на этом устройстве.',
@@ -118,7 +136,7 @@ class DateBook extends StatelessWidget {
       for (final e in all)
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text(e.key),
+          title: Plain(e.key),
           subtitle: Text(
             '${pretty(date(e.value))} ${date(e.value).year} · ${relativeDay(date(e.value), today)}',
           ),
@@ -137,7 +155,7 @@ class DateBook extends StatelessWidget {
                   context: context,
                   builder: (ctx) => AlertDialog(
                     title: const Text('Убрать событие?'),
-                    content: Text(e.key),
+                    content: Plain(e.key),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(ctx),
@@ -155,10 +173,14 @@ class DateBook extends StatelessWidget {
                 }
               }
             },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'edit', child: Text('Изменить')),
-              PopupMenuItem(value: 'share', child: Text('Поделиться датой')),
-              PopupMenuItem(value: 'remove', child: Text('Убрать')),
+            itemBuilder: (_) => [
+              const PopupMenuItem(value: 'edit', child: Text('Изменить')),
+              if (allowShare)
+                const PopupMenuItem(
+                  value: 'share',
+                  child: Text('Поделиться датой'),
+                ),
+              const PopupMenuItem(value: 'remove', child: Text('Убрать')),
             ],
           ),
         ),
@@ -168,7 +190,7 @@ class DateBook extends StatelessWidget {
           icon: const Icon(Icons.add),
           label: const Text('Добавить событие'),
         ),
-      if (all.isNotEmpty)
+      if (all.isNotEmpty && allowShare)
         const Text(
           'Не входит в сводку. Отправить дату можно через меню события.',
         ),
@@ -197,7 +219,10 @@ class _TripState extends State<TripPage> {
         .where((e) => widget.packed.contains('$key:$e'))
         .length;
     return Scaffold(
-      appBar: AppBar(title: const Text('План на дату')),
+      appBar: AppBar(
+        actions: const [HelpButton(HelpSection.plan)],
+        title: const Text('План на дату'),
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
@@ -219,7 +244,7 @@ class _TripState extends State<TripPage> {
                 if (p == null) ...[
                   title('Без прогноза'),
                   Text(
-                    widget.r.paused
+                    widget.r.paused || widget.r.pausedOn(target)
                         ? 'Прогнозы приостановлены. Список остаётся доступен.'
                         : 'Проверьте даты последней менструации. Для оценки нужны актуальные записи.',
                   ),
@@ -279,7 +304,11 @@ class Replies extends StatelessWidget {
   const Replies({super.key});
   @override
   Widget build(BuildContext context) => Panel([
-    title('Ответить без лишних слов'),
+    helpTitle(
+      'Ответить без лишних слов',
+      HelpSection.plan,
+      'Ответить без лишних слов',
+    ),
     const Text('Выберите фразу, затем получателя. Отправится только текст.'),
     gap,
     Wrap(

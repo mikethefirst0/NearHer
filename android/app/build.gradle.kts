@@ -23,6 +23,10 @@ android {
     namespace = "dev.nearher.app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
+    if (previewBuild) {
+        sourceSets.getByName("main").res.srcDir("src/preview/res")
+        sourceSets.getByName("release").manifest.srcFile("src/preview/AndroidManifest.xml")
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -32,6 +36,8 @@ android {
     defaultConfig {
         applicationId = if (previewBuild) "dev.nearher.preview" else "dev.nearher.app"
         manifestPlaceholders["nearherLabel"] = if (previewBuild) "NearHer Preview" else "NearHer"
+        manifestPlaceholders["nearherIcon"] = if (previewBuild) "@mipmap/nearher_pair" else "@drawable/nearher_mark"
+        manifestPlaceholders["nearherRoundIcon"] = if (previewBuild) "@mipmap/nearher_pair_round" else "@drawable/nearher_mark"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. With --split-per-abi Flutter adds

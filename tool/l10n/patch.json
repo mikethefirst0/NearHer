@@ -1,0 +1,21 @@
+{
+ "Если записи не открываются": "If your records do not open",
+ "При повреждении данных приложение не стирает их, а показывает экран восстановления. «Продолжить с тем, что открылось» открывает прочитанную часть или предыдущую сохранённую копию. «Сохранить данные в файл» выгружает записи как есть, без шифрования. «Восстановить из резервной копии» принимает зашифрованный файл и код. «Начать заново» открывает пустой дневник после подтверждения.": "If the data is damaged, the app does not erase it and shows a recovery screen instead. “Continue with what opened” opens the part that could be read or the previously saved copy. “Save data to a file” exports the records as they are, without encryption. “Restore from a backup” takes the encrypted file and the code. “Start over” opens an empty diary after you confirm.",
+ "Записи по-прежнему не открываются.": "The records still do not open.",
+ "Не удалось сохранить файл. Попробуйте снова.": "Could not save the file. Please try again.",
+ "Начать заново?": "Start over?",
+ "Откроется пустой дневник. Прежние данные останутся на телефоне до первой отметки, потом заменятся. Сначала сохраните их в файл.": "An empty diary will open. The old data stays on the phone until your first entry and is then replaced. Save it to a file first.",
+ "Начать заново": "Start over",
+ "Записи открылись не полностью": "The records opened only in part",
+ "Часть данных повреждена. Не прочитано дней: {}. Остальное на месте, на телефоне пока ничего не изменено.": "Some of the data is damaged. Days that could not be read: {}. Everything else is in place, and nothing on the phone has changed yet.",
+ "Часть настроек повреждена и заменена стандартными. Записи на месте, на телефоне пока ничего не изменено.": "Some settings were damaged and were replaced with the defaults. Your records are in place, and nothing on the phone has changed yet.",
+ "Открыта предыдущая копия записей": "An earlier copy of the records was opened",
+ "Последнее сохранение повреждено, поэтому найдена копия, сделанная раньше. Недавние изменения могли в неё не попасть.": "The latest save is damaged, so an earlier copy was found. Recent changes may be missing from it.",
+ "Не удалось открыть записи": "Could not open the records",
+ "Данные на телефоне не изменены. Выберите, что сделать.": "The data on the phone has not been changed. Choose what to do.",
+ "Продолжить с тем, что открылось": "Continue with what opened",
+ "Повторить": "Try again",
+ "Сохранить данные в файл": "Save data to a file",
+ "Файл не зашифрован. Отправляйте его только себе.": "The file is not encrypted. Send it only to yourself.",
+ "Восстановить из резервной копии": "Restore from a backup"
+}

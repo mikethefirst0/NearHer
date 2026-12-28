@@ -51,7 +51,9 @@ class ActivityRecord {
 }
 
 String? outbound(Journal journal, Set<String> fields, DateTime now) {
-  if (journal.partner != false || fields.isEmpty) return null;
+  if (journal.personalOnly || journal.partner != false || fields.isEmpty) {
+    return null;
+  }
   final day = civil(now.toLocal()), key = iso(day);
   final rhythm = journal.rhythm(day);
   try {
@@ -84,12 +86,17 @@ class PairSync extends ChangeNotifier {
   final DateTime Function() clock;
   LinkConfig? _config;
   bool get connected => _config != null;
+  bool _loading = false;
+  bool get loading => _loading;
   bool get paused => _config?.paused ?? false;
   final _history = <ActivityRecord>[];
   List<ActivityRecord> get history => List.unmodifiable(_history);
   String _encode(LinkConfig config) =>
       config.encode(last, history: _history.map((e) => e.encode()).toList());
-  bool get correctRole => connected && journal().partner == _config!.partner;
+  bool get correctRole =>
+      connected &&
+      !journal().personalOnly &&
+      journal().partner == _config!.partner;
   Channel? get channel => _config?.channel;
   Set<String> get fields => _config?.fields ?? const {};
   String? get pairingCode =>
@@ -133,7 +140,9 @@ class PairSync extends ChangeNotifier {
   }
 
   Future<void> load() async {
-    if (_disposed || connected || editing) return;
+    if (_disposed || connected || editing || _loading) return;
+    _loading = true;
+    _notify();
     final id = epoch;
     try {
       final raw = await vault.load();
@@ -157,8 +166,27 @@ class PairSync extends ChangeNotifier {
       if (ready) schedule();
     } catch (_) {
       if (!_disposed && epoch == id) message = hints[LinkProblem.storage];
+    } finally {
+      _loading = false;
+      _notify();
     }
+  }
+
+  Future<bool> clearHistory() async {
+    if (_disposed || !correctRole || busy || editing) return false;
+    if (_history.isEmpty) return true;
+    editing = true;
     _notify();
+    try {
+      await _write(_config!.encode(last));
+      _history.clear();
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      editing = false;
+      _notify();
+    }
   }
 
   Future<bool> setOptions({Set<String>? selected, bool? pause}) async {
@@ -168,6 +196,7 @@ class PairSync extends ChangeNotifier {
   }
 
   Future<bool> configure(LinkConfig? next, {bool retain = false}) async {
+    if (next != null && journal().personalOnly) return false;
     if (_disposed || editing) return false;
     _invalidate();
     editing = true;

@@ -6,6 +6,8 @@ class Snapshot {
   final String published;
   final String? phase, status, start, end;
   final List<String> requests;
+  bool isForDay(DateTime day) =>
+      civil(DateTime.parse(published).toLocal()) == civil(day);
   Snapshot._(
     this.published,
     this.phase,
@@ -111,6 +113,15 @@ List<String> frames(String data, {int size = 180}) {
 class Assembly {
   final parts = <int, String>{};
   int? total;
+  Iterable<int> get missing sync* {
+    for (int i = 1; i <= (total ?? 0); i++) {
+      if (!parts.containsKey(i)) yield i;
+    }
+  }
+
+  Assembly copy() => Assembly()
+    ..total = total
+    ..parts.addAll(parts);
   String? add(String raw) {
     final match = RegExp(r'^cpair-qr:v1:(\d{1,3})/(\d{1,3}):(.+)$')
         .firstMatch(raw.trim());
@@ -124,11 +135,12 @@ class Assembly {
         (parts[i] != null && parts[i] != chunk)) {
       throw const FormatException();
     }
-    total = n;
-    parts[i] = chunk;
-    if (parts.values.fold<int>(0, (a, b) => a + b.length) > 16384) {
+    if (!parts.containsKey(i) &&
+        parts.values.fold<int>(chunk.length, (a, b) => a + b.length) > 16384) {
       throw const FormatException();
     }
+    total = n;
+    parts[i] = chunk;
     return parts.length == n
         ? List.generate(n, (k) => parts[k + 1]!).join()
         : null;

@@ -1,0 +1,260 @@
+690	The “Day note” tile in Android Quick Settings opens today’s entry. Optional temperature import from a Drip CSV file.
+691	Version 0.31
+692	A reminder 1–3 days before the period with neutral text. Import of a Drip CSV file with flow intensity.
+693	Version 0.30
+694	Discoveries: Analysis shows what is already available and what opens next. A side menu on wide screens and in landscape. A “What’s new” section in the guide.
+695	Version 0.29
+696	Cycle reference ranges in Analysis, a “?” icon in card titles, “Where to start” and copying the connection code.
+697	Version 0.28
+698	Optional import of flow intensity from Flo, Clue and Drip, with a check by date.
+699	Versions 0.26–0.27
+700	Import of dates from Flo and Clue with a choice of periods, a summary in the doctor report, and a fix for going back in demo mode.
+701	Versions 0.24–0.25
+702	The “Only for myself · ForHer” mode, new intimacy topics, the guide and week browsing on the home screen.
+703	@skip
+704	@skip
+705	Help for this screen
+706	Help: {}
+707	Mark the first day of your period on the Today screen or in the calendar.
+708	Press and hold a date to log how you feel in the diary.
+709	After three cycles, Analysis will show an estimate of your rhythm.
+710	The “?” icon next to a title opens a hint for that card.
+711	Sharing with a partner is off until you set it up yourself.
+712	Guide
+713	Search all sections
+714	Clear the query
+715	All sections
+716	Where to start
+717	Nothing found
+718	Try “code”, “colours” or “summary”.
+719	Opened: {} of {} · Favourites: {}
+720	Sex and intimacy
+721	Desire, comfort and protection
+722	Two new ideas have opened
+723	Open
+724	All
+725	Favourites
+726	Tried
+727	No favourite ideas yet
+728	Your marks will appear here
+729	Save an idea with the bookmark icon.
+730	Mark only what you have really tried. It is optional.
+731	To all ideas
+732	Idea {} of {}
+733	Remove from favourites
+734	Add to favourites
+735	Previous idea
+736	Marked
+737	We tried it
+738	Next idea
+739	The whole collection is available
+740	Next: “{}” and “{}”.
+741	Two ideas open for each newly tried card, day of practice or situation worked through. There is no need to do it every day.
+742	Try any new idea and mark it. Two more will open. Breaks change nothing.
+743	Open everything without tasks
+744	Marks and favourites are not part of the partner summary. This is not a rating of the relationship.
+745	Choose by title
+746	When desires do not match
+747	Talk not at the moment of refusal but later, when both of you are calm. Separate the wish for sex from the wish to feel loved. Do not arrange closeness as payback for an earlier refusal.
+748	I’d like some tenderness, but no sex today. Shall we cuddle?
+749	Thank you for saying it directly. Would you like a hug, or shall I give you some space?
+750	Sex during a period
+751	Decide by how you feel and by mutual desire. If both are comfortable, you can put a towel down beforehand and agree on pauses. If you don’t feel like it, no explanation is needed. Do not rely on cycle dates as protection.
+752	Today I want to set the pace myself. If it gets unpleasant, we’ll stop.
+753	What would be more comfortable for you? We can also plan nothing at all.
+754	If it starts to hurt
+755	Stop instead of trying to push through. There is no need to try again right away. Ask whether help or time alone is needed. If the pain returns or worries you, discuss it with a doctor.
+756	It hurts. Let’s stop. I need a little time now.
+757	We’re stopping. I’m here. What do you need right now?
+758	Dryness and lubricant
+759	Take your time and do not judge desire by the body’s response. If both want to continue, talk about lubricant. Water-based or silicone-based lubricant suits latex condoms; oil-based does not. Check the instructions.
+760	Let’s slow down. I want to try lubricant and check whether I’m comfortable.
+761	Let’s take a pause. If you want to continue, we’ll choose together what is more comfortable.
+762	Protection without guessing
+763	Discuss contraception and protection from infections in advance. The calendar does not confirm ovulation. If a condom breaks or slips off, stop and check with a specialist as soon as possible whether emergency contraception or STI testing is needed.
+764	It matters to me to agree on protection in advance. Until we decide, I don’t want to continue.
+765	Let’s talk about protection first. If we don’t have a suitable option, we’ll postpone.
+766	Pace and sensitivity
+767	Instead of asking “Is everything OK?”, offer a choice: slower, differently or stop. If the breasts or belly are tender, check in advance which touches are best avoided. Do not guess this from the phase.
+768	Slower feels better for me. Better not to touch my belly today.
+769	Keep it like this, change the pace or stop?
+770	Tenderness with nothing to follow
+771	Agree on one pleasant thing, such as a shoulder massage. Agreeing to it does not mean agreeing to sex. The offer can be declined even after you have started.
+772	I just want to lie next to you with no expectations.
+773	May I massage your shoulders? We can stop there.
+774	Talking after intimacy
+775	Later, without rushing, name what you liked and one thing you would like to change. Listen without arguing. This is a conversation about comfort, not a rating of your partner.
+776	I liked that you asked about the pace. Next time I’d like more time at the start.
+777	What would you like to repeat and what to do differently? You can answer later.
+778	Oral sex during a period
+779	If both want it, oral intimacy is possible during a period too. It is not an obligatory substitute for other sex. Blood can carry infections. For mouth-to-vulva contact use a new dental dam. If contact with blood cannot be avoided, postpone oral sex.
+780	Today I want closeness, but only with protection. If it gets uncomfortable, I’ll say so.
+781	How do you feel about it today? You can decline or change your mind at any moment.
+782	Cunnilingus: how to use a dental dam
+783	Check the expiry date and that the latex or polyurethane dam is intact. Before contact, cover the vulva with it without stretching. Hold the barrier in place, do not flip it and do not reuse it. If it tears or shifts, stop and take a new one.
+784	Let’s first make sure the dam sits comfortably.
+785	If the dam shifts, we’ll pause and replace it.
+786	If there is no ready-made dam
+787	A flat barrier can be made from a new latex or polyurethane condom. Unroll it, cut off the tip and the bottom ring, then cut along one side. Spread out the resulting sheet. If it is damaged, take a new one. Do not use oils or petroleum jelly with latex.
+788	I want to use protection. If we don’t have any, let’s choose something else.
+789	No need to improvise if it’s inconvenient. We can postpone.
+790	Fellatio: protection and comfort
+791	For mouth-to-penis contact use a new condom from the very start. With a latex allergy, a polyurethane one will do. The person giving sets a comfortable pace and depth. Do not hold their head or prevent them from pulling away. A new condom is needed for another kind of sex.
+792	I want to set the pace myself and stop at any moment.
+793	I won’t guide you. If you want a pause, just stop.
+794	When it is better to postpone
+795	If gums are bleeding, or there are sores, ulcers or blisters on the lips, in the mouth or on the genitals, postpone oral contact. Sexually transmitted infections (STIs) can be passed on without noticeable symptoms. A barrier reduces the risk but does not remove it.
+796	Today I’d feel calmer without oral sex.
+797	Let’s not take the risk. Would you like to just be close?
+798	Pause and feedback
+799	Before starting, agree on a simple non-verbal signal, such as two taps with the palm. Stop at once on the signal. If someone pulls away, freezes or looks unsure, pause too. Silence does not mean consent.
+800	If I tap your hand twice, let’s stop right away.
+801	Let’s agree on a pause signal. And even without a signal, anyone can change their mind at any moment.
+802	If there was contact with blood
+803	If blood got into the mouth, especially with damaged mucosa, seek a risk assessment as soon as possible. Say when the contact happened and whether protection was used. A doctor will advise whether tests and prophylaxis are needed. If HIV post-exposure prophylaxis is indicated, it is started as early as possible, no later than 72 hours. Do not wait for symptoms.
+804	It matters to me to check with a doctor what to do next. Let’s stop for now.
+805	Let’s find where we can go right now. If you want, I’ll come with you.
+806	Both should be comfortable
+807	Consent can be withdrawn at any moment. Pain means it is time to stop. The cycle phase does not define desire and does not replace contraception.
+808	There are no tasks here. Viewing topics is not recorded in the diary and does not affect the opening of cards.
+809	Oral sex
+810	General topics
+811	With blood contact, barrier protection matters especially. If there are sores or bleeding gums, postpone contact.
+812	You could say
+813	This guide does not replace a doctor’s advice. The resources below open in the browser on tap.
+814	Drink some water
+815	Stretch
+816	Take a break
+817	System
+818	System default
+819	@skip
+820	@skip
+821	Could not open local data. It was not overwritten.
+822	The mode was saved, but the icon did not update.
+823	Retry
+824	The diary and calendar are available only in the “For myself” mode.
+825	Two new care ideas have opened
+826	Could not save changes on the device.
+827	Added: {} · Removed: {}
+828	Undo
+829	Dark
+830	Pair
+831	You already have the same or a newer summary.
+832	NearHer · Demo
+833	Quick entry for today
+834	Exit demo mode
+835	Trip plan
+836	Phase and packing list for a date
+837	Period marks
+838	Press and hold a date and drag to the last day. If all the selected days are already marked, the gesture clears the marks. Up to 14 days at a time. Holding without moving opens the diary.
+839	The colours of phases and future periods are estimates, not a method of contraception.
+840	About PMS and cycle phases
+841	Sharing the summary is off in demo mode. You can try choosing wishes below.
+842	Choose the fields for a QR code or a file. This choice does not change the auto-sharing settings.
+843	Choose data
+844	marked
+845	mark removed
+846	Could not prepare the summary. Please try again.
+847	Forecast: {} – {}
+848	Share
+849	What will my partner see?
+850	First make a mark on the Today screen.
+851	Estimated phase
+852	How to help
+853	Next period
+854	Sharing without encryption. Any recipient can read the code or the file. The history and habits stay here.
+855	The summary will be encrypted. Share the pair code separately first.
+856	Send as a file
+857	Advanced
+858	A new code for this session. Do not close the screen until the summary is received.
+859	Protection is unavailable. Sharing has not started.
+860	Identifier: {}
+861	Hide code
+862	Show pair code
+863	Scan on the second phone via “Receive a summary”. Do not send the code together with the file.
+864	Point the second phone’s camera here
+865	Frame {} of {}
+866	Previous frame
+867	Pause
+868	Play
+869	Next frame
+870	Frames are switched manually. Use the arrows or tap “Play”.
+871	If one frame will not scan, stop the rotation and select it manually.
+872	Share as text
+873	An image with a single QR code of up to 10 MB is needed.
+874	A JSON summary file of up to 16 KB is needed.
+875	This is a pair code. To change the code, tap “Start over” first.
+876	Scan the pair code first, then repeat the transfer.
+877	Could not read the summary. Check the format and the pair code.
+878	The frame did not fit. Collected frames are kept. For another summary, start over.
+879	Open the QR on the second phone
+880	Code accepted. Now open the protected summary.
+881	Forget code
+882	Stop camera
+883	Scan QR
+884	Received: {} of {}
+885	Frames left: {}{}
+886	On the second phone, pause the rotation and select the missing frame. Repeats do no harm.
+887	Start over
+888	QR from an image
+889	Open file
+890	Or paste the summary text
+891	Read
+892	No summary yet
+893	Ask to be shown a QR code. You will see only what was chosen to be shared with you.
+894	Update by QR
+895	How to support
+896	Ask how things are now before relying on earlier wishes.
+897	“Shall I make some tea? Which one do you fancy right now?”
+898	“We could take a short walk near home. If you get tired, we’ll head straight back.”
+899	“I’m here. You don’t have to answer if you’d like quiet.”
+900	“Let’s pick something light. If you get sleepy, we’ll finish it another time.”
+901	“I can cook dinner or do the cleaning. Which would help more?”
+902	Offer some quiet time. Do not ask for an answer.
+903	Ask: “I can take care of dinner. Would that help?”
+904	Ask: “Would you like to be together or to rest alone?”
+905	Summary · today at {}
+906	Summary from {} {} · {}
+907	Phase estimate: {}
+908	What would help now
+909	Wishes as of the summary date
+910	How she feels may have changed.
+911	Do not treat this summary as a description of today.
+912	Could not prepare the summary. Check the selected fields.
+913	Preview
+914	Sharing is paused. This is an example of what follows after resuming.
+915	A summary of the selected fields as of now. Viewing does not start sending.
+916	Only on this device. Nothing was sent.
+917	There is no data for these fields yet. An empty summary is not sent.
+918	Fields filled in: {} of {}. The rest will go into the summary once there is data and sharing is on.
+919	Cycle history, symptoms, sleep, tags, notes and habits are not part of the summary.
+920	Back to selection
+921	Could not open the share menu.
+922	Change date
+923	Event
+924	Choose a date
+925	A date and a new name are needed
+926	A meeting, an anniversary or a trip. Up to three events on this device.
+927	Remove the event?
+928	Remove
+929	Edit
+930	Share the date
+931	Add event
+932	Not part of the summary. The date can be sent from the event menu.
+933	No forecast
+934	Forecasts are paused. The list is still available.
+935	Check the dates of the last period. The estimate needs up-to-date records.
+936	Estimated cycle day: {}
+937	The further the date, the rougher the estimate. Not for contraception.
+938	To pack · {} of {}
+939	Each date has its own list. The marks are visible only to you.
+940	Read it, sending a hug
+941	I remember about the tea
+942	Wishing you a calm day
+943	Text me when it suits you
+944	Choose a phrase, then the recipient. Only the text will be sent.
+945	Tomorrow
+946	Yesterday
+947	days
+948	day
+949	days
