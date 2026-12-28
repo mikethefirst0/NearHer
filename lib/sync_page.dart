@@ -210,7 +210,10 @@ class _ConnectionState extends State<ConnectionPage>
             child: const Text('Отмена'),
           ),
           FilledButton(
-            onPressed: () => Navigator.pop(ctx, true),
+            onPressed: () {
+              Feel.warning();
+              Navigator.pop(ctx, true);
+            },
             child: const Text('Отключить'),
           ),
         ],
@@ -475,13 +478,15 @@ class _ConnectionState extends State<ConnectionPage>
                                   : 'WebDAV',
                             ),
                             selected: value == channel,
-                            onSelected: working
-                                ? null
-                                : (_) => setState(() {
-                                    channel = value;
-                                    consent = false;
-                                    error = null;
-                                  }),
+                            onSelected: Feel.tick(
+                              working
+                                  ? null
+                                  : (_) => setState(() {
+                                      channel = value;
+                                      consent = false;
+                                      error = null;
+                                    }),
+                            ),
                           ),
                       ],
                     ),

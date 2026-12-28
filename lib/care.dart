@@ -5,6 +5,7 @@ import 'lang.dart';
 import 'cycle.dart';
 import 'style.dart';
 import 'handbook.dart';
+import 'feel.dart';
 
 const ideas = {
   'pms': (
@@ -215,7 +216,10 @@ class _CarePathState extends State<CarePath> {
             child: const Text('Оставить как есть'),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
+            onPressed: () {
+              Feel.warning();
+              Navigator.pop(ctx, true);
+            },
             child: const Text('Сбросить путь'),
           ),
         ],
@@ -369,7 +373,7 @@ class RequestList extends StatelessWidget {
           FilterChip(
             label: Text(e.value),
             selected: selected.contains(e.key),
-            onSelected: (_) => toggle(e.key),
+            onSelected: Feel.tick((_) => toggle(e.key)),
           ),
       ],
     ),

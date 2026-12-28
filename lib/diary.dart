@@ -7,6 +7,7 @@ import 'handbook.dart';
 import 'cycle.dart';
 import 'journal.dart';
 import 'style.dart';
+import 'feel.dart';
 
 const labels = {
   'pain': 'Боль',
@@ -297,17 +298,18 @@ class _EntryState extends State<EntryPage> {
                       key: ValueKey('field-${e.key}'),
                       label: Text(e.value),
                       selected: !draft.contains(e.key),
-                      onSelected:
-                          !draft.contains(e.key) &&
-                              draft.length == labels.length - 1
-                          ? null
-                          : (enabled) => refresh(() {
-                              if (enabled) {
-                                draft.remove(e.key);
-                              } else {
-                                draft.add(e.key);
-                              }
-                            }),
+                      onSelected: Feel.tick(
+                        !draft.contains(e.key) &&
+                                draft.length == labels.length - 1
+                            ? null
+                            : (enabled) => refresh(() {
+                                if (enabled) {
+                                  draft.remove(e.key);
+                                } else {
+                                  draft.add(e.key);
+                                }
+                              }),
+                      ),
                     ),
                 ],
               ),
@@ -378,6 +380,7 @@ class _EntryState extends State<EntryPage> {
       row['note'] = note.text.trim();
     }
     widget.onFields?.call(Set.of(hidden));
+    Feel.success();
     Navigator.pop(context, row);
   }
 
@@ -638,22 +641,24 @@ class _EntryState extends State<EntryPage> {
                               selected:
                                   (row['pms'] as List?)?.contains(e.key) ??
                                   false,
-                              onSelected: (v) => setState(() {
-                                final list = List<String>.from(
-                                  row['pms'] ?? [],
-                                );
-                                if (v) {
-                                  list.add(e.key);
-                                } else {
-                                  list.remove(e.key);
-                                }
-                                if (list.isEmpty) {
-                                  row.remove('pms');
-                                } else {
-                                  row['pms'] = list;
-                                }
-                                dirty = true;
-                              }),
+                              onSelected: Feel.tick(
+                                (v) => setState(() {
+                                  final list = List<String>.from(
+                                    row['pms'] ?? [],
+                                  );
+                                  if (v) {
+                                    list.add(e.key);
+                                  } else {
+                                    list.remove(e.key);
+                                  }
+                                  if (list.isEmpty) {
+                                    row.remove('pms');
+                                  } else {
+                                    row['pms'] = list;
+                                  }
+                                  dirty = true;
+                                }),
+                              ),
                             ),
                         ],
                       ),
@@ -676,7 +681,9 @@ class _EntryState extends State<EntryPage> {
                             ChoiceChip(
                               label: Text(e.value),
                               selected: row['flow'] == e.key,
-                              onSelected: (_) => choose('flow', e.key),
+                              onSelected: Feel.tick(
+                                (_) => choose('flow', e.key),
+                              ),
                             ),
                         ],
                       ),
@@ -719,13 +726,15 @@ class _EntryState extends State<EntryPage> {
                           selected: tags.any(
                             (e) => e.toLowerCase() == tag.toLowerCase(),
                           ),
-                          onSelected:
-                              tags.length >= 8 &&
-                                  !tags.any(
-                                    (e) => e.toLowerCase() == tag.toLowerCase(),
-                                  )
-                              ? null
-                              : (_) => toggleTag(tag),
+                          onSelected: Feel.tick(
+                            tags.length >= 8 &&
+                                    !tags.any(
+                                      (e) =>
+                                          e.toLowerCase() == tag.toLowerCase(),
+                                    )
+                                ? null
+                                : (_) => toggleTag(tag),
+                          ),
                         ),
                       if (tags.length < 8)
                         ActionChip(
@@ -759,9 +768,11 @@ class _EntryState extends State<EntryPage> {
                                       selected:
                                           row[k] ==
                                           (k == 'sex' ? sexKeys[i] : i + 1),
-                                      onSelected: (_) => choose(
-                                        k,
-                                        k == 'sex' ? sexKeys[i] : i + 1,
+                                      onSelected: Feel.tick(
+                                        (_) => choose(
+                                          k,
+                                          k == 'sex' ? sexKeys[i] : i + 1,
+                                        ),
                                       ),
                                     ),
                                 ],

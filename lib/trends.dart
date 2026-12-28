@@ -7,6 +7,7 @@ import 'journal.dart';
 import 'diary.dart';
 import 'style.dart';
 import 'handbook.dart';
+import 'feel.dart';
 
 class Observations {
   final symptoms = <String, List<DateTime>>{};
@@ -113,7 +114,7 @@ class _TrendsState extends State<Trends> {
             ChoiceChip(
               label: Text('$n дней'),
               selected: span == n,
-              onSelected: (_) => setState(() => span = n),
+              onSelected: Feel.tick((_) => setState(() => span = n)),
             ),
         ],
       ),

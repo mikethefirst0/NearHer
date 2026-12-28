@@ -4,6 +4,7 @@ import 'cycle.dart';
 import 'journal.dart';
 import 'lang.dart';
 import 'style.dart';
+import 'feel.dart';
 
 class PausePeriodsPage extends StatefulWidget {
   PausePeriodsPage(this.j, this.change, {super.key, DateTime? today})
@@ -315,7 +316,11 @@ class _PausePeriodsPageState extends State<PausePeriodsPage> {
                       ),
                     ] else ...[
                       for (final (index, range) in ranges.indexed)
-                        _rangeRow(range, index),
+                        SwipeDelete(
+                          key: ValueKey('pause-swipe-${iso(range.start)}'),
+                          onDelete: () => _remove(index),
+                          child: _rangeRow(range, index),
+                        ),
                     ],
                   ]),
                 ],

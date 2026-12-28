@@ -10,6 +10,7 @@ import 'cycle.dart';
 import 'journal.dart';
 import 'style.dart';
 import 'files.dart';
+import 'feel.dart';
 
 class DoctorReport {
   final lengths = <int>[], bleeding = <int>[];
@@ -142,7 +143,7 @@ class _ReportState extends State<ReportPage> {
                     ChoiceChip(
                       label: Text('$n мес.'),
                       selected: months == n,
-                      onSelected: (_) => setState(() => months = n),
+                      onSelected: Feel.tick((_) => setState(() => months = n)),
                     ),
                 ],
               ),
@@ -223,7 +224,7 @@ class _ReportState extends State<ReportPage> {
                     ChoiceChip(
                       label: Text(h ? 'HTML для печати' : 'CSV для таблиц'),
                       selected: html == h,
-                      onSelected: (_) => setState(() => html = h),
+                      onSelected: Feel.tick((_) => setState(() => html = h)),
                     ),
                 ],
               ),

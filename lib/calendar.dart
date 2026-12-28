@@ -11,9 +11,8 @@ import 'journal.dart';
 import 'day_signals.dart';
 import 'fertility.dart';
 
-import 'package:flutter/services.dart' show HapticFeedback;
-
 import 'style.dart';
+import 'feel.dart';
 
 class PeriodDraft {
   final DateTime today;
@@ -134,8 +133,9 @@ class _PeriodEditorState extends State<PeriodEditor> {
                       ChoiceChip(
                         label: Text(option.$2),
                         selected: draft.range == option.$1,
-                        onSelected: (_) =>
-                            setState(() => draft.mode(option.$1)),
+                        onSelected: Feel.tick(
+                          (_) => setState(() => draft.mode(option.$1)),
+                        ),
                       ),
                   ],
                 ),
@@ -314,10 +314,16 @@ class _CalendarState extends State<Calendar> {
     final minOffset = m
         ? (1900 - t.year) * 12 + 1 - t.month
         : -(t.difference(DateTime.utc(1900)).inDays ~/ 7);
-    void move(int n) => setState(() {
-      direction = n.sign;
-      offset = (offset + n).clamp(minOffset, maxOffset);
-    });
+    void move(int n) {
+      final next = (offset + n).clamp(minOffset, maxOffset);
+      if (next == offset) return;
+      Feel.select();
+      setState(() {
+        direction = n.sign;
+        offset = next;
+      });
+    }
+
     final rhythm = widget.j.rhythm(t);
     final signals = CalendarSignals(rhythm);
     final estimate = draft == null
@@ -458,15 +464,15 @@ class _CalendarState extends State<Calendar> {
             TweenAnimationBuilder<double>(
               key: ValueKey((offset, week)),
               tween: Tween(
+                // The new page slides in from the side it was swiped from.
                 begin:
-                    m ||
-                        widget.j.reduceMotion ||
+                    widget.j.reduceMotion ||
                         MediaQuery.disableAnimationsOf(context)
                     ? 0.0
-                    : -direction * 15.0,
+                    : direction * 24.0,
                 end: 0.0,
               ),
-              duration: const Duration(milliseconds: 180),
+              duration: Motion.medium,
               curve: Curves.easeOutCubic,
               builder: (context, x, child) =>
                   Transform.translate(offset: Offset(x, 0), child: child),
@@ -502,7 +508,7 @@ class _CalendarState extends State<Calendar> {
                       onLongPressStart: future
                           ? null
                           : (_) {
-                              HapticFeedback.selectionClick();
+                              Feel.select();
                               setState(() {
                                 origin = d;
                                 endpoint = d;

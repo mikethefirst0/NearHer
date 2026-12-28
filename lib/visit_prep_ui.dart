@@ -11,6 +11,7 @@ import 'planner_ui.dart' show chooseDate, sendText;
 import 'style.dart';
 import 'visit_prep.dart';
 import 'visits_ui.dart';
+import 'feel.dart';
 
 class VisitPrepPage extends StatefulWidget {
   const VisitPrepPage(this.j, this.today, this.change, {super.key});
@@ -455,7 +456,12 @@ class _VisitPrepPageState extends State<VisitPrepPage> {
           key: const ValueKey('visit-progress'),
         ),
         const SizedBox(height: 4),
-        for (final q in questions) _questionTile(context, q),
+        for (final q in questions)
+          SwipeDelete(
+            key: ValueKey('question-swipe-${q.id}'),
+            onDelete: () => deleteQuestion(q),
+            child: _questionTile(context, q),
+          ),
       ],
       const SizedBox(height: 8),
       OutlinedButton.icon(
@@ -569,6 +575,7 @@ class _AddQuestionDialogState extends State<_AddQuestionDialog> {
       );
       return;
     }
+    Feel.success();
     Navigator.pop(context, text);
   }
 

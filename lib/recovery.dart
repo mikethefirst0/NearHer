@@ -7,6 +7,7 @@ import 'cycle.dart';
 import 'files.dart';
 import 'journal.dart';
 import 'style.dart';
+import 'feel.dart';
 
 /// Shown instead of the app when the stored diary did not open cleanly.
 /// Nothing on the phone changes until the user picks an action.
@@ -79,7 +80,10 @@ class _RecoveryState extends State<RecoveryPage> {
           ),
           FilledButton(
             key: const ValueKey('recovery-reset-confirm'),
-            onPressed: () => Navigator.pop(ctx, true),
+            onPressed: () {
+              Feel.warning();
+              Navigator.pop(ctx, true);
+            },
             child: const Text('Начать заново'),
           ),
         ],

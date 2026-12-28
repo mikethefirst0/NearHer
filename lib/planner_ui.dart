@@ -9,6 +9,7 @@ import 'package:share_plus/share_plus.dart';
 import 'style.dart';
 import 'cycle.dart';
 import 'planning.dart';
+import 'feel.dart';
 
 Future<void> sendText(
   BuildContext context,
@@ -107,6 +108,7 @@ class DateBook extends StatelessWidget {
                   update(() => error = 'Нужны дата и новое название');
                   return;
                 }
+                Feel.success();
                 change(() {
                   if (old != null) dates.remove(old);
                   dates[name] = iso(when!);
@@ -119,6 +121,28 @@ class DateBook extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void remove(BuildContext context, String name) {
+    final value = dates[name];
+    if (value == null) return;
+    final messenger = ScaffoldMessenger.of(context);
+    change(() => dates.remove(name));
+    messenger
+      ..removeCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: const Text('Событие удалено'),
+          action: SnackBarAction(
+            label: tr('Вернуть'),
+            onPressed: () {
+              if (dates.length < 3 && !dates.containsKey(name)) {
+                change(() => dates[name] = value);
+              }
+            },
+          ),
+        ),
+      );
   }
 
   @override
@@ -134,54 +158,61 @@ class DateBook extends StatelessWidget {
           'Встреча, годовщина или поездка. До трёх событий на этом устройстве.',
         ),
       for (final e in all)
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Plain(e.key),
-          subtitle: Text(
-            '${pretty(date(e.value))} ${date(e.value).year} · ${relativeDay(date(e.value), today)}',
-          ),
-          onTap: () => edit(context, e.key),
-          trailing: PopupMenuButton<String>(
-            onSelected: (v) async {
-              if (v == 'share') {
-                await sendText(
-                  context,
-                  '${e.key} · ${pretty(date(e.value))} ${date(e.value).year}',
-                );
-              }
-              if (v == 'edit' && context.mounted) await edit(context, e.key);
-              if (v == 'remove' && context.mounted) {
-                final ok = await showDialog<bool>(
-                  context: context,
-                  builder: (ctx) => AlertDialog(
-                    title: const Text('Убрать событие?'),
-                    content: Plain(e.key),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(ctx),
-                        child: const Text('Отмена'),
-                      ),
-                      TextButton(
-                        onPressed: () => Navigator.pop(ctx, true),
-                        child: const Text('Убрать'),
-                      ),
-                    ],
-                  ),
-                );
-                if (ok == true && context.mounted) {
-                  change(() => dates.remove(e.key));
+        SwipeDelete(
+          key: ValueKey('date-swipe-${e.key}'),
+          onDelete: () => remove(context, e.key),
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Plain(e.key),
+            subtitle: Text(
+              '${pretty(date(e.value))} ${date(e.value).year} · ${relativeDay(date(e.value), today)}',
+            ),
+            onTap: () => edit(context, e.key),
+            trailing: PopupMenuButton<String>(
+              onSelected: (v) async {
+                if (v == 'share') {
+                  await sendText(
+                    context,
+                    '${e.key} · ${pretty(date(e.value))} ${date(e.value).year}',
+                  );
                 }
-              }
-            },
-            itemBuilder: (_) => [
-              const PopupMenuItem(value: 'edit', child: Text('Изменить')),
-              if (allowShare)
-                const PopupMenuItem(
-                  value: 'share',
-                  child: Text('Поделиться датой'),
-                ),
-              const PopupMenuItem(value: 'remove', child: Text('Убрать')),
-            ],
+                if (v == 'edit' && context.mounted) await edit(context, e.key);
+                if (v == 'remove' && context.mounted) {
+                  final ok = await showDialog<bool>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: const Text('Убрать событие?'),
+                      content: Plain(e.key),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          child: const Text('Отмена'),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            Feel.warning();
+                            Navigator.pop(ctx, true);
+                          },
+                          child: const Text('Убрать'),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (ok == true && context.mounted) {
+                    change(() => dates.remove(e.key));
+                  }
+                }
+              },
+              itemBuilder: (_) => [
+                const PopupMenuItem(value: 'edit', child: Text('Изменить')),
+                if (allowShare)
+                  const PopupMenuItem(
+                    value: 'share',
+                    child: Text('Поделиться датой'),
+                  ),
+                const PopupMenuItem(value: 'remove', child: Text('Убрать')),
+              ],
+            ),
           ),
         ),
       if (dates.length < 3)

@@ -416,6 +416,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
       });
     }
 
+    Feel.success();
     apply(add, remove);
     messenger.currentState
       ?..removeCurrentSnackBar()
@@ -436,6 +437,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
       if (!j.days.remove(k)) j.days.add(k);
     }
 
+    Feel.success();
     change(flip);
     messenger.currentState
       ?..removeCurrentSnackBar()

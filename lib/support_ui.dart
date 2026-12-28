@@ -7,6 +7,7 @@ import 'journal.dart';
 import 'planning.dart';
 import 'style.dart';
 import 'support_data.dart';
+import 'feel.dart';
 
 class SupportDeck extends StatefulWidget {
   const SupportDeck(this.items, this.visibility, {super.key});
@@ -215,7 +216,10 @@ class _OptionsState extends State<SupportOptions> {
             child: const Text('Отмена'),
           ),
           TextButton(
-            onPressed: () => Navigator.pop(ctx, true),
+            onPressed: () {
+              Feel.warning();
+              Navigator.pop(ctx, true);
+            },
             child: const Text('Удалить'),
           ),
         ],

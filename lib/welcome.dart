@@ -246,7 +246,9 @@ class _IntroGuideState extends State<IntroGuide> {
                               key: ValueKey('guide-role-$mode'),
                               selected: mode == partner,
                               label: Text(mode ? 'Для партнёра' : 'Для себя'),
-                              onSelected: (_) => setState(() => partner = mode),
+                              onSelected: Feel.tick(
+                                (_) => setState(() => partner = mode),
+                              ),
                             ),
                         ],
                       ),

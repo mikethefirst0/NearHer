@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:material_ui/material_ui.dart';
 
-import 'style.dart' show Motion;
+import 'style.dart' show Motion, Radii, Space;
 
 /// Central haptic vocabulary. Every tactile response goes through here so it
 /// stays consistent and can be switched off in one place.
@@ -28,6 +28,15 @@ abstract final class Feel {
   static void warning() {
     if (enabled) HapticFeedback.heavyImpact();
   }
+
+  /// Wraps a selection callback (chips, segments, sliders) with a tick.
+  static ValueChanged<T>? tick<T>(ValueChanged<T>? onChanged) =>
+      onChanged == null
+      ? null
+      : (value) {
+          select();
+          onChanged(value);
+        };
 
   /// [Navigator.push] with a selection tick.
   static Future<T?> push<T extends Object?>(
@@ -132,4 +141,44 @@ class _PressScaleState extends State<PressScale> {
       child: widget.child,
     ),
   );
+}
+
+/// Swipe towards the start edge to delete. [onDelete] must remove the item and
+/// offer undo; the delete button of the item stays for accessibility.
+class SwipeDelete extends StatelessWidget {
+  const SwipeDelete({
+    required Key key,
+    required this.child,
+    required this.onDelete,
+    this.margin = EdgeInsets.zero,
+  }) : super(key: key);
+  final Widget child;
+  final VoidCallback onDelete;
+  final EdgeInsets margin;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Theme.of(context).colorScheme;
+    return Dismissible(
+      key: ValueKey(('swipe', key)),
+      direction: DismissDirection.endToStart,
+      resizeDuration: Motion.of(context, Motion.medium),
+      movementDuration: Motion.of(context, Motion.medium),
+      background: Container(
+        margin: margin,
+        padding: const EdgeInsets.symmetric(horizontal: Space.xl),
+        alignment: AlignmentDirectional.centerEnd,
+        decoration: BoxDecoration(
+          color: c.errorContainer,
+          borderRadius: BorderRadius.circular(Radii.lg),
+        ),
+        child: Icon(Icons.delete_outline, color: c.onErrorContainer),
+      ),
+      onDismissed: (_) {
+        Feel.warning();
+        onDelete();
+      },
+      child: child,
+    );
+  }
 }

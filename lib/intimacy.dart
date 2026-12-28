@@ -6,6 +6,7 @@ import 'handbook.dart';
 
 import 'conversation.dart';
 import 'style.dart';
+import 'feel.dart';
 
 const intimateTopics = [
   (
@@ -145,7 +146,9 @@ class _IntimacyPageState extends State<IntimacyPage> {
                       label: Text(value ? 'Оральный секс' : 'Общие темы'),
                       selected: oral == value,
                       showCheckmark: false,
-                      onSelected: (_) => setState(() => oral = value),
+                      onSelected: Feel.tick(
+                        (_) => setState(() => oral = value),
+                      ),
                     ),
                 ],
               ),

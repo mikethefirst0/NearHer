@@ -11,6 +11,7 @@ import 'discoveries.dart' show plural;
 import 'journal.dart';
 import 'symptom_patterns.dart';
 import 'weekly.dart' show cycleDayOn, phaseOn;
+import 'feel.dart';
 
 const _markForms = ('отметка', 'отметки', 'отметок');
 const _dayForms = ('день', 'дня', 'дней');
@@ -130,10 +131,12 @@ class _SymptomPatternsPageState extends State<SymptomPatternsPage> {
             materialTapTargetSize: MaterialTapTargetSize.padded,
             label: Text(label),
             selected: _span == span,
-            onSelected: (_) => setState(() {
-              _span = span;
-              _saved = false;
-            }),
+            onSelected: Feel.tick(
+              (_) => setState(() {
+                _span = span;
+                _saved = false;
+              }),
+            ),
           ),
       ],
     );

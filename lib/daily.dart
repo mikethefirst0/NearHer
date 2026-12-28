@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart' hide Text;
 
 import 'lang.dart';
+import 'feel.dart';
 
 String dailyLabel(int m) =>
     '${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}';
@@ -173,7 +174,9 @@ class _DailyState extends State<DailyTile> with WidgetsBindingObserver {
                   ChoiceChip(
                     label: Text(option.$2),
                     selected: lead == option.$1,
-                    onSelected: busy ? null : (_) => remind(option.$1),
+                    onSelected: Feel.tick(
+                      busy ? null : (_) => remind(option.$1),
+                    ),
                   ),
               ],
             ),

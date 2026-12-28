@@ -11,6 +11,7 @@ import 'discoveries.dart' show plural;
 import 'ferritin_ui.dart' show controlPhrase;
 import 'journal.dart';
 import 'weekly.dart';
+import 'feel.dart';
 
 class WeeklyPage extends StatefulWidget {
   const WeeklyPage(this.j, this.today, this.change, {super.key});
@@ -68,20 +69,24 @@ class _WeeklyPageState extends State<WeeklyPage> {
                       materialTapTargetSize: MaterialTapTargetSize.padded,
                       label: const Text('Эта неделя'),
                       selected: offset == 0,
-                      onSelected: (_) => setState(() {
-                        offset = 0;
-                        saved = false;
-                      }),
+                      onSelected: Feel.tick(
+                        (_) => setState(() {
+                          offset = 0;
+                          saved = false;
+                        }),
+                      ),
                     ),
                     ChoiceChip(
                       key: const ValueKey('weekly-offset-1'),
                       materialTapTargetSize: MaterialTapTargetSize.padded,
                       label: const Text('Прошлая неделя'),
                       selected: offset == 1,
-                      onSelected: (_) => setState(() {
-                        offset = 1;
-                        saved = false;
-                      }),
+                      onSelected: Feel.tick(
+                        (_) => setState(() {
+                          offset = 1;
+                          saved = false;
+                        }),
+                      ),
                     ),
                   ],
                 ),

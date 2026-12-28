@@ -4,6 +4,7 @@ import 'lang.dart';
 
 import 'day_signals.dart';
 import 'style.dart';
+import 'feel.dart';
 
 enum HelpSection {
   home('Сегодня', Icons.home_outlined),
@@ -531,7 +532,7 @@ class _HandbookState extends State<Handbook> {
                         ChoiceChip(
                           label: Text(s?.label ?? 'Все разделы'),
                           selected: s == section,
-                          onSelected: (_) => select(s),
+                          onSelected: Feel.tick((_) => select(s)),
                         ),
                     ],
                   ),

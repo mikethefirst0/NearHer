@@ -5,6 +5,7 @@ import 'journal.dart';
 import 'lang.dart';
 import 'style.dart';
 import 'visits.dart';
+import 'feel.dart';
 
 class VisitLogPage extends StatefulWidget {
   const VisitLogPage(this.j, this.today, this.change, {super.key});
@@ -155,7 +156,13 @@ class _VisitLogPageState extends State<VisitLogPage> {
                   if (_notice != null) _noticeView(context, _notice!),
                   gap,
                   _nextPanel(context, records),
-                  for (final record in records) _visitTile(context, record),
+                  for (final record in records)
+                    SwipeDelete(
+                      key: ValueKey('visit-swipe-${record.id}'),
+                      onDelete: () => _delete(record),
+                      margin: const EdgeInsets.only(bottom: Space.m),
+                      child: _visitTile(context, record),
+                    ),
                   const Text(
                     'История визитов хранится только на этом устройстве. Записи не заменяют медицинские документы и выписки.',
                   ),
@@ -431,6 +438,7 @@ class _VisitFormState extends State<_VisitForm> {
       setState(() => _error = 'Проверьте поля визита.');
       return;
     }
+    Feel.success();
     Navigator.pop(context, record);
   }
 

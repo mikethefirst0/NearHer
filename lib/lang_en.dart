@@ -2398,6 +2398,7 @@ const en = <String, String>{
   "Следующий визит, ГГГГ-ММ-ДД (необязательно)":
       "Next visit, YYYY-MM-DD (optional)",
   "Пусто — не запланирован": "Empty — not scheduled",
+  "Событие удалено": "Event removed",
   "оценка": "estimate",
   "расчётное фертильное окно": "estimated fertile window",
   "симптомы ПМС": "PMS symptoms",

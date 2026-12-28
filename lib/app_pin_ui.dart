@@ -6,6 +6,7 @@ import 'app_pin.dart';
 import 'journal.dart';
 import 'lang.dart';
 import 'style.dart';
+import 'feel.dart';
 
 class PinSettingsPage extends StatefulWidget {
   const PinSettingsPage(this.j, this.change, {super.key, this.store});
@@ -235,7 +236,10 @@ class _PinSettingsPageState extends State<PinSettingsPage> {
           ),
           FilledButton(
             key: const ValueKey('pin-disable-confirm'),
-            onPressed: () => Navigator.pop(ctx, true),
+            onPressed: () {
+              Feel.warning();
+              Navigator.pop(ctx, true);
+            },
             child: const Text('Отключить'),
           ),
         ],

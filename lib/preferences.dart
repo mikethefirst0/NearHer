@@ -157,7 +157,7 @@ class _SettingsPageState extends State<SettingsPage> {
                       FilterChip(
                         label: Text(e.value),
                         selected: !j.disabledFields.contains(e.key),
-                        onSelected: (v) {
+                        onSelected: Feel.tick((v) {
                           if (!v &&
                               j.disabledFields.length == labels.length - 1) {
                             return;
@@ -170,7 +170,7 @@ class _SettingsPageState extends State<SettingsPage> {
                             }
                           });
                           if (mounted) setState(() {});
-                        },
+                        }),
                       ),
                   ],
                 ),
@@ -242,10 +242,10 @@ class _SettingsPageState extends State<SettingsPage> {
                     key: ValueKey('theme-$name'),
                     label: Text(name),
                     selected: j.theme == name,
-                    onSelected: (_) {
+                    onSelected: Feel.tick((_) {
                       change(() => j.theme = name);
                       if (mounted) setState(() {});
-                    },
+                    }),
                   ),
             ],
           ),
@@ -259,10 +259,10 @@ class _SettingsPageState extends State<SettingsPage> {
                   key: ValueKey('language-${e.key}'),
                   label: Text(e.value),
                   selected: j.language == e.key,
-                  onSelected: (_) {
+                  onSelected: Feel.tick((_) {
                     change(() => j.language = e.key);
                     if (mounted) setState(() {});
-                  },
+                  }),
                 ),
             ],
           ),
@@ -625,7 +625,7 @@ class _SettingsPageState extends State<SettingsPage> {
                             label: Text(name),
                             selected: selected == name,
                             showCheckmark: false,
-                            onSelected: (_) => select(name),
+                            onSelected: Feel.tick((_) => select(name)),
                           ),
                       ],
                     ),

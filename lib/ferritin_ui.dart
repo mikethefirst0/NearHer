@@ -8,6 +8,7 @@ import 'cycle.dart';
 import 'ferritin.dart';
 import 'journal.dart';
 import 'planner_ui.dart' show sendText;
+import 'feel.dart';
 
 String ferritinNumber(double value) {
   final text = value == value.roundToDouble()
@@ -313,7 +314,9 @@ class _FerritinPageState extends State<FerritinPage> {
                 materialTapTargetSize: MaterialTapTargetSize.padded,
                 label: Text('$weeks недель'),
                 selected: data.followUpWeeks == weeks,
-                onSelected: (_) => update(() => data.followUpWeeks = weeks),
+                onSelected: Feel.tick(
+                  (_) => update(() => data.followUpWeeks = weeks),
+                ),
               ),
           ],
         ),
@@ -433,7 +436,7 @@ class _FerritinPageState extends State<FerritinPage> {
                 materialTapTargetSize: MaterialTapTargetSize.padded,
                 label: Text(scoreLabels[score]),
                 selected: (check.scores[id] ?? 0) == score,
-                onSelected: (_) {
+                onSelected: Feel.tick((_) {
                   final scores = Map<String, int>.from(check.scores);
                   if (score == 0) {
                     scores.remove(id);
@@ -448,7 +451,7 @@ class _FerritinPageState extends State<FerritinPage> {
                       blackStool: check.blackStool,
                     ),
                   );
-                },
+                }),
               ),
           ],
         ),
@@ -531,13 +534,15 @@ class _FerritinPageState extends State<FerritinPage> {
               materialTapTargetSize: MaterialTapTargetSize.padded,
               label: Text(e.value),
               selected: data.modes.contains(e.key),
-              onSelected: (v) => update(() {
-                if (v) {
-                  data.modes.add(e.key);
-                } else {
-                  data.modes.remove(e.key);
-                }
-              }),
+              onSelected: Feel.tick(
+                (v) => update(() {
+                  if (v) {
+                    data.modes.add(e.key);
+                  } else {
+                    data.modes.remove(e.key);
+                  }
+                }),
+              ),
             ),
         ],
       ),
@@ -564,53 +569,57 @@ class _FerritinPageState extends State<FerritinPage> {
         )
       else
         for (final r in data.readings)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 10,
-                  height: 10,
-                  margin: const EdgeInsets.only(top: 6, right: 10),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: _zoneColor(r.zone),
+          SwipeDelete(
+            key: ObjectKey(r),
+            onDelete: () => removeReading(r),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    margin: const EdgeInsets.only(top: 6, right: 10),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: _zoneColor(r.zone),
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '${displayDay(r.date)} · ${ferritinNumber(r.value)} нг/мл',
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      Text(
-                        ferritinZoneLabels[r.zone]!,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      if (r.hemoglobin != null)
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Text(
-                          'Гемоглобин: ${ferritinNumber(r.hemoglobin!)} г/л',
+                          '${displayDay(r.date)} · ${ferritinNumber(r.value)} нг/мл',
+                          style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
-                      if (r.crp != null)
-                        Text('СРБ: ${ferritinNumber(r.crp!)} мг/л'),
-                      if (r.lab != null)
-                        Plain(
-                          r.lab!,
+                        Text(
+                          ferritinZoneLabels[r.zone]!,
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
-                      if (r.note != null) Plain(r.note!),
-                    ],
+                        if (r.hemoglobin != null)
+                          Text(
+                            'Гемоглобин: ${ferritinNumber(r.hemoglobin!)} г/л',
+                          ),
+                        if (r.crp != null)
+                          Text('СРБ: ${ferritinNumber(r.crp!)} мг/л'),
+                        if (r.lab != null)
+                          Plain(
+                            r.lab!,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        if (r.note != null) Plain(r.note!),
+                      ],
+                    ),
                   ),
-                ),
-                IconButton(
-                  tooltip: tr('Удалить анализ'),
-                  icon: Icon(Icons.delete_outline, color: c.onSurfaceVariant),
-                  onPressed: () => removeReading(r),
-                ),
-              ],
+                  IconButton(
+                    tooltip: tr('Удалить анализ'),
+                    icon: Icon(Icons.delete_outline, color: c.onSurfaceVariant),
+                    onPressed: () => removeReading(r),
+                  ),
+                ],
+              ),
             ),
           ),
       Align(
@@ -634,46 +643,50 @@ class _FerritinPageState extends State<FerritinPage> {
         )
       else
         for (final s in data.supplements)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Plain(
-                        s.drug,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 4,
-                        children: [
-                          Text(
-                            '${ferritinNumber(s.doseMg)} мг элементарного железа',
-                          ),
-                          const Text('·'),
-                          Text(ferritinSchedules[s.schedule]!),
-                          const Text('·'),
-                          Text(s.time),
-                          if (s.reminder) ...[
+          SwipeDelete(
+            key: ObjectKey(s),
+            onDelete: () => removeSupplement(s),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Plain(
+                          s.drug,
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          children: [
+                            Text(
+                              '${ferritinNumber(s.doseMg)} мг элементарного железа',
+                            ),
                             const Text('·'),
-                            const Text('Напоминание'),
+                            Text(ferritinSchedules[s.schedule]!),
+                            const Text('·'),
+                            Text(s.time),
+                            if (s.reminder) ...[
+                              const Text('·'),
+                              const Text('Напоминание'),
+                            ],
                           ],
-                        ],
-                      ),
-                      Text('Начало приёма: ${displayDay(s.startedOn)}'),
-                    ],
+                        ),
+                        Text('Начало приёма: ${displayDay(s.startedOn)}'),
+                      ],
+                    ),
                   ),
-                ),
-                IconButton(
-                  tooltip: tr('Удалить приём'),
-                  icon: const Icon(Icons.delete_outline),
-                  onPressed: () => removeSupplement(s),
-                ),
-              ],
+                  IconButton(
+                    tooltip: tr('Удалить приём'),
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () => removeSupplement(s),
+                  ),
+                ],
+              ),
             ),
           ),
       Align(
@@ -704,7 +717,7 @@ class _FerritinPageState extends State<FerritinPage> {
             materialTapTargetSize: MaterialTapTargetSize.padded,
             label: const Text('Все'),
             selected: category == 'all',
-            onSelected: (_) => setState(() => category = 'all'),
+            onSelected: Feel.tick((_) => setState(() => category = 'all')),
           ),
           for (final e in ferritinCardCategories.entries)
             ChoiceChip(
@@ -712,7 +725,7 @@ class _FerritinPageState extends State<FerritinPage> {
               materialTapTargetSize: MaterialTapTargetSize.padded,
               label: Text(e.value),
               selected: category == e.key,
-              onSelected: (_) => setState(() => category = e.key),
+              onSelected: Feel.tick((_) => setState(() => category = e.key)),
             ),
         ],
       ),
@@ -766,26 +779,30 @@ class _FerritinPageState extends State<FerritinPage> {
                   materialTapTargetSize: MaterialTapTargetSize.padded,
                   label: const Text('Прочитано'),
                   selected: data.readCards.contains(card.id),
-                  onSelected: (v) => update(() {
-                    if (v) {
-                      data.readCards.add(card.id);
-                    } else {
-                      data.readCards.remove(card.id);
-                    }
-                  }),
+                  onSelected: Feel.tick(
+                    (v) => update(() {
+                      if (v) {
+                        data.readCards.add(card.id);
+                      } else {
+                        data.readCards.remove(card.id);
+                      }
+                    }),
+                  ),
                 ),
                 FilterChip(
                   key: ValueKey('advice-useful-${card.id}'),
                   materialTapTargetSize: MaterialTapTargetSize.padded,
                   label: const Text('Полезно'),
                   selected: data.usefulCards.contains(card.id),
-                  onSelected: (v) => update(() {
-                    if (v) {
-                      data.usefulCards.add(card.id);
-                    } else {
-                      data.usefulCards.remove(card.id);
-                    }
-                  }),
+                  onSelected: Feel.tick(
+                    (v) => update(() {
+                      if (v) {
+                        data.usefulCards.add(card.id);
+                      } else {
+                        data.usefulCards.remove(card.id);
+                      }
+                    }),
+                  ),
                 ),
               ],
             ),
@@ -995,6 +1012,7 @@ class _ReadingFormState extends State<_ReadingForm> {
           lab: labField.text.trim().isEmpty ? null : labField.text,
         ).json(),
       );
+      Feel.success();
       Navigator.pop(context, reading);
     } on FormatException {
       setState(() {
@@ -1136,6 +1154,7 @@ class _SupplementFormState extends State<_SupplementForm> {
           startedOn: startField.text.trim(),
         ).json(),
       );
+      Feel.success();
       Navigator.pop(context, supplement);
     } on FormatException {
       setState(() {
@@ -1188,7 +1207,9 @@ class _SupplementFormState extends State<_SupplementForm> {
                     materialTapTargetSize: MaterialTapTargetSize.padded,
                     label: Text(e.value),
                     selected: schedule == e.key,
-                    onSelected: (_) => setState(() => schedule = e.key),
+                    onSelected: Feel.tick(
+                      (_) => setState(() => schedule = e.key),
+                    ),
                   ),
               ],
             ),

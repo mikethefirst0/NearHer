@@ -8,6 +8,7 @@ import 'care_collection.dart';
 import 'journal.dart';
 import 'style.dart';
 import 'intimacy.dart';
+import 'feel.dart';
 
 class CareHub extends StatelessWidget {
   const CareHub(this.j, this.change, {super.key});
@@ -156,10 +157,12 @@ class _LibraryState extends State<IdeaLibrary> {
                         label: Text(label),
                         selected: filter == i,
                         showCheckmark: false,
-                        onSelected: (_) => setState(() {
-                          filter = i;
-                          focus = null;
-                        }),
+                        onSelected: Feel.tick(
+                          (_) => setState(() {
+                            filter = i;
+                            focus = null;
+                          }),
+                        ),
                       ),
                   ],
                 ),

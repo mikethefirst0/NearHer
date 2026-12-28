@@ -11,6 +11,7 @@ import 'discoveries.dart' show plural;
 import 'journal.dart';
 import 'tag_log.dart';
 import 'weekly.dart' show cycleDayOn, phaseOn;
+import 'feel.dart';
 
 const _tagForms = ('метка', 'метки', 'меток');
 const _dayForms = ('день', 'дня', 'дней');
@@ -134,10 +135,12 @@ class _TagsPageState extends State<TagsPage> {
             materialTapTargetSize: MaterialTapTargetSize.padded,
             label: Text(label),
             selected: _span == span,
-            onSelected: (_) => setState(() {
-              _span = span;
-              _saved = false;
-            }),
+            onSelected: Feel.tick(
+              (_) => setState(() {
+                _span = span;
+                _saved = false;
+              }),
+            ),
           ),
       ],
     );

@@ -5,6 +5,7 @@ import 'journal.dart';
 import 'lang.dart';
 import 'meds.dart';
 import 'style.dart';
+import 'feel.dart';
 
 String _scheduleLabel(Med med) => med.alternate ? 'Через день' : 'Каждый день';
 
@@ -195,7 +196,13 @@ class _MedsPageState extends State<MedsPage> {
                   if (_notice != null) _noticeView(context, _notice!),
                   gap,
                   _todayPanel(context),
-                  for (final med in _orderedMeds()) _medTile(context, med),
+                  for (final med in _orderedMeds())
+                    SwipeDelete(
+                      key: ValueKey('med-swipe-${med.id}'),
+                      onDelete: () => _delete(med),
+                      margin: const EdgeInsets.only(bottom: Space.m),
+                      child: _medTile(context, med),
+                    ),
                   const Text(
                     'Дневник хранится только на этом устройстве. Он не заменяет назначения врача и не проверяет сочетания лекарств.',
                   ),
@@ -487,6 +494,7 @@ class _MedFormState extends State<_MedForm> {
       setState(() => _error = 'Препарат с таким названием уже есть в списке.');
       return;
     }
+    Feel.success();
     Navigator.pop(context, med);
   }
 

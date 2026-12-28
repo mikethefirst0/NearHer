@@ -95,7 +95,7 @@ Widget _phaseGuide(
                   ChoiceChip(
                     label: Text(key == 'pms' ? 'ПМС' : phases[key]!),
                     selected: selected == key,
-                    onSelected: (_) => update(() => selected = key),
+                    onSelected: Feel.tick((_) => update(() => selected = key)),
                   ),
               ],
             ),
@@ -422,13 +422,15 @@ class Today extends StatelessWidget {
                 ChoiceChip(
                   label: Text(item.value),
                   selected: status == item.key,
-                  onSelected: (v) => change(() {
-                    if (v) {
-                      j.feelings[key] = item.key;
-                    } else {
-                      j.feelings.remove(key);
-                    }
-                  }),
+                  onSelected: Feel.tick(
+                    (v) => change(() {
+                      if (v) {
+                        j.feelings[key] = item.key;
+                      } else {
+                        j.feelings.remove(key);
+                      }
+                    }),
+                  ),
                 ),
             ],
           ),

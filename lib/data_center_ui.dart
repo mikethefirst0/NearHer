@@ -6,6 +6,7 @@ import 'discoveries.dart' show Forms, plural;
 import 'journal.dart';
 import 'lang.dart';
 import 'style.dart';
+import 'feel.dart';
 
 enum _PeriodPreset { last30, last90, all, custom }
 
@@ -139,7 +140,10 @@ class _DataCenterPageState extends State<DataCenterPage> {
               backgroundColor: Theme.of(ctx).colorScheme.error,
               foregroundColor: Theme.of(ctx).colorScheme.onError,
             ),
-            onPressed: () => Navigator.pop(ctx, true),
+            onPressed: () {
+              Feel.warning();
+              Navigator.pop(ctx, true);
+            },
             child: const Text('Удалить'),
           ),
         ],
@@ -327,7 +331,7 @@ class _DataCenterPageState extends State<DataCenterPage> {
               materialTapTargetSize: MaterialTapTargetSize.padded,
               label: Text(_presetLabels[preset]!),
               selected: _preset == preset,
-              onSelected: (_) => setState(() => _preset = preset),
+              onSelected: Feel.tick((_) => setState(() => _preset = preset)),
             ),
         ],
       ),
