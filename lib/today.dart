@@ -17,96 +17,125 @@ import 'support_data.dart';
 import 'support_ui.dart';
 import 'sync.dart';
 import 'day_signals.dart';
+import 'transitions.dart';
 
 Future<void> showPhaseGuide(
   BuildContext context,
   Rhythm rhythm,
   bool discreet, {
   bool openPms = false,
+}) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  showDragHandle: true,
+  builder: (_) => _phaseGuide(rhythm, discreet, openPms: openPms),
+);
+
+/// The same guide as a screen, so the cycle ring can fly into it.
+Widget _phasePage(Rhythm rhythm, bool discreet) => Scaffold(
+  appBar: AppBar(),
+  body: SafeArea(
+    child: Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 590),
+        child: _phaseGuide(rhythm, discreet, ring: true),
+      ),
+    ),
+  ),
+);
+
+Widget _phaseGuide(
+  Rhythm rhythm,
+  bool discreet, {
+  bool openPms = false,
+  bool ring = false,
 }) {
   var selected = openPms ? 'pms' : rhythm.phase;
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
-    builder: (sheet) => StatefulBuilder(
-      builder: (ctx, update) {
-        final info = ideas[selected] ?? ideas['unknown']!;
-        final accent = Theme.of(ctx).colorScheme;
-        return SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(child: title('Фазы цикла')),
-                  IconButton(
-                    tooltip: tr('Закрыть'),
-                    onPressed: () => Navigator.pop(sheet),
-                    icon: const Icon(Icons.close),
-                  ),
-                ],
-              ),
-              Text(
-                rhythm.paused
-                    ? 'Прогноз на паузе. Можно читать справочник без расчёта.'
-                    : rhythm.day == null
-                    ? 'Для личного расчёта добавьте даты в календарь.'
-                    : 'День цикла: ${rhythm.day} · ${phases[rhythm.phase]}',
+  return StatefulBuilder(
+    builder: (ctx, update) {
+      final info = ideas[selected] ?? ideas['unknown']!;
+      final accent = Theme.of(ctx).colorScheme;
+      return SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (ring) ...[
+              Center(
+                child: Flight(tag: ringTag, child: Ring(rhythm)),
               ),
               gap,
-              Wrap(
-                spacing: 6,
-                children: [
-                  for (final key in [
-                    ...phases.keys.where((k) => k != 'unknown'),
-                    'pms',
-                  ])
-                    ChoiceChip(
-                      label: Text(key == 'pms' ? 'ПМС' : phases[key]!),
-                      selected: selected == key,
-                      onSelected: (_) => update(() => selected = key),
-                    ),
-                ],
-              ),
-              gap,
-              if (selected == 'pms')
-                const PmsHelp()
-              else ...[
-                Text(
-                  info.$1,
-                  style: Theme.of(ctx).textTheme.titleLarge
-                      ?.copyWith(color: accent.primary),
+            ],
+            Row(
+              children: [
+                Expanded(child: title('Фазы цикла')),
+                IconButton(
+                  tooltip: tr('Закрыть'),
+                  onPressed: () => Navigator.pop(ctx),
+                  icon: const Icon(Icons.close),
                 ),
-                gap,
-                Text(switch (selected) {
-                  'menstrual' => 'В дневнике можно отметить интенсивность боли и записать, что помогло. Если удобнее, отметьте сразу несколько дат в календаре.',
-                  'follicular' => 'Сравните сон и настроение с предыдущими неделями. Для планов важнее самочувствие сегодня, чем номер дня.',
-                  'ovulation' => 'Это расчётное окно, а не подтверждение овуляции. В дневнике можно сохранить температуру и другие наблюдения.',
-                  'luteal' => 'Если замечаете повторяющиеся ощущения перед месячными, добавьте свою метку и сравните её по датам в «Анализе».',
-                  _ => 'Расчётной фазы пока нет. Выберите любую фазу, чтобы прочитать о ней.',
-                }),
-                const Divider(height: 28),
-                helpTitle('Поддержка', HelpSection.care, 'Карточки поддержки'),
-                Text(info.$2),
-                if (!discreet)
-                  ExpansionTile(
-                    tilePadding: EdgeInsets.zero,
-                    title: const Text('Близость и комфорт'),
-                    children: [Text(info.$3), gap],
+              ],
+            ),
+            Text(
+              rhythm.paused
+                  ? 'Прогноз на паузе. Можно читать справочник без расчёта.'
+                  : rhythm.day == null
+                  ? 'Для личного расчёта добавьте даты в календарь.'
+                  : 'День цикла: ${rhythm.day} · ${phases[rhythm.phase]}',
+            ),
+            gap,
+            Wrap(
+              spacing: 6,
+              children: [
+                for (final key in [
+                  ...phases.keys.where((k) => k != 'unknown'),
+                  'pms',
+                ])
+                  ChoiceChip(
+                    label: Text(key == 'pms' ? 'ПМС' : phases[key]!),
+                    selected: selected == key,
+                    onSelected: (_) => update(() => selected = key),
                   ),
               ],
+            ),
+            gap,
+            if (selected == 'pms')
+              const PmsHelp()
+            else ...[
+              Text(
+                info.$1,
+                style: Theme.of(ctx).textTheme.titleLarge
+                    ?.copyWith(color: accent.primary),
+              ),
               gap,
-              const Text('Оценка по календарю не подходит для контрацепции.'),
+              Text(switch (selected) {
+                'menstrual' => 'В дневнике можно отметить интенсивность боли и записать, что помогло. Если удобнее, отметьте сразу несколько дат в календаре.',
+                'follicular' => 'Сравните сон и настроение с предыдущими неделями. Для планов важнее самочувствие сегодня, чем номер дня.',
+                'ovulation' => 'Это расчётное окно, а не подтверждение овуляции. В дневнике можно сохранить температуру и другие наблюдения.',
+                'luteal' => 'Если замечаете повторяющиеся ощущения перед месячными, добавьте свою метку и сравните её по датам в «Анализе».',
+                _ => 'Расчётной фазы пока нет. Выберите любую фазу, чтобы прочитать о ней.',
+              }),
+              const Divider(height: 28),
+              helpTitle('Поддержка', HelpSection.care, 'Карточки поддержки'),
+              Text(info.$2),
+              if (!discreet)
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: const Text('Близость и комфорт'),
+                  children: [Text(info.$3), gap],
+                ),
             ],
-          ),
-        );
-      },
-    ),
+            gap,
+            const Text('Оценка по календарю не подходит для контрацепции.'),
+          ],
+        ),
+      );
+    },
   );
 }
+
+const ringTag = 'cycle-ring';
 
 class DayHeading extends StatelessWidget {
   const DayHeading(
@@ -325,32 +354,34 @@ class Today extends StatelessWidget {
             button: true,
             label: tr('Справочник фаз'),
             child: PressScale(
-              child: InkWell(
-                key: const ValueKey('phase-guide'),
-                borderRadius: BorderRadius.circular(16),
-                onTap: () {
-                  Feel.select();
-                  showPhaseGuide(context, r, j.discreet);
-                },
-                child: LayoutBuilder(
-                  builder: (ctx, box) {
-                    final stacked =
-                        box.maxWidth < 270 ||
-                        MediaQuery.textScalerOf(ctx).scale(16) > 21;
-                    final ring = SizedBox.square(
-                      dimension: stacked ? 104 : box.maxWidth * .39,
-                      child: FittedBox(child: Ring(r)),
-                    );
-                    return stacked
-                        ? Column(children: [ring, gap, info])
-                        : Row(
-                            children: [
-                              ring,
-                              const SizedBox(width: 16),
-                              Expanded(child: info),
-                            ],
-                          );
-                  },
+              child: OpenCard(
+                page: (_) => _phasePage(r, j.discreet),
+                builder: (open) => InkWell(
+                  key: const ValueKey('phase-guide'),
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: open,
+                  child: LayoutBuilder(
+                    builder: (ctx, box) {
+                      final stacked =
+                          box.maxWidth < 270 ||
+                          MediaQuery.textScalerOf(ctx).scale(16) > 21;
+                      final ring = SizedBox.square(
+                        dimension: stacked ? 104 : box.maxWidth * .39,
+                        child: FittedBox(
+                          child: Flight(tag: ringTag, child: Ring(r)),
+                        ),
+                      );
+                      return stacked
+                          ? Column(children: [ring, gap, info])
+                          : Row(
+                              children: [
+                                ring,
+                                const SizedBox(width: 16),
+                                Expanded(child: info),
+                              ],
+                            );
+                    },
+                  ),
                 ),
               ),
             ),

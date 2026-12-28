@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart' hide Text;
 
 import 'lang.dart';
 import 'style.dart';
+import 'transitions.dart';
 
 import 'cycle.dart';
 import 'ferritin.dart';
@@ -33,6 +34,25 @@ String controlPhrase(int? days) => days == null
 
 double? parseFerritinNumber(String input) =>
     double.tryParse(input.trim().replaceAll(',', '.'));
+
+/// Latest ferritin value; flies between the dashboard tile and the screen.
+class FerritinValue extends StatelessWidget {
+  const FerritinValue(this.value, {super.key, this.style});
+  final double value;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerLeft,
+    child: Flight(
+      tag: 'ferritin-value',
+      child: Text(
+        '${ferritinNumber(value)} нг/мл',
+        style: style?.copyWith(fontFeatures: tabular),
+      ),
+    ),
+  );
+}
 
 class FerritinPage extends StatefulWidget {
   const FerritinPage(this.j, this.today, this.change, {super.key});
@@ -191,8 +211,8 @@ class _FerritinPageState extends State<FerritinPage> {
         gap,
       ] else ...[
         title('Последний ферритин'),
-        Text(
-          '${ferritinNumber(latest.value)} нг/мл',
+        FerritinValue(
+          latest.value,
           style: Theme.of(context).textTheme.headlineMedium
               ?.copyWith(fontWeight: FontWeight.w700),
         ),

@@ -29,6 +29,7 @@ import 'pair.dart';
 import 'snapshot.dart';
 import 'style.dart';
 import 'feel.dart';
+import 'transitions.dart';
 import 'preferences.dart';
 import 'recovery.dart';
 import 'welcome.dart';
@@ -854,24 +855,22 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                                     change,
                                     allowShare: !j.personalOnly && !trial,
                                   ),
-                                ListTile(
-                                  contentPadding: EdgeInsets.zero,
-                                  leading: const Icon(Icons.luggage_outlined),
-                                  title: const Text('План поездки'),
-                                  subtitle: const Text(
-                                    'Фаза и список вещей на дату',
+                                OpenCard(
+                                  page: (_) => TripPage(
+                                    r,
+                                    today.add(const Duration(days: 1)),
+                                    j.packed,
+                                    change,
                                   ),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Feel.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) => TripPage(
-                                        r,
-                                        today.add(const Duration(days: 1)),
-                                        j.packed,
-                                        change,
-                                      ),
+                                  builder: (open) => ListTile(
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: const Icon(Icons.luggage_outlined),
+                                    title: const Text('План поездки'),
+                                    subtitle: const Text(
+                                      'Фаза и список вещей на дату',
                                     ),
+                                    trailing: const Icon(Icons.chevron_right),
+                                    onTap: open,
                                   ),
                                 ),
                                 Panel([
@@ -901,149 +900,142 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                                 DiaryHistory(j, today, change),
                               ] else if (tab == 2) ...[
                                 if (pending) DiscoveryCard(j, r),
-                                ListTile(
-                                  key: const ValueKey('open-ferritin'),
-                                  contentPadding: EdgeInsets.zero,
-                                  leading: const Icon(
-                                    Icons.water_drop_outlined,
-                                  ),
-                                  title: const Text('Ферритин'),
-                                  subtitle: const Text(
-                                    'Запасы железа, приём и напоминания',
-                                  ),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Feel.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) =>
-                                          FerritinPage(j, today, change),
+                                OpenCard(
+                                  page: (_) => FerritinPage(j, today, change),
+                                  builder: (open) => ListTile(
+                                    key: const ValueKey('open-ferritin'),
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: const Icon(
+                                      Icons.water_drop_outlined,
                                     ),
+                                    title: const Text('Ферритин'),
+                                    subtitle: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        const Text(
+                                          'Запасы железа, приём и напоминания',
+                                        ),
+                                        if (!j.discreet &&
+                                            j.ferritin.latestReading != null)
+                                          FerritinValue(
+                                            j.ferritin.latestReading!.value,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleMedium,
+                                          ),
+                                      ],
+                                    ),
+                                    trailing: const Icon(Icons.chevron_right),
+                                    onTap: open,
                                   ),
                                 ),
-                                ListTile(
-                                  key: const ValueKey('open-meds'),
-                                  contentPadding: EdgeInsets.zero,
-                                  leading: const Icon(
-                                    Icons.medication_outlined,
-                                  ),
-                                  title: const Text('Лекарства и добавки'),
-                                  subtitle: const Text(
-                                    'Курсы, приём и история',
-                                  ),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Feel.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) =>
-                                          MedsPage(j, today, change),
+                                OpenCard(
+                                  page: (_) => MedsPage(j, today, change),
+                                  builder: (open) => ListTile(
+                                    key: const ValueKey('open-meds'),
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: const Icon(
+                                      Icons.medication_outlined,
                                     ),
+                                    title: const Text('Лекарства и добавки'),
+                                    subtitle: const Text(
+                                      'Курсы, приём и история',
+                                    ),
+                                    trailing: const Icon(Icons.chevron_right),
+                                    onTap: open,
                                   ),
                                 ),
-                                ListTile(
-                                  key: const ValueKey('open-weekly'),
-                                  contentPadding: EdgeInsets.zero,
-                                  leading: const Icon(
-                                    Icons.calendar_view_week_outlined,
-                                  ),
-                                  title: const Text('Недельный обзор'),
-                                  subtitle: const Text(
-                                    'Спокойные итоги семи дней',
-                                  ),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Feel.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) =>
-                                          WeeklyPage(j, today, change),
+                                OpenCard(
+                                  page: (_) => WeeklyPage(j, today, change),
+                                  builder: (open) => ListTile(
+                                    key: const ValueKey('open-weekly'),
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: const Icon(
+                                      Icons.calendar_view_week_outlined,
                                     ),
+                                    title: const Text('Недельный обзор'),
+                                    subtitle: const Text(
+                                      'Спокойные итоги семи дней',
+                                    ),
+                                    trailing: const Icon(Icons.chevron_right),
+                                    onTap: open,
                                   ),
                                 ),
-                                ListTile(
-                                  key: const ValueKey('open-tags'),
-                                  contentPadding: EdgeInsets.zero,
-                                  leading: const Icon(Icons.label_outline),
-                                  title: const Text('Мои метки'),
-                                  subtitle: const Text(
-                                    'Частота и даты ваших отметок',
-                                  ),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Feel.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) =>
-                                          TagsPage(j, today, change),
+                                OpenCard(
+                                  page: (_) => TagsPage(j, today, change),
+                                  builder: (open) => ListTile(
+                                    key: const ValueKey('open-tags'),
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: const Icon(Icons.label_outline),
+                                    title: const Text('Мои метки'),
+                                    subtitle: const Text(
+                                      'Частота и даты ваших отметок',
                                     ),
+                                    trailing: const Icon(Icons.chevron_right),
+                                    onTap: open,
                                   ),
                                 ),
-                                ListTile(
-                                  key: const ValueKey('open-symptom-patterns'),
-                                  contentPadding: EdgeInsets.zero,
-                                  leading: const Icon(Icons.insights_outlined),
-                                  title: const Text('Паттерны симптомов'),
-                                  subtitle: const Text(
-                                    'Как отметки связаны с фазами цикла',
-                                  ),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Feel.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) =>
-                                          SymptomPatternsPage(j, today, change),
+                                OpenCard(
+                                  page: (_) =>
+                                      SymptomPatternsPage(j, today, change),
+                                  builder: (open) => ListTile(
+                                    key: const ValueKey(
+                                      'open-symptom-patterns',
                                     ),
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: const Icon(
+                                      Icons.insights_outlined,
+                                    ),
+                                    title: const Text('Паттерны симптомов'),
+                                    subtitle: const Text(
+                                      'Как отметки связаны с фазами цикла',
+                                    ),
+                                    trailing: const Icon(Icons.chevron_right),
+                                    onTap: open,
                                   ),
                                 ),
-                                ListTile(
-                                  key: const ValueKey('open-visit-prep'),
-                                  contentPadding: EdgeInsets.zero,
-                                  leading: const Icon(
-                                    Icons.medical_services_outlined,
-                                  ),
-                                  title: const Text('Визит к врачу'),
-                                  subtitle: const Text(
-                                    'Заметки о цикле и вопросы для приёма',
-                                  ),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Feel.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) =>
-                                          VisitPrepPage(j, today, change),
+                                OpenCard(
+                                  page: (_) => VisitPrepPage(j, today, change),
+                                  builder: (open) => ListTile(
+                                    key: const ValueKey('open-visit-prep'),
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: const Icon(
+                                      Icons.medical_services_outlined,
                                     ),
+                                    title: const Text('Визит к врачу'),
+                                    subtitle: const Text(
+                                      'Заметки о цикле и вопросы для приёма',
+                                    ),
+                                    trailing: const Icon(Icons.chevron_right),
+                                    onTap: open,
                                   ),
                                 ),
-                                ListTile(
-                                  key: const ValueKey('open-visits'),
-                                  contentPadding: EdgeInsets.zero,
-                                  leading: const Icon(Icons.history),
-                                  title: const Text('История визитов'),
-                                  subtitle: const Text(
-                                    'Итоги приёмов и следующие шаги',
-                                  ),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Feel.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) =>
-                                          VisitLogPage(j, today, change),
+                                OpenCard(
+                                  page: (_) => VisitLogPage(j, today, change),
+                                  builder: (open) => ListTile(
+                                    key: const ValueKey('open-visits'),
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: const Icon(Icons.history),
+                                    title: const Text('История визитов'),
+                                    subtitle: const Text(
+                                      'Итоги приёмов и следующие шаги',
                                     ),
+                                    trailing: const Icon(Icons.chevron_right),
+                                    onTap: open,
                                   ),
                                 ),
-                                ListTile(
-                                  contentPadding: EdgeInsets.zero,
-                                  leading: const Icon(
-                                    Icons.description_outlined,
-                                  ),
-                                  title: const Text('Отчёт для врача'),
-                                  trailing: const Icon(Icons.chevron_right),
-                                  onTap: () => Feel.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) => ReportPage(
-                                        j,
-                                        today,
-                                        allowShare: !trial,
-                                      ),
+                                OpenCard(
+                                  page: (_) =>
+                                      ReportPage(j, today, allowShare: !trial),
+                                  builder: (open) => ListTile(
+                                    contentPadding: EdgeInsets.zero,
+                                    leading: const Icon(
+                                      Icons.description_outlined,
                                     ),
+                                    title: const Text('Отчёт для врача'),
+                                    trailing: const Icon(Icons.chevron_right),
+                                    onTap: open,
                                   ),
                                 ),
                                 ForecastDetails(r),
