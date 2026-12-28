@@ -12,6 +12,7 @@ import 'style.dart';
 import 'visit_prep.dart';
 import 'visits_ui.dart';
 import 'feel.dart';
+import 'delight.dart';
 
 class VisitPrepPage extends StatefulWidget {
   const VisitPrepPage(this.j, this.today, this.change, {super.key});
@@ -350,9 +351,8 @@ class _VisitPrepPageState extends State<VisitPrepPage> {
   }
 
   Widget _emptyState(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     return Panel(tint: true, [
-      Center(child: Icon(Icons.notes_outlined, size: 44, color: c.primary)),
+      const EmptyMark(Icons.notes_outlined),
       gap,
       title('Пока мало данных для заметок'),
       const Text(

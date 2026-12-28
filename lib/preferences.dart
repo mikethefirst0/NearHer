@@ -268,6 +268,19 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           const Divider(height: 24),
           SwitchListTile(
+            key: const ValueKey('haptics'),
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Вибрация'),
+            subtitle: const Text('Тактильный отклик на касания и сохранения.'),
+            value: j.haptics,
+            onChanged: (v) {
+              change(() => j.haptics = v);
+              Feel.enabled = v;
+              Feel.select();
+              setState(() {});
+            },
+          ),
+          SwitchListTile(
             key: const ValueKey('reduce-motion'),
             contentPadding: EdgeInsets.zero,
             title: const Text('Меньше движения'),

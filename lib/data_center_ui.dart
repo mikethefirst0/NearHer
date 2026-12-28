@@ -7,6 +7,7 @@ import 'journal.dart';
 import 'lang.dart';
 import 'style.dart';
 import 'feel.dart';
+import 'delight.dart';
 
 enum _PeriodPreset { last30, last90, all, custom }
 
@@ -268,7 +269,6 @@ class _DataCenterPageState extends State<DataCenterPage> {
   }
 
   Widget _noDataPanel(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     if (_undo != null) {
       return Panel([
         title('Записей не осталось'),
@@ -278,9 +278,7 @@ class _DataCenterPageState extends State<DataCenterPage> {
       ]);
     }
     return Panel([
-      Center(
-        child: Icon(Icons.inventory_2_outlined, size: 44, color: c.primary),
-      ),
+      const EmptyMark(Icons.inventory_2_outlined),
       gap,
       title('Пока нечего удалять'),
       const Text(

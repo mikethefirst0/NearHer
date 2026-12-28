@@ -6,6 +6,7 @@ import 'lang.dart';
 import 'style.dart';
 import 'visits.dart';
 import 'feel.dart';
+import 'delight.dart';
 
 class VisitLogPage extends StatefulWidget {
   const VisitLogPage(this.j, this.today, this.change, {super.key});
@@ -199,9 +200,8 @@ class _VisitLogPageState extends State<VisitLogPage> {
   }
 
   Widget _empty(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     return Panel(tint: true, [
-      Center(child: Icon(Icons.history, size: 44, color: c.primary)),
+      const EmptyMark(Icons.history),
       gap,
       title('Пока нет записанных визитов'),
       const Text(

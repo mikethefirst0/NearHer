@@ -9,6 +9,7 @@ import 'ferritin.dart';
 import 'journal.dart';
 import 'planner_ui.dart' show sendText;
 import 'feel.dart';
+import 'delight.dart';
 
 String ferritinNumber(double value) {
   final text = value == value.roundToDouble()
@@ -110,7 +111,14 @@ class _FerritinPageState extends State<FerritinPage> {
       builder: (_) => _ReadingForm(today: widget.today),
     );
     if (reading == null || !mounted) return;
+    final before = data.latestReading?.zone;
     update(() => data.addReading(reading));
+    // Celebrate only the transition into the comfortable zone.
+    if (before != null &&
+        before != FerritinZone.comfortable &&
+        data.latestReading?.zone == FerritinZone.comfortable) {
+      celebrate(context, color: _zoneColor(FerritinZone.comfortable));
+    }
   }
 
   Future<void> openAddSupplement() async {
@@ -207,6 +215,8 @@ class _FerritinPageState extends State<FerritinPage> {
     final trend = data.trend;
     return Panel([
       if (latest == null) ...[
+        const EmptyMark(Icons.water_drop_outlined),
+        gap,
         title('Запасы железа'),
         const Text(
           'Здесь можно вести анализы ферритина, приём железа и самочувствие. Данные хранятся только на этом устройстве.',

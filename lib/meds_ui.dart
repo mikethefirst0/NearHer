@@ -6,6 +6,7 @@ import 'lang.dart';
 import 'meds.dart';
 import 'style.dart';
 import 'feel.dart';
+import 'delight.dart';
 
 String _scheduleLabel(Med med) => med.alternate ? 'Через день' : 'Каждый день';
 
@@ -239,11 +240,8 @@ class _MedsPageState extends State<MedsPage> {
   }
 
   Widget _empty(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     return Panel(tint: true, [
-      Center(
-        child: Icon(Icons.medication_outlined, size: 44, color: c.primary),
-      ),
+      const EmptyMark(Icons.medication_outlined),
       gap,
       title('Пока нет лекарств и добавок'),
       const Text(

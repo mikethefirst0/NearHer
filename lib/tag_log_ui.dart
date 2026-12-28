@@ -12,6 +12,7 @@ import 'journal.dart';
 import 'tag_log.dart';
 import 'weekly.dart' show cycleDayOn, phaseOn;
 import 'feel.dart';
+import 'delight.dart';
 
 const _tagForms = ('метка', 'метки', 'меток');
 const _dayForms = ('день', 'дня', 'дней');
@@ -167,9 +168,8 @@ class _TagsPageState extends State<TagsPage> {
   }
 
   Widget _emptyAll(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     return Panel(tint: true, [
-      Center(child: Icon(Icons.label_outline, size: 44, color: c.primary)),
+      const EmptyMark(Icons.label_outline),
       gap,
       title('Пока нет меток'),
       const Text(
@@ -187,11 +187,8 @@ class _TagsPageState extends State<TagsPage> {
   }
 
   Widget _emptyPeriod(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     return Panel(tint: true, [
-      Center(
-        child: Icon(Icons.filter_alt_off_outlined, size: 44, color: c.primary),
-      ),
+      const EmptyMark(Icons.filter_alt_off_outlined),
       gap,
       title('За этот период меток нет'),
       const Text(

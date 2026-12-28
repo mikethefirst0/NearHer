@@ -2399,6 +2399,10 @@ const en = <String, String>{
       "Next visit, YYYY-MM-DD (optional)",
   "Пусто — не запланирован": "Empty — not scheduled",
   "Событие удалено": "Event removed",
+  "Вибрация": "Vibration",
+  "Тактильный отклик на касания и сохранения.":
+      "Haptic feedback for taps and saves.",
+  "Загрузка": "Loading",
   "оценка": "estimate",
   "расчётное фертильное окно": "estimated fertile window",
   "симптомы ПМС": "PMS symptoms",

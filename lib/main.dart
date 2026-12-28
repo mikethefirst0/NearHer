@@ -47,6 +47,7 @@ import 'meds_ui.dart';
 import 'symptom_patterns_ui.dart';
 import 'visit_prep_ui.dart';
 import 'visits_ui.dart';
+import 'delight.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -418,6 +419,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
 
     Feel.success();
     apply(add, remove);
+    if (add.isNotEmpty) bloom();
     messenger.currentState
       ?..removeCurrentSnackBar()
       ..showSnackBar(
@@ -431,6 +433,14 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
       );
   }
 
+  /// Success mark for a newly logged period day.
+  void bloom() {
+    final home = homeKey.currentContext;
+    if (home == null) return;
+    final dark = Theme.of(home).brightness == Brightness.dark;
+    celebrate(home, color: PhaseColors.menstrual(dark));
+  }
+
   void mark(DateTime day) {
     final k = iso(day);
     void flip() {
@@ -439,6 +449,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
 
     Feel.success();
     change(flip);
+    if (j.days.contains(k)) bloom();
     messenger.currentState
       ?..removeCurrentSnackBar()
       ..showSnackBar(
@@ -467,6 +478,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final partner = j.partner == true;
+    Feel.enabled = j.haptics;
     return MaterialApp(
       navigatorKey: widget.navigatorKey,
       debugShowCheckedModeBanner: false,
@@ -545,6 +557,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
                 final sample = Journal()
                   ..theme = j.theme
                   ..reduceMotion = j.reduceMotion
+                  ..haptics = j.haptics
                   ..example(civil(DateTime.now()))
                   ..partner = false;
                 Navigator.push(

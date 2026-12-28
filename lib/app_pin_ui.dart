@@ -7,6 +7,7 @@ import 'journal.dart';
 import 'lang.dart';
 import 'style.dart';
 import 'feel.dart';
+import 'delight.dart';
 
 class PinSettingsPage extends StatefulWidget {
   const PinSettingsPage(this.j, this.change, {super.key, this.store});
@@ -326,7 +327,7 @@ class _PinSettingsPageState extends State<PinSettingsPage> {
       appBar: AppBar(title: const Text('PIN-код приложения')),
       body: SafeArea(
         child: loading
-            ? const Center(child: CircularProgressIndicator())
+            ? const Align(alignment: Alignment.topCenter, child: Skeleton())
             : SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
                 child: Center(

@@ -5,6 +5,7 @@ import 'journal.dart';
 import 'lang.dart';
 import 'style.dart';
 import 'feel.dart';
+import 'delight.dart';
 
 class PausePeriodsPage extends StatefulWidget {
   PausePeriodsPage(this.j, this.change, {super.key, DateTime? today})
@@ -223,13 +224,7 @@ class _PausePeriodsPageState extends State<PausePeriodsPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Panel([
-                    Center(
-                      child: Icon(
-                        Icons.event_busy_outlined,
-                        size: 44,
-                        color: c.primary,
-                      ),
-                    ),
+                    const EmptyMark(Icons.event_busy_outlined),
                     gap,
                     title('Периоды паузы'),
                     const Text(

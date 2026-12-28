@@ -53,6 +53,7 @@ class Journal {
   bool discreet = false;
   bool advanced = false;
   bool reduceMotion = false;
+  bool haptics = true;
   bool showPairTab = true;
   bool personalOnly = false;
   bool get pairTabVisible => showPairTab && !personalOnly;
@@ -195,6 +196,7 @@ class Journal {
     'discreet': discreet,
     'advanced': advanced,
     'reduceMotion': reduceMotion,
+    'haptics': haptics,
     'showPairTab': showPairTab,
     'personalOnly': personalOnly,
     'deviceLock': deviceLock,
@@ -321,6 +323,7 @@ class Journal {
     step(() => discreet = m['discreet'] ?? false);
     advanced = m['advanced'] == true;
     reduceMotion = m['reduceMotion'] == true;
+    haptics = m['haptics'] != false;
     showPairTab = m['showPairTab'] != false;
     step(() => deviceLock = m['deviceLock'] ?? false);
     step(() {

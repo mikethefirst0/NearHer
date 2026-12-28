@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart' hide Text;
 
 import 'app_pin.dart';
 import 'lang.dart';
+import 'delight.dart';
 
 bool get androidDevice =>
     !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -345,7 +346,7 @@ class _GateState extends State<PrivacyGate> with WidgetsBindingObserver {
     const SizedBox(height: 20),
     const Text('NearHer', textAlign: TextAlign.center),
     const SizedBox(height: 20),
-    const Center(child: CircularProgressIndicator()),
+    const Skeleton(),
   ]);
 
   Widget _pinView(BuildContext context) {

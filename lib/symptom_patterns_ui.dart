@@ -12,6 +12,7 @@ import 'journal.dart';
 import 'symptom_patterns.dart';
 import 'weekly.dart' show cycleDayOn, phaseOn;
 import 'feel.dart';
+import 'delight.dart';
 
 const _markForms = ('отметка', 'отметки', 'отметок');
 const _dayForms = ('день', 'дня', 'дней');
@@ -166,9 +167,8 @@ class _SymptomPatternsPageState extends State<SymptomPatternsPage> {
   }
 
   Widget _emptyAll(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     return Panel(tint: true, [
-      Center(child: Icon(Icons.insights_outlined, size: 44, color: c.primary)),
+      const EmptyMark(Icons.insights_outlined),
       gap,
       title('Пока нет отметок симптомов'),
       const Text(
@@ -186,11 +186,8 @@ class _SymptomPatternsPageState extends State<SymptomPatternsPage> {
   }
 
   Widget _emptyPeriod(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     return Panel(tint: true, [
-      Center(
-        child: Icon(Icons.filter_alt_off_outlined, size: 44, color: c.primary),
-      ),
+      const EmptyMark(Icons.filter_alt_off_outlined),
       gap,
       title('За этот период отметок симптомов нет'),
       const Text(

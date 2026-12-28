@@ -12,6 +12,7 @@ import 'ferritin_ui.dart' show controlPhrase;
 import 'journal.dart';
 import 'weekly.dart';
 import 'feel.dart';
+import 'delight.dart';
 
 class WeeklyPage extends StatefulWidget {
   const WeeklyPage(this.j, this.today, this.change, {super.key});
@@ -174,15 +175,8 @@ class _WeeklyPageState extends State<WeeklyPage> {
   }
 
   Widget _empty(BuildContext context) {
-    final c = Theme.of(context).colorScheme;
     return Panel([
-      Center(
-        child: Icon(
-          Icons.calendar_view_week_outlined,
-          size: 44,
-          color: c.primary,
-        ),
-      ),
+      const EmptyMark(Icons.calendar_view_week_outlined),
       gap,
       title(
         offset == 0

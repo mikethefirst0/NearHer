@@ -2109,5 +2109,8 @@
  "Что сказал врач и что делать дальше": "What the doctor said and what to do next",
  "Следующий визит, ГГГГ-ММ-ДД (необязательно)": "Next visit, YYYY-MM-DD (optional)",
  "Пусто — не запланирован": "Empty — not scheduled",
-  "Событие удалено": "Event removed"
+  "Событие удалено": "Event removed",
+  "Вибрация": "Vibration",
+  "Тактильный отклик на касания и сохранения.": "Haptic feedback for taps and saves.",
+  "Загрузка": "Loading"
 }
