@@ -71,6 +71,33 @@ class MainActivity : FlutterFragmentActivity() {
                 result.success(name)
             } else result.notImplemented()
         }
+        MethodChannel(engine.dartExecutor.binaryMessenger, "nearher/update").setMethodCallHandler { call, result ->
+            // Only the signed GitHub build updates itself; preview builds have another package.
+            if (packageName != "dev.nearher.app") { result.success(null); return@setMethodCallHandler }
+            val dir = java.io.File(cacheDir, "updates")
+            when (call.method) {
+                "dir" -> {
+                    dir.mkdirs()
+                    dir.listFiles()?.forEach { if (System.currentTimeMillis() - it.lastModified() > 86_400_000L) it.delete() }
+                    result.success(dir.absolutePath)
+                }
+                "install" -> {
+                    val file = (call.arguments as? String)?.let { java.io.File(it) }
+                    if (file == null || !file.isFile || file.parentFile?.canonicalPath != dir.canonicalPath) {
+                        result.error("path", "Invalid update file", null)
+                    } else if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
+                        startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:$packageName")))
+                        result.success("permission")
+                    } else {
+                        val uri = androidx.core.content.FileProvider.getUriForFile(this, "$packageName.updates", file)
+                        startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
+                        result.success("started")
+                    }
+                }
+                else -> result.notImplemented()
+            }
+        }
         val readingLinks = setOf(
             "https://www.cdc.gov/hivnexus/hcp/pep/index.html",
             "https://www.cdc.gov/sti/about/about-sti-risk-and-oral-sex.html",

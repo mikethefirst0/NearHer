@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'updater.dart';
+
 import 'package:flutter/services.dart';
 
 import 'package:material_ui/material_ui.dart' hide Text;
@@ -179,6 +181,7 @@ class _NearHerAppState extends State<NearHerApp> with WidgetsBindingObserver {
     sync.foreground(value);
     if (value) unawaited(takeShortcut());
     if (value) unawaited(loadAccent());
+    if (value) unawaited(offerUpdate(messenger, () => homeKey.currentContext));
   }
 
   Future<void> takeShortcut() async {

@@ -20,6 +20,7 @@ import 'diary.dart';
 import 'transfer.dart';
 import 'backup.dart';
 import 'data_center_ui.dart';
+import 'updater.dart';
 import 'app_pin.dart';
 import 'app_pin_ui.dart';
 import 'pause_periods_ui.dart';
@@ -487,6 +488,7 @@ class _SettingsPageState extends State<SettingsPage> {
               ),
             ),
           ),
+          const UpdateTile(),
           const Divider(height: 24),
           const Text(
             'Локальные записи не зашифрованы. Смена роли не ограничивает доступ к ним.',
