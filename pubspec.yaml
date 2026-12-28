@@ -1,7 +1,7 @@
-name: nearher
-description: "NearHer — приватный дневник цикла, самочувствия и поддержки для пары"
+﻿name: nearher
+description: "NearHer вЂ” РїСЂРёРІР°С‚РЅС‹Р№ РґРЅРµРІРЅРёРє С†РёРєР»Р°, СЃР°РјРѕС‡СѓРІСЃС‚РІРёСЏ Рё РїРѕРґРґРµСЂР¶РєРё РґР»СЏ РїР°СЂС‹"
 publish_to: 'none'
-version: 1.1.2+4
+version: 1.2.0+5
 
 environment:
   sdk: ^3.14.3
